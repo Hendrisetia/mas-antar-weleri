@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mas Anter Weleri - Kurir & Antar Jemput Lokal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="bg-amber-400 text-emerald-900 w-9 h-9 rounded-xl flex items-center justify-center font-bold shadow">
+          <i class="fa-solid fa-motorcycle"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight">Mas Anter Weleri</h1>
+          <p id="header-driver-status" class="text-xs text-emerald-100 flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-slate-300 inline-block" id="status-dot"></span>
+            <span id="status-text">Memuat status...</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Tombol Ganti Mode -->
+      <button onclick="toggleMode()" id="btn-toggle-mode"
+        class="text-xs bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 rounded-lg font-medium border border-emerald-500 transition">
+        <i class="fa-solid fa-user-shield mr-1"></i> Mode Driver
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-lg w-full mx-auto px-4 py-4 flex-1 pb-20">
+
+    <!-- ==================== MODE PELANGGAN ==================== -->
+    <section id="view-customer" class="space-y-4">
+
+      <!-- Banner Status Driver -->
+      <div id="driver-banner" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+        <div>
+          <p class="text-xs text-slate-500">Status Layanan Hari Ini</p>
+          <p id="banner-status-label" class="font-bold text-base text-slate-700">Mengecek...</p>
+        </div>
+        <div class="text-right">
+          <p class="text-xs text-slate-500">Area Utama</p>
+          <p class="text-sm font-semibold text-emerald-600">Weleri & Sekitarnya</p>
+        </div>
+      </div>
+
+      <!-- Form Buat Pesanan -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <h2 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-box-open text-emerald-600"></i> Pesan Jasa Antar / Kurir
+        </h2>
+
+        <form id="order-form" class="space-y-3">
+          <div>
+            <label class="text-xs font-medium text-slate-600">Nama Anda</label>
+            <input type="text" id="cust-name" required placeholder="Contoh: Budi"
+              class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div>
+            <label class="text-xs font-medium text-slate-600">Jenis Layanan</label>
+            <select id="service-type" onchange="hitungOngkir()"
+              class="w-full mt-1 px-3 py-2 text-sm border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="kurir">Antar Barang / Paket</option>
+              <option value="makanan">Beli / Antar Makanan & Belanja</option>
+              <option value="ojek">Antar Jemput Penumpang</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs font-medium text-slate-600">Lokasi Jemput</label>
+              <input type="text" id="pickup-loc" required placeholder="Misal: Pasar Weleri"
+                class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label class="text-xs font-medium text-slate-600">Lokasi Tujuan</label>
+              <input type="text" id="dropoff-loc" required placeholder="Misal: Penyangkringan"
+                class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-medium text-slate-600">Perkiraan Jarak (km)</label>
+            <input type="number" id="distance-km" min="1" max="50" value="3" oninput="hitungOngkir()"
+              class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <div class="mt-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex justify-between items-center">
+              <span class="text-xs text-emerald-800">Estimasi Ongkir:</span>
+              <span id="estimated-price" class="font-bold text-emerald-700 text-base">Rp 8.000</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-xs font-medium text-slate-600">Catatan / Detail Barang</label>
+            <textarea id="order-note" rows="2" placeholder="Contoh: Titip beli nasi goreng 2 bungkus, atau ambil paket di depan rumah"
+              class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow transition">
+            <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Pesanan
+          </button>
+        </form>
+      </div>
+
+      <!-- Pesanan Aktif Pelanggan & Chat -->
+      <div id="active-order-card" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-500 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-slate-800">Pesanan Anda</h3>
+          <span id="my-order-status" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+            Menunggu Konfirmasi
+          </span>
+        </div>
+        <div id="my-order-detail" class="text-sm text-slate-600 space-y-1"></div>
+
+        <!-- Area Chat Pelanggan -->
+        <div class="border-t pt-3">
+          <p class="text-xs font-bold text-slate-700 mb-2">
+            <i class="fa-solid fa-comments text-emerald-600 mr-1"></i> Chat Langsung dengan Driver
+          </p>
+          <div id="cust-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-44 overflow-y-auto space-y-2 text-sm mb-2"></div>
+          <form onsubmit="sendChat(event, 'customer')" class="flex gap-2">
+            <input type="text" id="cust-chat-input" placeholder="Tulis pesan..." required
+              class="flex-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button type="submit" class="bg-emerald-600 text-white px-4 rounded-xl hover:bg-emerald-700">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ==================== MODE DRIVER ==================== -->
+    <section id="view-driver" class="hidden space-y-4">
+
+      <!-- Kontrol Online/Offline & Penghasilan -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-slate-500">Status Kerja Anda</p>
+            <p id="driver-mode-status-text" class="font-bold text-lg text-slate-800">OFFLINE</p>
+          </div>
+          <button onclick="toggleDriverOnline()" id="btn-online-toggle"
+            class="px-5 py-2.5 rounded-xl font-bold text-sm shadow transition bg-slate-200 text-slate-700">
+            Mulai ONLINE
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t">
+          <div class="bg-emerald-50 p-3 rounded-xl">
+            <p class="text-xs text-emerald-700">Order Selesai</p>
+            <p id="driver-stat-done" class="font-bold text-xl text-emerald-800">0</p>
+          </div>
+          <div class="bg-amber-50 p-3 rounded-xl">
+            <p class="text-xs text-amber-700">Estimasi Pendapatan</p>
+            <p id="driver-stat-income" class="font-bold text-xl text-amber-800">Rp 0</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar Pesanan Masuk -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <h2 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-emerald-600"></i> Daftar Pesanan
+        </h2>
+        <div id="driver-orders-list" class="space-y-3 text-sm text-slate-600">
+          <p class="text-center text-slate-400 py-4">Belum ada pesanan masuk.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Modal Chat untuk Driver -->
+  <div id="driver-chat-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between border-b pb-2">
+        <h3 class="font-bold text-slate-800" id="driver-chat-title">Chat Pelanggan</h3>
+        <button onclick="closeDriverChat()" class="text-slate-400 hover:text-slate-700 text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="driver-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-56 overflow-y-auto space-y-2 text-sm"></div>
+      <form onsubmit="sendChat(event, 'driver')" class="flex gap-2">
+        <input type="text" id="driver-chat-input" placeholder="Balas pesan pelanggan..." required
+          class="flex-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        <button type="submit" class="bg-emerald-600 text-white px-4 rounded-xl hover:bg-emerald-700">
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat v10 agar simpel dalam 1 file HTML) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // =====================================================================
+    // 1. KONFIGURASI FIREBASE MAS ANTER WELERI
+    // =====================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyA4HF9P1wE6rvOfSaDWhAMA96-rOr-O9M0",
+      authDomain: "mas-anter-weleri.firebaseapp.com",
+      databaseURL: "https://mas-anter-weleri-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mas-anter-weleri",
+      storageBucket: "mas-anter-weleri.firebasestorage.app",
+      messagingSenderId: "850950654842",
+      appId: "1:850950654842:web:2323d5544e5c188a7aa4c3",
+      measurementId: "G-MKLT8JNFZ8"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // PIN sederhana untuk masuk Mode Driver (bisa Anda ubah)
+    const DRIVER_PIN = "1234";
+
+    let isDriverMode = false;
+    let isDriverOnline = false;
+    let activeOrderId = localStorage.getItem("mas_anter_order_id") || null;
+    let selectedDriverChatOrderId = null;
+
+    // =====================================================================
+    // 2. KALKULATOR ONGKIR AREA WELERI
+    // =====================================================================
+    function hitungOngkir() {
+      const km = parseInt(document.getElementById("distance-km").value) || 1;
+      const type = document.getElementById("service-type").value;
+      // Tarif dasar 3 km pertama Rp 8.000 (makanan Rp 10.000), tambahan Rp 2.500/km
+      let base = type === "makanan" ? 10000 : 8000;
+      let total = km <= 3 ? base : base + (km - 3) * 2500;
+      document.getElementById("estimated-price").textContent = formatRupiah(total);
+      return total;
+    }
+
+    function formatRupiah(angka) {
+      return "Rp " + angka.toLocaleString("id-ID");
+    }
+
+    // =====================================================================
+    // 3. STATUS ONLINE / OFFLINE DRIVER (REAL-TIME)
+    // =====================================================================
+    db.ref("driver/online").on("value", (snap) => {
+      isDriverOnline = !!snap.val();
+      const dot = document.getElementById("status-dot");
+      const text = document.getElementById("status-text");
+      const banner = document.getElementById("banner-status-label");
+      const driverText = document.getElementById("driver-mode-status-text");
+      const btn = document.getElementById("btn-online-toggle");
+
+      if (isDriverOnline) {
+        dot.className = "w-2 h-2 rounded-full bg-green-300 inline-block animate-pulse";
+        text.textContent = "Driver ONLINE - Siap Jalan";
+        banner.textContent = "ONLINE • Siap Antar";
+        banner.className = "font-bold text-base text-emerald-600";
+        driverText.textContent = "ONLINE";
+        driverText.className = "font-bold text-lg text-emerald-600";
+        btn.textContent = "Set OFFLINE";
+        btn.className = "px-5 py-2.5 rounded-xl font-bold text-sm shadow transition bg-red-500 text-white hover:bg-red-600";
+      } else {
+        dot.className = "w-2 h-2 rounded-full bg-slate-300 inline-block";
+        text.textContent = "Driver OFFLINE";
+        banner.textContent = "OFFLINE • Sementara Tutup";
+        banner.className = "font-bold text-base text-slate-500";
+        driverText.textContent = "OFFLINE";
+        driverText.className = "font-bold text-lg text-slate-500";
+        btn.textContent = "Mulai ONLINE";
+        btn.className = "px-5 py-2.5 rounded-xl font-bold text-sm shadow transition bg-emerald-600 text-white hover:bg-emerald-700";
+      }
+    });
+
+    function toggleDriverOnline() {
+      db.ref("driver/online").set(!isDriverOnline);
+    }
+
+    // =====================================================================
+    // 4. GANTI MODE PELANGGAN <-> DRIVER
+    // =====================================================================
+    function toggleMode() {
+      if (!isDriverMode) {
+        const pin = prompt("Masukkan PIN Driver:");
+        if (pin !== DRIVER_PIN) {
+          alert("PIN salah.");
+          return;
+        }
+        isDriverMode = true;
+      } else {
+        isDriverMode = false;
+      }
+
+      document.getElementById("view-customer").classList.toggle("hidden", isDriverMode);
+      document.getElementById("view-driver").classList.toggle("hidden", !isDriverMode);
+      document.getElementById("btn-toggle-mode").innerHTML = isDriverMode
+        ? '<i class="fa-solid fa-user mr-1"></i> Mode Pelanggan'
+        : '<i class="fa-solid fa-user-shield mr-1"></i> Mode Driver';
+    }
+
+    // =====================================================================
+    // 5. BUAT PESANAN (PELANGGAN)
+    // =====================================================================
+    document.getElementById("order-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const price = hitungOngkir();
+      const newOrderRef = db.ref("orders").push();
+      const orderData = {
+        id: newOrderRef.key,
+        name: document.getElementById("cust-name").value.trim(),
+        service: document.getElementById("service-type").value,
+        pickup: document.getElementById("pickup-loc").value.trim(),
+        dropoff: document.getElementById("dropoff-loc").value.trim(),
+        km: parseInt(document.getElementById("distance-km").value) || 1,
+        price: price,
+        note: document.getElementById("order-note").value.trim(),
+        status: "menunggu",
+        createdAt: Date.now()
+      };
+
+      newOrderRef.set(orderData).then(() => {
+        activeOrderId = newOrderRef.key;
+        localStorage.setItem("mas_anter_order_id", activeOrderId);
+        listenMyOrder(activeOrderId);
+        document.getElementById("order-form").reset();
+        hitungOngkir();
+        alert("Pesanan terkirim! Pantau status & chat driver di bawah.");
+      });
+    });
+
+    // =====================================================================
+    // 6. PANTAU PESANAN AKTIF PELANGGAN & CHAT
+    // =====================================================================
+    const statusLabels = {
+      menunggu: { text: "Menunggu Konfirmasi", cls: "bg-amber-100 text-amber-800" },
+      diterima: { text: "Driver Menuju Lokasi Jemput", cls: "bg-blue-100 text-blue-800" },
+      mengantar: { text: "Sedang Mengantar", cls: "bg-indigo-100 text-indigo-800" },
+      selesai: { text: "Selesai", cls: "bg-emerald-100 text-emerald-800" },
+      ditolak: { text: "Ditolak / Driver Sibuk", cls: "bg-red-100 text-red-800" }
+    };
+
+    function listenMyOrder(orderId) {
+      if (!orderId) return;
+      db.ref("orders/" + orderId).on("value", (snap) => {
+        const order = snap.val();
+        if (!order) return;
+        document.getElementById("active-order-card").classList.remove("hidden");
+        const st = statusLabels[order.status] || statusLabels.menunggu;
+        const badge = document.getElementById("my-order-status");
+        badge.textContent = st.text;
+        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full " + st.cls;
+
+        document.getElementById("my-order-detail").innerHTML = `
+          <p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff} (${order.km} km)</p>
+          <p><strong>Estimasi Ongkir:</strong> ${formatRupiah(order.price)}</p>
+          ${order.note ? `<p><strong>Catatan:</strong> ${order.note}</p>` : ""}
+        `;
+      });
+
+      db.ref("chats/" + orderId).on("value", (snap) => {
+        renderChatMessages("cust-chat-box", snap.val(), "customer");
+      });
+    }
+
+    if (activeOrderId) listenMyOrder(activeOrderId);
+
+    // =====================================================================
+    // 7. DAFTAR PESANAN MASUK (DRIVER)
+    // =====================================================================
+    db.ref("orders").on("value", (snap) => {
+      const container = document.getElementById("driver-orders-list");
+      const data = snap.val();
+      if (!data) {
+        container.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesanan masuk.</p>';
+        document.getElementById("driver-stat-done").textContent = "0";
+        document.getElementById("driver-stat-income").textContent = "Rp 0";
+        return;
+      }
+
+      const orders = Object.values(data).sort((a, b) => b.createdAt - a.createdAt);
+      let doneCount = 0;
+      let totalIncome = 0;
+
+      container.innerHTML = orders.map((o) => {
+        if (o.status === "selesai") {
+          doneCount++;
+          totalIncome += o.price || 0;
+        }
+        const st = statusLabels[o.status] || statusLabels.menunggu;
+        return `
+          <div class="border rounded-xl p-3 bg-slate-50 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="font-bold text-slate-800">${o.name} <span class="font-normal text-xs text-slate-500">(${o.service})</span></p>
+                <p class="text-xs text-slate-600">${o.pickup} → ${o.dropoff} • ${o.km} km</p>
+                <p class="text-xs font-bold text-emerald-700">${formatRupiah(o.price)}</p>
+              </div>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span>
+            </div>
+            ${o.note ? `<p class="text-xs bg-white p-2 rounded border text-slate-600">${o.note}</p>` : ""}
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              ${o.status === "menunggu" ? `
+                <button onclick="updateOrderStatus('${o.id}', 'diterima')" class="text-xs bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-medium">Terima</button>
+                <button onclick="updateOrderStatus('${o.id}', 'ditolak')" class="text-xs bg-red-500 text-white px-2.5 py-1.5 rounded-lg font-medium">Tolak</button>
+              ` : ""}
+              ${o.status === "diterima" ? `
+                <button onclick="updateOrderStatus('${o.id}', 'mengantar')" class="text-xs bg-indigo-600 text-white px-2.5 py-1.5 rounded-lg font-medium">Mulai Antar</button>
+              ` : ""}
+              ${o.status === "mengantar" ? `
+                <button onclick="updateOrderStatus('${o.id}', 'selesai')" class="text-xs bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg font-medium">Selesai</button>
+              ` : ""}
+              <button onclick="openDriverChat('${o.id}', '${o.name}')" class="text-xs bg-amber-500 text-white px-2.5 py-1.5 rounded-lg font-medium">
+                <i class="fa-solid fa-comments mr-1"></i> Chat
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("driver-stat-done").textContent = doneCount;
+      document.getElementById("driver-stat-income").textContent = formatRupiah(totalIncome);
+    });
+
+    function updateOrderStatus(orderId, status) {
+      db.ref("orders/" + orderId + "/status").set(status);
+    }
+
+    // =====================================================================
+    // 8. FITUR CHAT REAL-TIME
+    // =====================================================================
+    function openDriverChat(orderId, custName) {
+      selectedDriverChatOrderId = orderId;
+      document.getElementById("driver-chat-title").textContent = "Chat: " + custName;
+      document.getElementById("driver-chat-modal").classList.remove("hidden");
+      db.ref("chats/" + orderId).on("value", (snap) => {
+        renderChatMessages("driver-chat-box", snap.val(), "driver");
+      });
+    }
+
+    function closeDriverChat() {
+      document.getElementById("driver-chat-modal").classList.add("hidden");
+    }
+
+    function sendChat(e, sender) {
+      e.preventDefault();
+      const orderId = sender === "driver" ? selectedDriverChatOrderId : activeOrderId;
+      const inputId = sender === "driver" ? "driver-chat-input" : "cust-chat-input";
+      const input = document.getElementById(inputId);
+      const msg = input.value.trim();
+      if (!msg || !orderId) return;
+
+      db.ref("chats/" + orderId).push({
+        sender: sender,
+        text: msg,
+        time: Date.now()
+      });
+      input.value = "";
+    }
+
+    function renderChatMessages(boxId, data, myRole) {
+      const box = document.getElementById(boxId);
+      if (!data) {
+        box.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Belum ada pesan.</p>';
+        return;
+      }
+      const msgs = Object.values(data).sort((a, b) => a.time - b.time);
+      box.innerHTML = msgs.map((m) => {
+        const isMe = m.sender === myRole;
+        return `
+          <div class="flex ${isMe ? "justify-end" : "justify-start"}">
+            <div class="max-w-[80%] px-3 py-1.5 rounded-xl text-xs ${isMe ? "bg-emerald-600 text-white" : "bg-white border text-slate-800"}">
+              ${m.text}
+            </div>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // Inisialisasi ongkir awal
+    hitungOngkir();
+  </script>
+</body>
+</html>
