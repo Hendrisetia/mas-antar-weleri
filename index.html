@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#00B14F" />
- <link rel="manifest" href="/manifest.json" />
+  <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3063/3063822.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Mas Anter" />
@@ -419,6 +419,34 @@
           </div>
         </div>
 
+        <!-- Dompet Deposit Komisi Driver -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400">Saldo Deposit Komisi</p>
+              <p id="driver-deposit-balance" class="font-extrabold text-xl text-grab">Rp 0</p>
+            </div>
+            <button type="button" onclick="copyDriverId()"
+              class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl font-bold transition">
+              <i class="fa-regular fa-copy mr-1"></i> Salin ID Driver
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-[11px]">
+            <span class="text-slate-500">ID Driver Anda:</span>
+            <p id="driver-uid-display" class="font-mono font-bold text-slate-800 break-all">-</p>
+          </div>
+
+          <form onsubmit="requestDriverTopup(event)" class="grid grid-cols-3 gap-2 text-xs">
+            <input type="number" id="topup-amount" min="10000" step="5000" required placeholder="Nominal (min 10rb)"
+              class="col-span-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+            <button type="submit" class="bg-grab text-white font-bold rounded-xl px-3 py-2">Top-Up</button>
+            <input type="text" id="topup-note" placeholder="Catatan / Nama pengirim transfer"
+              class="col-span-3 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none" />
+          </form>
+          <div id="driver-topup-history" class="space-y-1.5 text-[11px] text-slate-600"></div>
+        </div>
+
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
           <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-comments text-amber-500 mr-1"></i> Room Chat Umum</h3>
           <div id="driver-public-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-40 overflow-y-auto space-y-2 text-xs"></div>
@@ -479,6 +507,27 @@
             <div class="col-span-2"><label class="text-slate-500">URL Gambar QRIS (opsional)</label><input type="url" id="set-qris-url" placeholder="https://.../qris.png" class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
             <button type="submit" class="col-span-2 bg-slate-900 text-amber-300 font-bold py-2.5 rounded-xl">Simpan Pengaturan</button>
           </form>
+        </div>
+
+        <!-- Validasi Top-Up Deposit Driver -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <h3 class="font-bold text-sm text-slate-800">Validasi Top-Up Deposit Driver</h3>
+          <div id="aplikator-topups-list" class="space-y-2 text-xs">
+            <p class="text-center text-slate-400 py-2">Belum ada pengajuan top-up.</p>
+          </div>
+
+          <div class="border-t pt-3 space-y-2">
+            <p class="text-xs font-bold text-slate-700">Top-Up Manual (Pakai ID Driver)</p>
+            <form onsubmit="manualTopupByDriverId(event)" class="space-y-2 text-xs">
+              <input type="text" id="manual-topup-uid" required placeholder="Paste ID Driver (UID) di sini"
+                class="w-full px-3 py-2 border rounded-xl font-mono text-[11px]" />
+              <div class="flex gap-2">
+                <input type="number" id="manual-topup-amount" min="1000" required placeholder="Nominal (Rp)"
+                  class="flex-1 px-3 py-2 border rounded-xl" />
+                <button type="submit" class="bg-slate-900 text-amber-300 font-bold px-4 py-2 rounded-xl">Tambah</button>
+              </div>
+            </form>
+          </div>
         </div>
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
@@ -756,8 +805,13 @@
         bApp.classList.toggle("hidden", currentRole !== "aplikator");
         bDrvToApp.classList.toggle("hidden", currentRole !== "aplikator");
 
-        updateMyDriverUI(); loadCustomerHistory();
-        if (currentRole === "aplikator") loadAplikatorUsers();
+        updateMyDriverUI();
+        listenMyDriverDeposit();
+        loadCustomerHistory();
+        if (currentRole === "aplikator") {
+          loadAplikatorUsers();
+          loadAplikatorTopups();
+        }
         renderOrders();
       });
     });
@@ -895,12 +949,18 @@
       if (myDriverOnline) { t.textContent = "ONLINE"; t.className = "font-extrabold text-lg text-grab"; b.textContent = "Set OFFLINE"; b.className = "px-5 py-2 rounded-xl font-bold text-xs shadow bg-red-500 text-white"; }
       else { t.textContent = "OFFLINE"; t.className = "font-extrabold text-lg text-slate-500"; b.textContent = "Mulai ONLINE"; b.className = "px-5 py-2 rounded-xl font-bold text-xs shadow bg-grab text-white"; }
     }
+
     function toggleDriverOnline() {
       if (!currentUser || (currentRole !== "driver" && currentRole !== "aplikator")) return;
       const next = !myDriverOnline;
+      if (next) {
+        const myBal = Number(allDrivers[currentUser.uid]?.deposit) || 0;
+        if (myBal < 0) return alert("Saldo deposit komisi Anda minus. Silakan top-up terlebih dahulu!");
+      }
       db.ref("drivers/" + currentUser.uid).update({ name: currentUserProfile?.name || "Driver", online: next, updatedAt: Date.now() });
       if (next) startDriverGps(); else stopDriverGps();
     }
+
     function startDriverGps() {
       if (!currentUser || !navigator.geolocation || driverWatchId !== null) return;
       driverWatchId = navigator.geolocation.watchPosition((pos) => {
@@ -968,7 +1028,6 @@
           ${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}
         `;
 
-        // Tampilkan QRIS jika metode bayar QRIS dan URL tersedia
         const qrisBox = document.getElementById("qris-payment-box");
         if (order.payment === "QRIS" && tariff.qrisUrl && order.status !== "ditolak") {
           document.getElementById("qris-image").src = tariff.qrisUrl;
@@ -1121,7 +1180,23 @@
     }
 
     function acceptOrder(id) { if (currentUser) db.ref("orders/" + id).update({ status: "diterima", driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver" }); }
-    function updateOrderStatus(id, s) { db.ref("orders/" + id + "/status").set(s); }
+
+    function updateOrderStatus(id, s) {
+      if (s !== "selesai") return db.ref("orders/" + id + "/status").set(s);
+      db.ref("orders/" + id).once("value").then((snap) => {
+        const o = snap.val();
+        if (!o || o.status === "selesai") return;
+        const pct = tariff.komisiPercent || 0;
+        const komisi = Math.round((o.price || 0) * (pct / 100));
+        const dId = o.driverId || (currentUser ? currentUser.uid : null);
+        return db.ref("orders/" + id + "/status").set("selesai").then(() => {
+          if (!dId) return;
+          const delta = o.payment === "QRIS" ? ((o.price || 0) - komisi) : -komisi;
+          return db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + delta);
+        });
+      });
+    }
+
     function deleteOrder(id) { if (currentRole === "aplikator" && confirm("Hapus pesanan?")) db.ref("orders/" + id).remove(); }
 
     function loadAplikatorUsers() {
@@ -1129,7 +1204,7 @@
         const list = document.getElementById("aplikator-users-list"), data = snap.val();
         if (!data) { list.innerHTML = '<p class="text-center text-slate-400 py-3">Belum ada pengguna.</p>'; document.getElementById("app-stat-users").textContent = "0"; return; }
         const entries = Object.entries(data); document.getElementById("app-stat-users").textContent = entries.length;
-        list.innerHTML = entries.map(([uid, u]) => `<div class="flex items-center justify-between gap-2 border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div class="min-w-0"><p class="font-bold text-slate-800 truncate">${u.name || "-"}</p><p class="text-[11px] text-slate-500 truncate">${u.email || "-"}</p></div><select onchange="changeUserRole('${uid}', this.value)" class="border rounded-lg px-2 py-1 text-[11px] font-semibold bg-white"><option value="customer" ${(u.role || "customer") === "customer" ? "selected" : ""}>Pelanggan</option><option value="driver" ${u.role === "driver" ? "selected" : ""}>Driver</option><option value="aplikator" ${u.role === "aplikator" ? "selected" : ""}>Aplikator</option></select></div>`).join("");
+        list.innerHTML = entries.map(([uid, u]) => `<div class="flex items-center justify-between gap-2 border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div class="min-w-0"><p class="font-bold text-slate-800 truncate">${u.name || "-"}</p><p class="text-[11px] text-slate-500 truncate">${u.email || "-"}</p><p class="text-[9px] font-mono text-slate-400 truncate">ID: ${uid}</p></div><select onchange="changeUserRole('${uid}', this.value)" class="border rounded-lg px-2 py-1 text-[11px] font-semibold bg-white"><option value="customer" ${(u.role || "customer") === "customer" ? "selected" : ""}>Pelanggan</option><option value="driver" ${u.role === "driver" ? "selected" : ""}>Driver</option><option value="aplikator" ${u.role === "aplikator" ? "selected" : ""}>Aplikator</option></select></div>`).join("");
       });
     }
     function changeUserRole(uid, r) { if (currentRole === "aplikator") db.ref("users/" + uid + "/role").set(r); }
@@ -1154,7 +1229,126 @@
       box.scrollTop = box.scrollHeight;
     }
 
+    // ==================== DEPOSIT KOMISI & VALIDASI TOP-UP (ID DRIVER) ====================
+    function listenMyDriverDeposit() {
+      if (!currentUser) return;
+      document.getElementById("driver-uid-display").textContent = currentUser.uid;
+      db.ref("drivers/" + currentUser.uid + "/deposit").on("value", (snap) => {
+        const bal = Number(snap.val()) || 0;
+        const el = document.getElementById("driver-deposit-balance");
+        el.textContent = formatRupiah(bal);
+        el.className = bal < 0 ? "font-extrabold text-xl text-red-600" : "font-extrabold text-xl text-grab";
+      });
+
+      db.ref("topups").orderByChild("driverId").equalTo(currentUser.uid).on("value", (snap) => {
+        const box = document.getElementById("driver-topup-history");
+        const data = snap.val();
+        if (!data) { box.innerHTML = ""; return; }
+        box.innerHTML = Object.values(data).sort((a, b) => b.createdAt - a.createdAt).slice(0, 3).map((t) => {
+          const badge = t.status === "approved"
+            ? "bg-emerald-100 text-emerald-800"
+            : (t.status === "rejected" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800");
+          return `<div class="flex justify-between items-center border rounded-lg px-2.5 py-1.5 bg-slate-50">
+            <span>${formatRupiah(t.amount)} • ${t.note || "-"}</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badge}">${t.status}</span>
+          </div>`;
+        }).join("");
+      });
+    }
+
+    function copyDriverId() {
+      if (!currentUser) return;
+      navigator.clipboard.writeText(currentUser.uid).then(() => alert("ID Driver disalin: " + currentUser.uid));
+    }
+
+    function requestDriverTopup(e) {
+      e.preventDefault();
+      if (!currentUser || (currentRole !== "driver" && currentRole !== "aplikator")) return;
+      const amount = Number(document.getElementById("topup-amount").value);
+      const note = document.getElementById("topup-note").value.trim();
+      if (amount < 10000) return alert("Minimal top-up Rp 10.000");
+      const ref = db.ref("topups").push();
+      ref.set({
+        id: ref.key,
+        driverId: currentUser.uid,
+        driverName: currentUserProfile?.name || "Driver",
+        amount,
+        note: note || "Transfer bank/QRIS",
+        status: "pending",
+        createdAt: Date.now()
+      }).then(() => {
+        document.getElementById("topup-amount").value = "";
+        document.getElementById("topup-note").value = "";
+        alert("Pengajuan top-up terkirim! Tunggu validasi Aplikator.");
+      });
+    }
+
+    function loadAplikatorTopups() {
+      if (currentRole !== "aplikator") return;
+      db.ref("topups").on("value", (snap) => {
+        const list = document.getElementById("aplikator-topups-list");
+        const data = snap.val();
+        if (!data) {
+          list.innerHTML = '<p class="text-center text-slate-400 py-2">Belum ada pengajuan top-up.</p>';
+          return;
+        }
+        const items = Object.values(data).sort((a, b) => b.createdAt - a.createdAt);
+        list.innerHTML = items.map((t) => {
+          const isPending = t.status === "pending";
+          return `<div class="border rounded-xl p-2.5 bg-slate-50 space-y-1.5">
+            <div class="flex justify-between items-start gap-2">
+              <div class="min-w-0">
+                <p class="font-bold text-slate-800">${t.driverName} • ${formatRupiah(t.amount)}</p>
+                <p class="text-[10px] font-mono text-slate-500 truncate">ID: ${t.driverId}</p>
+                <p class="text-[11px] text-slate-600">${t.note || "-"}</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${t.status === "approved" ? "bg-emerald-100 text-emerald-800" : (t.status === "rejected" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800")}">${t.status}</span>
+            </div>
+            ${isPending ? `<div class="flex gap-1.5">
+              <button onclick="approveTopup('${t.id}', '${t.driverId}', ${t.amount})" class="flex-1 bg-grab text-white py-1.5 rounded-lg font-bold">Validasi & Tambah</button>
+              <button onclick="rejectTopup('${t.id}')" class="bg-red-500 text-white px-3 py-1.5 rounded-lg font-bold">Tolak</button>
+            </div>` : ""}
+          </div>`;
+        }).join("");
+      });
+    }
+
+    function approveTopup(topupId, driverId, amount) {
+      if (currentRole !== "aplikator") return;
+      if (!confirm(`Validasi top-up ${formatRupiah(amount)} untuk ID Driver:\n${driverId}?`)) return;
+      db.ref("drivers/" + driverId + "/deposit").transaction((current) => (Number(current) || 0) + Number(amount))
+        .then(() => db.ref("topups/" + topupId).update({ status: "approved", validatedAt: Date.now() }))
+        .then(() => alert("Top-up berhasil divalidasi dan saldo driver bertambah!"));
+    }
+
+    function rejectTopup(topupId) {
+      if (currentRole !== "aplikator") return;
+      if (confirm("Tolak pengajuan top-up ini?")) {
+        db.ref("topups/" + topupId).update({ status: "rejected", validatedAt: Date.now() });
+      }
+    }
+
+    function manualTopupByDriverId(e) {
+      e.preventDefault();
+      if (currentRole !== "aplikator") return;
+      const driverId = document.getElementById("manual-topup-uid").value.trim();
+      const amount = Number(document.getElementById("manual-topup-amount").value);
+      if (!driverId || amount < 1000) return alert("ID Driver & nominal wajib diisi.");
+      db.ref("users/" + driverId).once("value").then((snap) => {
+        if (!snap.exists()) return alert("ID Driver tidak ditemukan di database!");
+        const u = snap.val();
+        if (!confirm(`Top-up manual ${formatRupiah(amount)} ke ${u.name} (${u.email})?`)) return;
+        return db.ref("drivers/" + driverId + "/deposit").transaction((cur) => (Number(cur) || 0) + amount)
+          .then(() => {
+            document.getElementById("manual-topup-uid").value = "";
+            document.getElementById("manual-topup-amount").value = "";
+            alert("Saldo deposit " + u.name + " berhasil ditambahkan!");
+          });
+      });
+    }
+
     hitungOngkirOtomatis();
+
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("/sw.js").catch(() => {});
