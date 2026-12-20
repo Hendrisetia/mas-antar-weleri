@@ -18,7 +18,6 @@
     #map { height: 270px; width: 100%; border-radius: 0 0 24px 24px; z-index: 1; }
     .bottom-sheet { border-radius: 24px 24px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,0.08); }
     .nav-active { color: #00B14F; font-weight: 700; }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
   </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
@@ -31,7 +30,6 @@
 
       <!-- TAB 1: BERANDA (GAYA GRAB) -->
       <section id="cust-panel-home" class="flex-1 bg-slate-50">
-        <!-- Header Hijau Melengkung -->
         <div class="bg-grab text-white px-4 pt-5 pb-10 rounded-b-[28px] relative">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2.5">
@@ -46,7 +44,6 @@
                 </p>
               </div>
             </div>
-            <!-- Tombol Switch Role Cepat (muncul khusus Driver/Aplikator) -->
             <div class="flex gap-1">
               <button onclick="switchAppView('driver')" id="btn-view-driver"
                 class="hidden text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1.5 rounded-xl font-semibold backdrop-blur">
@@ -59,7 +56,6 @@
             </div>
           </div>
 
-          <!-- Search Bar "Mau antar apa hari ini?" -->
           <button onclick="openOrderFlow('kurir')"
             class="mt-5 w-full bg-white text-slate-600 rounded-2xl px-4 py-3.5 shadow-md flex items-center gap-3 text-left active:scale-[0.99] transition">
             <i class="fa-solid fa-magnifying-glass text-grab text-base"></i>
@@ -69,7 +65,6 @@
         </div>
 
         <div class="px-4 -mt-5 space-y-4 pb-6">
-          <!-- Kartu Status & Info Tarif -->
           <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="w-9 h-9 rounded-xl bg-emerald-50 text-grab flex items-center justify-center">
@@ -86,7 +81,6 @@
             </div>
           </div>
 
-          <!-- Grid Ikon Layanan ala Grab -->
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
             <h2 class="font-bold text-sm text-slate-800 mb-3.5">Layanan Mas Anter</h2>
             <div class="grid grid-cols-4 gap-3 text-center">
@@ -120,7 +114,7 @@
             </div>
           </div>
 
-          <!-- Kartu Pesanan Aktif (muncul jika ada pesanan aktif) -->
+          <!-- Kartu Pesanan Aktif -->
           <div id="active-order-card" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-grab space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
@@ -132,6 +126,12 @@
               </span>
             </div>
             <div id="my-order-detail" class="text-xs text-slate-600 space-y-1"></div>
+
+            <!-- Tombol Batalkan Pesanan -->
+            <button type="button" id="btn-cancel-order" onclick="cancelActiveOrder()"
+              class="hidden w-full py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 border border-red-200 hover:bg-red-100 transition">
+              <i class="fa-solid fa-xmark mr-1"></i> Batalkan Pesanan
+            </button>
 
             <!-- Rating -->
             <div id="rating-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-center space-y-1.5">
@@ -162,7 +162,6 @@
             </div>
           </div>
 
-          <!-- Banner Info Layanan Lokal -->
           <div class="bg-gradient-to-r from-[#00B14F] to-emerald-600 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
             <div class="space-y-1">
               <span class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full">Layanan Lokal Weleri</span>
@@ -188,11 +187,9 @@
           </button>
         </div>
 
-        <!-- Bottom Sheet Form Pemesanan -->
         <div class="bottom-sheet bg-white -mt-4 relative z-10 px-4 pt-3 pb-6 flex-1 space-y-3">
           <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
 
-          <!-- Pilih Mode Pin -->
           <div class="grid grid-cols-2 gap-2 text-xs">
             <button type="button" onclick="setPickMode('pickup')" id="btn-pick-pickup"
               class="py-2 rounded-xl font-bold border-2 border-grab bg-emerald-50 text-grab transition">
@@ -233,14 +230,12 @@
             <input type="text" id="order-note" placeholder="Catatan / titipan belanja (opsional)"
               class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
 
-            <!-- Ringkasan Jarak -->
             <div class="flex justify-between text-[11px] text-slate-500 px-1">
               <span>Jemput: <strong id="dist-driver-pickup" class="text-slate-700">-</strong></span>
               <span>Antar: <strong id="dist-pickup-dropoff" class="text-slate-700">-</strong></span>
               <span>Total: <strong id="dist-total" class="text-slate-700">-</strong></span>
             </div>
 
-            <!-- Bar Metode Bayar & Harga -->
             <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5">
               <div>
                 <select id="payment-method" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none">
@@ -324,7 +319,7 @@
         </div>
       </section>
 
-      <!-- BOTTOM NAVIGATION BAR (ALA GRAB) -->
+      <!-- BOTTOM NAVIGATION BAR -->
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around z-40">
         <button onclick="switchCustTab('home')" id="nav-home" class="nav-active flex flex-col items-center gap-0.5 text-[10px] w-16">
           <i class="fa-solid fa-house text-lg"></i><span>Beranda</span>
@@ -551,7 +546,6 @@
     let lastCalc = { pickupKm: 0, deliveryKm: 0, totalKm: 0, pickupFee: 0, price: 8000 };
     let soundEnabled = true, knownOrderIds = new Set(), ordersInitialLoaded = false;
 
-    // 1. NAVIGASI TAB & ALUR GRAB
     function switchCustTab(tab) {
       ["home", "order", "room", "history", "account"].forEach((t) => {
         document.getElementById("cust-panel-" + t).classList.toggle("hidden", t !== tab);
@@ -579,7 +573,6 @@
       if (view === "driver" && myDriverOnline) startDriverGps();
     }
 
-    // 2. PENGATURAN TARIF
     db.ref("settings").on("value", (snap) => {
       const s = snap.val();
       if (s) {
@@ -618,7 +611,6 @@
       }).then(() => alert("Pengaturan disimpan!"));
     }
 
-    // 3. NOTIFIKASI SUARA
     function toggleSound() {
       soundEnabled = !soundEnabled;
       const btn = document.getElementById("btn-sound-toggle");
@@ -640,7 +632,6 @@
       } catch (e) {}
     }
 
-    // 4. AUTENTIKASI
     function openAuthModal() { document.getElementById("auth-modal").classList.remove("hidden"); }
     function closeAuthModal() { document.getElementById("auth-modal").classList.add("hidden"); }
     function toggleAuthForm(mode) {
@@ -705,7 +696,6 @@
       });
     });
 
-    // 5. PETA & ALGORITMA HITUNG JARAK
     const map = L.map("map", { zoomControl: false }).setView(WELERI_CENTER, 13);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
 
@@ -807,7 +797,6 @@
 
     function formatRupiah(angka) { return "Rp " + Math.round(angka || 0).toLocaleString("id-ID"); }
 
-    // 6. MULTI-DRIVER
     db.ref("drivers").on("value", (snap) => {
       allDrivers = snap.val() || {};
       let onlineCount = 0;
@@ -864,7 +853,6 @@
       document.getElementById("driver-gps-status").textContent = "GPS tidak aktif (OFFLINE)";
     }
 
-    // 7. PESANAN, RATING, RIWAYAT
     document.getElementById("order-form").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!currentUser) { openAuthModal(); return alert("Silakan Masuk / Daftar akun terlebih dahulu."); }
@@ -897,22 +885,58 @@
     function listenMyOrder(orderId) {
       if (!orderId) return;
       db.ref("orders/" + orderId).on("value", (snap) => {
-        const order = snap.val(); if (!order) return;
+        const order = snap.val();
+        if (!order) {
+          document.getElementById("active-order-card").classList.add("hidden");
+          return;
+        }
         document.getElementById("active-order-card").classList.remove("hidden");
         const st = statusLabels[order.status] || statusLabels.menunggu;
         const badge = document.getElementById("my-order-status");
-        badge.textContent = st.text; badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + st.cls;
-        document.getElementById("my-order-detail").innerHTML = `<p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff}</p><p><strong>Bayar:</strong> ${order.payment || "COD"} • <strong>Ongkir:</strong> ${formatRupiah(order.price)}</p>${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}`;
-        const rb = document.getElementById("rating-box"), rs = document.getElementById("rating-stars"), rd = document.getElementById("rating-done-text");
+        badge.textContent = st.text;
+        badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + st.cls;
+        document.getElementById("my-order-detail").innerHTML = `
+          <p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff}</p>
+          <p><strong>Bayar:</strong> ${order.payment || "COD"} • <strong>Ongkir:</strong> ${formatRupiah(order.price)}</p>
+          ${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}
+        `;
+
+        const btnCancel = document.getElementById("btn-cancel-order");
+        if (btnCancel) btnCancel.classList.toggle("hidden", order.status !== "menunggu");
+
+        const rb = document.getElementById("rating-box");
+        const rs = document.getElementById("rating-stars");
+        const rd = document.getElementById("rating-done-text");
         if (order.status === "selesai") {
           rb.classList.remove("hidden");
-          if (order.rating) { rs.classList.add("hidden"); rd.classList.remove("hidden"); rd.textContent = `Anda memberi ${"★".repeat(order.rating)}`; }
-          else { rs.classList.remove("hidden"); rd.classList.add("hidden"); }
-        } else rb.classList.add("hidden");
+          if (order.rating) {
+            rs.classList.add("hidden");
+            rd.classList.remove("hidden");
+            rd.textContent = `Anda memberi ${"★".repeat(order.rating)}`;
+          } else {
+            rs.classList.remove("hidden");
+            rd.classList.add("hidden");
+          }
+        } else {
+          rb.classList.add("hidden");
+        }
       });
       db.ref("chats/" + orderId).on("value", (snap) => renderOrderChat("cust-chat-box", snap.val(), "customer"));
     }
     if (activeOrderId) listenMyOrder(activeOrderId);
+
+    function cancelActiveOrder() {
+      if (!activeOrderId) return;
+      if (!confirm("Yakin ingin membatalkan pesanan ini?")) return;
+      db.ref("orders/" + activeOrderId).update({ status: "ditolak", note: "(Dibatalkan pelanggan)" })
+        .then(() => {
+          localStorage.removeItem("mas_anter_order_id");
+          activeOrderId = null;
+          document.getElementById("active-order-card").classList.add("hidden");
+          alert("Pesanan berhasil dibatalkan.");
+        });
+    }
+
     function submitRating(stars) { if (activeOrderId) db.ref("orders/" + activeOrderId + "/rating").set(stars); }
 
     function loadCustomerHistory() {
@@ -927,7 +951,6 @@
       });
     }
 
-    // 8. ROOM CHAT
     db.ref("public_chat").limitToLast(50).on("value", (snap) => {
       renderPublicChat("public-chat-box", snap.val(), "customer");
       renderPublicChat("driver-public-chat-box", snap.val(), "driver");
@@ -951,7 +974,6 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // 9. PESANAN DRIVER & APLIKATOR
     db.ref("orders").on("value", (snap) => {
       const data = snap.val();
       allOrders = data ? Object.values(data).sort((a, b) => b.createdAt - a.createdAt) : [];
@@ -988,11 +1010,34 @@
         appC.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesanan.</p>'; return;
       }
 
-      const vis = allOrders.filter((o) => o.status === "menunggu" || !o.driverId || (currentUser && o.driverId === currentUser.uid) || currentRole === "aplikator");
+      const vis = allOrders.filter((o) =>
+        o.status === "menunggu" || !o.driverId || (currentUser && o.driverId === currentUser.uid) || currentRole === "aplikator"
+      );
+
       drvC.innerHTML = vis.map((o) => {
         const st = statusLabels[o.status] || statusLabels.menunggu;
-        const mapsP = o.pickupCoords ? `https://www.google.com/maps?q=${o.pickupCoords.lat},${o.pickupCoords.lng}` : null;
-        return `<div class="border border-slate-100 rounded-2xl p-3 bg-slate-50 space-y-2"><div class="flex justify-between gap-2"><div><p class="font-bold text-slate-800">${o.name} <span class="font-normal text-slate-500">(${o.payment || "COD"})</span></p><p class="text-slate-600">${o.pickup} → ${o.dropoff}</p><p class="font-bold text-grab">${formatRupiah(o.price)}</p>${o.rating ? `<p class="text-amber-500">${"★".repeat(o.rating)}</p>` : ""}</div><span class="h-fit text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span></div>${o.note ? `<p class="bg-white p-2 rounded-lg border text-slate-600">${o.note}</p>` : ""}<div class="flex flex-wrap gap-1.5">${o.status === "menunggu" ? `<button onclick="acceptOrder('${o.id}')" class="bg-grab text-white px-3 py-1.5 rounded-xl font-bold">Terima</button><button onclick="updateOrderStatus('${o.id}', 'ditolak')" class="bg-red-500 text-white px-3 py-1.5 rounded-xl font-bold">Tolak</button>` : ""}${o.status === "diterima" ? `<button onclick="updateOrderStatus('${o.id}', 'mengantar')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold">Mulai Antar</button>` : ""}${o.status === "mengantar" ? `<button onclick="updateOrderStatus('${o.id}', 'selesai')" class="bg-grab text-white px-3 py-1.5 rounded-xl font-bold">Selesai</button>` : ""}<button onclick="openDriverChat('${o.id}', '${o.name}')" class="bg-amber-500 text-white px-3 py-1.5 rounded-xl font-bold">Chat</button>${mapsP ? `<a href="${mapsP}" target="_blank" class="bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold">Navigasi</a>` : ""}</div></div>`;
+        const mapsPickup = o.pickupCoords ? `https://www.google.com/maps?q=${o.pickupCoords.lat},${o.pickupCoords.lng}` : null;
+        const mapsDropoff = o.dropoffCoords ? `https://www.google.com/maps?q=${o.dropoffCoords.lat},${o.dropoffCoords.lng}` : null;
+        return `<div class="border border-slate-100 rounded-2xl p-3 bg-slate-50 space-y-2">
+          <div class="flex justify-between gap-2">
+            <div>
+              <p class="font-bold text-slate-800">${o.name} <span class="font-normal text-slate-500">(${o.payment || "COD"})</span></p>
+              <p class="text-slate-600">${o.pickup} → ${o.dropoff}</p>
+              <p class="font-bold text-grab">${formatRupiah(o.price)}</p>
+              ${o.rating ? `<p class="text-amber-500">${"★".repeat(o.rating)}</p>` : ""}
+            </div>
+            <span class="h-fit text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span>
+          </div>
+          ${o.note ? `<p class="bg-white p-2 rounded-lg border text-slate-600">${o.note}</p>` : ""}
+          <div class="flex flex-wrap gap-1.5">
+            ${o.status === "menunggu" ? `<button onclick="acceptOrder('${o.id}')" class="bg-grab text-white px-3 py-1.5 rounded-xl font-bold">Terima</button><button onclick="updateOrderStatus('${o.id}', 'ditolak')" class="bg-red-500 text-white px-3 py-1.5 rounded-xl font-bold">Tolak</button>` : ""}
+            ${o.status === "diterima" ? `<button onclick="updateOrderStatus('${o.id}', 'mengantar')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold">Mulai Antar</button>` : ""}
+            ${o.status === "mengantar" ? `<button onclick="updateOrderStatus('${o.id}', 'selesai')" class="bg-grab text-white px-3 py-1.5 rounded-xl font-bold">Selesai</button>` : ""}
+            <button onclick="openDriverChat('${o.id}', '${o.name}')" class="bg-amber-500 text-white px-3 py-1.5 rounded-xl font-bold">Chat</button>
+            ${mapsPickup ? `<a href="${mapsPickup}" target="_blank" class="bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold"><i class="fa-solid fa-location-dot mr-1"></i>Jemput</a>` : ""}
+            ${mapsDropoff ? `<a href="${mapsDropoff}" target="_blank" class="bg-emerald-700 text-white px-3 py-1.5 rounded-xl font-bold"><i class="fa-solid fa-flag-checkered mr-1"></i>Tujuan</a>` : ""}
+          </div>
+        </div>`;
       }).join("");
 
       appC.innerHTML = allOrders.map((o) => `<div class="flex items-center justify-between border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div><p class="font-bold text-slate-800">${o.name} • ${formatRupiah(o.price)}</p><p class="text-[11px] text-slate-500">${o.pickup} → ${o.dropoff} • ${o.status}</p></div><button onclick="deleteOrder('${o.id}')" class="text-red-500 px-2"><i class="fa-solid fa-trash"></i></button></div>`).join("");
@@ -1002,7 +1047,6 @@
     function updateOrderStatus(id, s) { db.ref("orders/" + id + "/status").set(s); }
     function deleteOrder(id) { if (currentRole === "aplikator" && confirm("Hapus pesanan?")) db.ref("orders/" + id).remove(); }
 
-    // 10. KELOLA USER APLIKATOR
     function loadAplikatorUsers() {
       db.ref("users").on("value", (snap) => {
         const list = document.getElementById("aplikator-users-list"), data = snap.val();
@@ -1013,7 +1057,6 @@
     }
     function changeUserRole(uid, r) { if (currentRole === "aplikator") db.ref("users/" + uid + "/role").set(r); }
 
-    // 11. CHAT PRIVAT
     function openDriverChat(id, name) {
       selectedDriverChatOrderId = id; document.getElementById("driver-chat-title").textContent = "Chat: " + name;
       document.getElementById("driver-chat-modal").classList.remove("hidden");
