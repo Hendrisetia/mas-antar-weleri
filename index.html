@@ -26,8 +26,8 @@
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Container Aplikasi Mobile-First -->
-  <div class="max-w-md w-full mx-auto bg-white min-h-screen flex flex-col relative shadow-xl">
+  <!-- Container Utama Dinamis (HP max-w-md, Admin Desktop max-w-6xl) -->
+  <div id="app-container" class="max-w-md w-full mx-auto bg-white min-h-screen flex flex-col relative shadow-xl transition-all duration-200">
 
     <!-- ==================== VIEW: PELANGGAN ==================== -->
     <div id="view-customer" class="flex-1 flex flex-col pb-20">
@@ -145,7 +145,7 @@
               <i class="fa-solid fa-xmark mr-1"></i> Batalkan Pesanan
             </button>
 
-            <!-- Rating -->
+            <!-- Rating & Tombol Tutup Auto-Hide -->
             <div id="rating-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-center space-y-1.5">
               <p class="text-xs font-bold text-amber-900">Pesanan Selesai! Beri bintang untuk driver:</p>
               <div class="flex justify-center gap-2 text-2xl" id="rating-stars">
@@ -156,6 +156,10 @@
                 <button type="button" onclick="submitRating(5)" class="text-amber-400">★</button>
               </div>
               <p id="rating-done-text" class="hidden text-xs font-semibold text-grab"></p>
+              <button type="button" onclick="clearActiveOrderCard()"
+                class="mt-2 w-full py-2 rounded-xl text-xs font-bold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition">
+                Tutup & Kembali ke Beranda
+              </button>
             </div>
 
             <!-- Chat Privat Pesanan -->
@@ -466,78 +470,88 @@
       </div>
     </div>
 
-    <!-- ==================== VIEW: APLIKATOR / ADMIN ==================== -->
+    <!-- ==================== VIEW: APLIKATOR / ADMIN (RESPONSIF HP & DESKTOP) ==================== -->
     <div id="view-aplikator" class="hidden flex-1 bg-slate-50 pb-10">
-      <div class="bg-slate-900 text-white px-4 py-4 flex items-center justify-between sticky top-0 z-20">
+      <div class="bg-slate-900 text-white px-4 lg:px-6 py-4 flex items-center justify-between sticky top-0 z-20">
         <div>
           <p class="text-[10px] text-amber-300">Panel Pengelola</p>
-          <h2 class="font-bold text-base">Aplikator Mas Anter</h2>
+          <h2 class="font-bold text-base lg:text-lg">Aplikator Mas Anter</h2>
         </div>
         <div class="flex gap-1.5">
-          <button onclick="switchAppView('driver')" class="text-xs bg-white/15 px-3 py-1.5 rounded-xl font-semibold">Driver</button>
-          <button onclick="switchAppView('customer')" class="text-xs bg-grab px-3 py-1.5 rounded-xl font-bold">Beranda</button>
+          <button onclick="switchAppView('driver')" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1.5 rounded-xl font-semibold transition">Driver</button>
+          <button onclick="switchAppView('customer')" class="text-xs bg-grab hover:opacity-90 px-3 py-1.5 rounded-xl font-bold transition">Beranda</button>
         </div>
       </div>
 
-      <div class="p-4 space-y-4">
-        <div class="bg-slate-900 text-white rounded-2xl p-4 grid grid-cols-2 gap-3 text-xs">
+      <div class="p-4 lg:p-6 space-y-4 lg:space-y-6">
+        <!-- Statistik: 2 kolom di HP, 4 kolom di Desktop -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
           <div class="bg-slate-800 p-3 rounded-xl">
-            <p class="text-slate-400">Driver Online / Akun</p>
-            <p class="font-bold text-base"><span id="app-stat-online">0</span> / <span id="app-stat-users">0</span></p>
+            <p class="text-slate-400">Driver Online</p>
+            <p class="font-bold text-lg text-emerald-400"><span id="app-stat-online">0</span></p>
+          </div>
+          <div class="bg-slate-800 p-3 rounded-xl">
+            <p class="text-slate-400">Total Akun</p>
+            <p class="font-bold text-lg"><span id="app-stat-users">0</span></p>
           </div>
           <div class="bg-slate-800 p-3 rounded-xl">
             <p class="text-slate-400">Komisi (<span id="app-label-komisi">10</span>%)</p>
-            <p id="app-stat-komisi" class="font-bold text-base text-amber-300">Rp 0</p>
+            <p id="app-stat-komisi" class="font-bold text-lg text-amber-300">Rp 0</p>
           </div>
-          <div class="col-span-2 bg-slate-800 p-3 rounded-xl flex justify-between items-center">
-            <span class="text-slate-400">Total Omzet Selesai</span>
-            <span id="app-stat-omzet" class="font-bold text-base text-emerald-400">Rp 0</span>
+          <div class="bg-slate-800 p-3 rounded-xl">
+            <p class="text-slate-400">Total Omzet Selesai</p>
+            <p id="app-stat-omzet" class="font-bold text-lg text-emerald-400">Rp 0</p>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
-          <h3 class="font-bold text-sm text-slate-800">Pengaturan Tarif, Komisi & QRIS</h3>
-          <form onsubmit="saveTariffSettings(event)" class="grid grid-cols-2 gap-2.5 text-xs">
-            <div><label class="text-slate-500">Dasar Kurir (Rp)</label><input type="number" id="set-base-kurir" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
-            <div><label class="text-slate-500">Dasar Makanan (Rp)</label><input type="number" id="set-base-makanan" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
-            <div><label class="text-slate-500">Tarif Antar / km</label><input type="number" id="set-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
-            <div><label class="text-slate-500">Gratis Jemput (km)</label><input type="number" id="set-pickup-free" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
-            <div><label class="text-slate-500">Biaya Jemput / km</label><input type="number" id="set-pickup-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
-            <div><label class="text-slate-500">Komisi (%)</label><input type="number" id="set-komisi" min="0" max="50" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
-            <div class="col-span-2"><label class="text-slate-500">URL Gambar QRIS (opsional)</label><input type="url" id="set-qris-url" placeholder="https://.../qris.png" class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
-            <button type="submit" class="col-span-2 bg-slate-900 text-amber-300 font-bold py-2.5 rounded-xl">Simpan Pengaturan</button>
-          </form>
-        </div>
-
-        <!-- Validasi Top-Up Deposit Driver -->
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
-          <h3 class="font-bold text-sm text-slate-800">Validasi Top-Up Deposit Driver</h3>
-          <div id="aplikator-topups-list" class="space-y-2 text-xs">
-            <p class="text-center text-slate-400 py-2">Belum ada pengajuan top-up.</p>
-          </div>
-
-          <div class="border-t pt-3 space-y-2">
-            <p class="text-xs font-bold text-slate-700">Top-Up Manual (Pakai ID Driver)</p>
-            <form onsubmit="manualTopupByDriverId(event)" class="space-y-2 text-xs">
-              <input type="text" id="manual-topup-uid" required placeholder="Paste ID Driver (UID) di sini"
-                class="w-full px-3 py-2 border rounded-xl font-mono text-[11px]" />
-              <div class="flex gap-2">
-                <input type="number" id="manual-topup-amount" min="1000" required placeholder="Nominal (Rp)"
-                  class="flex-1 px-3 py-2 border rounded-xl" />
-                <button type="submit" class="bg-slate-900 text-amber-300 font-bold px-4 py-2 rounded-xl">Tambah</button>
-              </div>
+        <!-- Baris Tengah: Pengaturan Tarif & Validasi Top-Up berdampingan di Desktop -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-3 h-fit">
+            <h3 class="font-bold text-sm text-slate-800">Pengaturan Tarif, Komisi & QRIS</h3>
+            <form onsubmit="saveTariffSettings(event)" class="grid grid-cols-2 gap-2.5 text-xs">
+              <div><label class="text-slate-500">Dasar Kurir (Rp)</label><input type="number" id="set-base-kurir" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+              <div><label class="text-slate-500">Dasar Makanan (Rp)</label><input type="number" id="set-base-makanan" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+              <div><label class="text-slate-500">Tarif Antar / km</label><input type="number" id="set-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+              <div><label class="text-slate-500">Gratis Jemput (km)</label><input type="number" id="set-pickup-free" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+              <div><label class="text-slate-500">Biaya Jemput / km</label><input type="number" id="set-pickup-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+              <div><label class="text-slate-500">Komisi (%)</label><input type="number" id="set-komisi" min="0" max="50" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+              <div class="col-span-2"><label class="text-slate-500">URL Gambar QRIS (opsional)</label><input type="url" id="set-qris-url" placeholder="https://.../qris.png" class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+              <button type="submit" class="col-span-2 bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 rounded-xl transition">Simpan Pengaturan</button>
             </form>
           </div>
+
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-3 h-fit">
+            <h3 class="font-bold text-sm text-slate-800">Validasi Top-Up Deposit Driver</h3>
+            <div id="aplikator-topups-list" class="space-y-2 text-xs max-h-64 overflow-y-auto pr-1">
+              <p class="text-center text-slate-400 py-2">Belum ada pengajuan top-up.</p>
+            </div>
+
+            <div class="border-t pt-3 space-y-2">
+              <p class="text-xs font-bold text-slate-700">Top-Up Manual (Pakai ID Driver)</p>
+              <form onsubmit="manualTopupByDriverId(event)" class="space-y-2 text-xs">
+                <input type="text" id="manual-topup-uid" required placeholder="Paste ID Driver (UID) di sini"
+                  class="w-full px-3 py-2 border rounded-xl font-mono text-[11px]" />
+                <div class="flex gap-2">
+                  <input type="number" id="manual-topup-amount" min="1000" required placeholder="Nominal (Rp)"
+                    class="flex-1 px-3 py-2 border rounded-xl" />
+                  <button type="submit" class="bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold px-4 py-2 rounded-xl transition">Tambah</button>
+                </div>
+              </form>
+            </div>
+          </div>
         </div>
 
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
-          <h3 class="font-bold text-sm text-slate-800">Kelola Pengguna & Role</h3>
-          <div id="aplikator-users-list" class="space-y-2 text-xs"></div>
-        </div>
+        <!-- Baris Bawah: Pengguna & Semua Pesanan berdampingan di Desktop -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-2.5">
+            <h3 class="font-bold text-sm text-slate-800">Kelola Pengguna & Role</h3>
+            <div id="aplikator-users-list" class="space-y-2 text-xs max-h-96 overflow-y-auto pr-1"></div>
+          </div>
 
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
-          <h3 class="font-bold text-sm text-slate-800">Semua Pesanan</h3>
-          <div id="aplikator-orders-list" class="space-y-2 text-xs"></div>
+          <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-2.5">
+            <h3 class="font-bold text-sm text-slate-800">Semua Pesanan</h3>
+            <div id="aplikator-orders-list" class="space-y-2 text-xs max-h-96 overflow-y-auto pr-1"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -639,6 +653,16 @@
 
     function switchAppView(view) {
       currentView = view;
+      const container = document.getElementById("app-container");
+      if (container) {
+        if (view === "aplikator") {
+          container.classList.remove("max-w-md");
+          container.classList.add("max-w-6xl");
+        } else {
+          container.classList.remove("max-w-6xl");
+          container.classList.add("max-w-md");
+        }
+      }
       document.getElementById("view-customer").classList.toggle("hidden", view !== "customer");
       document.getElementById("view-driver").classList.toggle("hidden", view !== "driver");
       document.getElementById("view-aplikator").classList.toggle("hidden", view !== "aplikator");
@@ -1013,8 +1037,8 @@
       if (!orderId) return;
       db.ref("orders/" + orderId).on("value", (snap) => {
         const order = snap.val();
-        if (!order) {
-          document.getElementById("active-order-card").classList.add("hidden");
+        if (!order || order.status === "ditolak") {
+          clearActiveOrderCard();
           return;
         }
         document.getElementById("active-order-card").classList.remove("hidden");
@@ -1066,14 +1090,27 @@
       if (!confirm("Yakin ingin membatalkan pesanan ini?")) return;
       db.ref("orders/" + activeOrderId).update({ status: "ditolak", note: "(Dibatalkan pelanggan)" })
         .then(() => {
-          localStorage.removeItem("mas_anter_order_id");
-          activeOrderId = null;
-          document.getElementById("active-order-card").classList.add("hidden");
+          clearActiveOrderCard();
           alert("Pesanan berhasil dibatalkan.");
         });
     }
 
-    function submitRating(stars) { if (activeOrderId) db.ref("orders/" + activeOrderId + "/rating").set(stars); }
+    function submitRating(stars) {
+      if (!activeOrderId) return;
+      db.ref("orders/" + activeOrderId + "/rating").set(stars).then(() => {
+        setTimeout(() => clearActiveOrderCard(), 800);
+      });
+    }
+
+    function clearActiveOrderCard() {
+      if (activeOrderId) {
+        db.ref("orders/" + activeOrderId).off();
+        db.ref("chats/" + activeOrderId).off();
+      }
+      localStorage.removeItem("mas_anter_order_id");
+      activeOrderId = null;
+      document.getElementById("active-order-card").classList.add("hidden");
+    }
 
     function loadCustomerHistory() {
       if (!currentUser) return;
@@ -1238,6 +1275,10 @@
         const el = document.getElementById("driver-deposit-balance");
         el.textContent = formatRupiah(bal);
         el.className = bal < 0 ? "font-extrabold text-xl text-red-600" : "font-extrabold text-xl text-grab";
+        if (bal < 0 && myDriverOnline) {
+          db.ref("drivers/" + currentUser.uid + "/online").set(false);
+          stopDriverGps();
+        }
       });
 
       db.ref("topups").orderByChild("driverId").equalTo(currentUser.uid).on("value", (snap) => {
