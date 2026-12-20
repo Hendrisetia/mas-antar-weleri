@@ -1,19 +1,14 @@
 {
   "name": "Mas Anter Weleri",
   "short_name": "Mas Anter",
-  "description": "Kurir, titip beli makanan, dan antar jemput lokal area Weleri.",
-  "start_url": "/",
+  "description": "Kurir, titip beli makanan, dan antar jemput lokal Weleri, Kendal.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#00B14F",
-  "theme_color": "#00B14F",
   "orientation": "portrait",
+  "background_color": "#f4f5f7",
+  "theme_color": "#00B14F",
   "icons": [
-    {
-      "src": "https://cdn-icons-png.flaticon.com/512/3063/3063822.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
     {
       "src": "https://cdn-icons-png.flaticon.com/512/3063/3063822.png",
       "sizes": "512x512",
