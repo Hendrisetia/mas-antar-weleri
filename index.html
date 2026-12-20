@@ -423,7 +423,7 @@
           </div>
         </div>
 
-        <!-- Dompet Deposit Komisi Driver -->
+        <!-- Dompet Deposit Komisi Driver (Flow Mudah 1-2-3) -->
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -432,22 +432,46 @@
             </div>
             <button type="button" onclick="copyDriverId()"
               class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl font-bold transition">
-              <i class="fa-regular fa-copy mr-1"></i> Salin ID Driver
+              <i class="fa-regular fa-copy mr-1"></i> Salin ID
             </button>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-[11px]">
-            <span class="text-slate-500">ID Driver Anda:</span>
-            <p id="driver-uid-display" class="font-mono font-bold text-slate-800 break-all">-</p>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5 text-[11px] space-y-1">
+            <p class="font-bold text-emerald-900"><i class="fa-solid fa-circle-info mr-1"></i> Cara Top-Up Saldo:</p>
+            <p class="text-emerald-800">1. Transfer ke <strong>QRIS / Rekening Admin</strong> (tanya via menu CS jika perlu).</p>
+            <p class="text-emerald-800">2. Pilih nominal &amp; isi nama pengirim di bawah, lalu klik <strong>Ajukan</strong>.</p>
+            <p class="text-emerald-800">3. Tunggu validasi admin — saldo masuk otomatis.</p>
+          </div>
+
+          <!-- QRIS Admin untuk Top-Up Driver (tampil otomatis jika URL QRIS diatur) -->
+          <div id="driver-topup-qris-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center space-y-1.5">
+            <p class="text-[11px] font-bold text-slate-700"><i class="fa-solid fa-qrcode text-grab mr-1"></i> QRIS Admin untuk Top-Up</p>
+            <img id="driver-topup-qris-img" src="" alt="QRIS Admin" class="w-40 h-40 mx-auto object-contain rounded-lg border bg-white p-1" />
+          </div>
+
+          <!-- Tombol Nominal Cepat -->
+          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+            <button type="button" onclick="document.getElementById('topup-amount').value=20000"
+              class="py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 font-bold text-slate-700 border">20rb</button>
+            <button type="button" onclick="document.getElementById('topup-amount').value=50000"
+              class="py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 font-bold text-slate-700 border">50rb</button>
+            <button type="button" onclick="document.getElementById('topup-amount').value=100000"
+              class="py-1.5 rounded-lg bg-slate-100 hover:bg-emerald-50 font-bold text-slate-700 border">100rb</button>
           </div>
 
           <form onsubmit="requestDriverTopup(event)" class="grid grid-cols-3 gap-2 text-xs">
             <input type="number" id="topup-amount" min="10000" step="5000" required placeholder="Nominal (min 10rb)"
               class="col-span-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
-            <button type="submit" class="bg-grab text-white font-bold rounded-xl px-3 py-2">Top-Up</button>
-            <input type="text" id="topup-note" placeholder="Catatan / Nama pengirim transfer"
+            <button type="submit" class="bg-grab text-white font-bold rounded-xl px-3 py-2">Ajukan</button>
+            <input type="text" id="topup-note" placeholder="Catatan / Nama pengirim (mis: DANA a.n. Budi)"
               class="col-span-3 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none" />
           </form>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-[10px]">
+            <span class="text-slate-400">ID Driver (otomatis terlampir):</span>
+            <p id="driver-uid-display" class="font-mono font-bold text-slate-600 break-all">-</p>
+          </div>
+
           <div id="driver-topup-history" class="space-y-1.5 text-[11px] text-slate-600"></div>
         </div>
 
@@ -701,6 +725,18 @@
       document.getElementById("set-komisi").value = tariff.komisiPercent;
       document.getElementById("set-qris-url").value = tariff.qrisUrl;
       document.getElementById("app-label-komisi").textContent = tariff.komisiPercent;
+
+      // Tampilkan QRIS Admin di kartu Top-Up Driver jika tersedia
+      const drvQrisBox = document.getElementById("driver-topup-qris-box");
+      if (drvQrisBox) {
+        if (tariff.qrisUrl) {
+          document.getElementById("driver-topup-qris-img").src = tariff.qrisUrl;
+          drvQrisBox.classList.remove("hidden");
+        } else {
+          drvQrisBox.classList.add("hidden");
+        }
+      }
+
       hitungOngkirOtomatis();
       renderOrders();
     });
@@ -1352,7 +1388,7 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // ==================== DEPOSIT KOMISI & VALIDASI TOP-UP (ID DRIVER) ====================
+    // ==================== DEPOSIT KOMISI & VALIDASI TOP-UP (FLOW MUDAH) ====================
     function listenMyDriverDeposit() {
       if (!currentUser) return;
       document.getElementById("driver-uid-display").textContent = currentUser.uid;
@@ -1406,7 +1442,7 @@
       }).then(() => {
         document.getElementById("topup-amount").value = "";
         document.getElementById("topup-note").value = "";
-        alert("Pengajuan top-up terkirim! Tunggu validasi Aplikator.");
+        alert("Pengajuan top-up terkirim! Tunggu validasi admin.");
       });
     }
 
