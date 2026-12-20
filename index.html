@@ -2,497 +2,517 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#059669" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#00B14F" />
   <title>Mas Anter Weleri - Kurir & Antar Jemput Lokal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
-    #map { height: 250px; width: 100%; border-radius: 14px; z-index: 1; }
+    :root { --grab-green: #00B14F; }
+    body { background-color: #f4f5f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .bg-grab { background-color: #00B14F; }
+    .text-grab { color: #00B14F; }
+    .border-grab { border-color: #00B14F; }
+    #map { height: 270px; width: 100%; border-radius: 0 0 24px 24px; z-index: 1; }
+    .bottom-sheet { border-radius: 24px 24px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,0.08); }
+    .nav-active { color: #00B14F; font-weight: 700; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="text-slate-800 min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="bg-emerald-600 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="bg-amber-400 text-emerald-900 w-9 h-9 rounded-xl flex items-center justify-center font-bold shadow">
-          <i class="fa-solid fa-motorcycle"></i>
+  <!-- Container Aplikasi Mobile-First -->
+  <div class="max-w-md w-full mx-auto bg-white min-h-screen flex flex-col relative shadow-xl">
+
+    <!-- ==================== VIEW: PELANGGAN ==================== -->
+    <div id="view-customer" class="flex-1 flex flex-col pb-20">
+
+      <!-- TAB 1: BERANDA (GAYA GRAB) -->
+      <section id="cust-panel-home" class="flex-1 bg-slate-50">
+        <!-- Header Hijau Melengkung -->
+        <div class="bg-grab text-white px-4 pt-5 pb-10 rounded-b-[28px] relative">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 bg-white text-grab rounded-2xl flex items-center justify-center shadow font-bold text-lg">
+                <i class="fa-solid fa-motorcycle"></i>
+              </div>
+              <div>
+                <h1 class="font-extrabold text-lg leading-tight tracking-tight">Mas Anter Weleri</h1>
+                <p class="text-[11px] text-emerald-100 flex items-center gap-1.5">
+                  <span id="status-dot" class="w-2 h-2 rounded-full bg-white/60 inline-block"></span>
+                  <span id="status-text">Memuat driver...</span>
+                </p>
+              </div>
+            </div>
+            <!-- Tombol Switch Role Cepat (muncul khusus Driver/Aplikator) -->
+            <div class="flex gap-1">
+              <button onclick="switchAppView('driver')" id="btn-view-driver"
+                class="hidden text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1.5 rounded-xl font-semibold backdrop-blur">
+                Driver
+              </button>
+              <button onclick="switchAppView('aplikator')" id="btn-view-aplikator"
+                class="hidden text-[11px] bg-slate-900 text-amber-300 px-2.5 py-1.5 rounded-xl font-bold">
+                Admin
+              </button>
+            </div>
+          </div>
+
+          <!-- Search Bar "Mau antar apa hari ini?" -->
+          <button onclick="openOrderFlow('kurir')"
+            class="mt-5 w-full bg-white text-slate-600 rounded-2xl px-4 py-3.5 shadow-md flex items-center gap-3 text-left active:scale-[0.99] transition">
+            <i class="fa-solid fa-magnifying-glass text-grab text-base"></i>
+            <span class="text-sm font-medium flex-1">Mau antar apa di Weleri hari ini?</span>
+            <span class="text-[11px] font-bold text-grab bg-emerald-50 px-2.5 py-1 rounded-lg">Pesan</span>
+          </button>
         </div>
-        <div>
-          <h1 class="font-bold text-base sm:text-lg leading-tight">Mas Anter Weleri</h1>
-          <p class="text-[11px] text-emerald-100 flex items-center gap-1">
-            <span class="w-2 h-2 rounded-full bg-slate-300 inline-block" id="status-dot"></span>
-            <span id="status-text">Memuat driver...</span>
-          </p>
+
+        <div class="px-4 -mt-5 space-y-4 pb-6">
+          <!-- Kartu Status & Info Tarif -->
+          <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-grab flex items-center justify-center">
+                <i class="fa-solid fa-tag"></i>
+              </div>
+              <div>
+                <p class="text-[11px] text-slate-400">Tarif Mulai Dari</p>
+                <p id="home-base-price" class="font-bold text-sm text-slate-800">Rp 8.000 / 3 km</p>
+              </div>
+            </div>
+            <div class="text-right">
+              <p class="text-[11px] text-slate-400">Driver Aktif</p>
+              <p id="home-online-count" class="font-bold text-sm text-grab">0 Online</p>
+            </div>
+          </div>
+
+          <!-- Grid Ikon Layanan ala Grab -->
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+            <h2 class="font-bold text-sm text-slate-800 mb-3.5">Layanan Mas Anter</h2>
+            <div class="grid grid-cols-4 gap-3 text-center">
+              <button onclick="openOrderFlow('kurir')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-grab flex items-center justify-center text-2xl group-active:scale-95 transition">
+                  <i class="fa-solid fa-box-open"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Antar Barang</span>
+              </button>
+
+              <button onclick="openOrderFlow('makanan')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl group-active:scale-95 transition">
+                  <i class="fa-solid fa-utensils"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Makanan</span>
+              </button>
+
+              <button onclick="openOrderFlow('ojek')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl group-active:scale-95 transition">
+                  <i class="fa-solid fa-motorcycle"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Antar Jemput</span>
+              </button>
+
+              <button onclick="switchCustTab('room')" class="flex flex-col items-center gap-1.5 group">
+                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl group-active:scale-95 transition">
+                  <i class="fa-solid fa-comments"></i>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-700 leading-tight">Room Chat</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu Pesanan Aktif (muncul jika ada pesanan aktif) -->
+          <div id="active-order-card" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-grab space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-grab animate-pulse"></span>
+                <h3 class="font-bold text-slate-800 text-sm">Pesanan Aktif</h3>
+              </div>
+              <span id="my-order-status" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+                Menunggu
+              </span>
+            </div>
+            <div id="my-order-detail" class="text-xs text-slate-600 space-y-1"></div>
+
+            <!-- Rating -->
+            <div id="rating-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-center space-y-1.5">
+              <p class="text-xs font-bold text-amber-900">Pesanan Selesai! Beri bintang untuk driver:</p>
+              <div class="flex justify-center gap-2 text-2xl" id="rating-stars">
+                <button type="button" onclick="submitRating(1)" class="text-amber-400">★</button>
+                <button type="button" onclick="submitRating(2)" class="text-amber-400">★</button>
+                <button type="button" onclick="submitRating(3)" class="text-amber-400">★</button>
+                <button type="button" onclick="submitRating(4)" class="text-amber-400">★</button>
+                <button type="button" onclick="submitRating(5)" class="text-amber-400">★</button>
+              </div>
+              <p id="rating-done-text" class="hidden text-xs font-semibold text-grab"></p>
+            </div>
+
+            <!-- Chat Privat Pesanan -->
+            <div class="border-t pt-3">
+              <p class="text-[11px] font-bold text-slate-700 mb-2">
+                <i class="fa-solid fa-lock text-grab mr-1"></i> Chat Privat dengan Driver
+              </p>
+              <div id="cust-chat-box" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 h-36 overflow-y-auto space-y-2 text-xs mb-2"></div>
+              <form onsubmit="sendOrderChat(event, 'customer')" class="flex gap-2">
+                <input type="text" id="cust-chat-input" placeholder="Tulis pesan..." required
+                  class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+                <button type="submit" class="bg-grab text-white px-4 rounded-xl">
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <!-- Banner Info Layanan Lokal -->
+          <div class="bg-gradient-to-r from-[#00B14F] to-emerald-600 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full">Layanan Lokal Weleri</span>
+              <h3 class="font-bold text-sm">Bayar COD atau QRIS</h3>
+              <p class="text-[11px] text-emerald-100">Hitung ongkir otomatis sesuai lokasi driver terdekat.</p>
+            </div>
+            <i class="fa-solid fa-qrcode text-4xl text-white/30"></i>
+          </div>
         </div>
-      </div>
+      </section>
 
-      <div class="flex items-center gap-1.5 flex-wrap justify-end">
-        <button onclick="openAuthModal()" id="btn-auth-header"
-          class="text-xs bg-amber-400 hover:bg-amber-500 text-emerald-950 px-2.5 py-1.5 rounded-lg font-bold transition">
-          <i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk
-        </button>
-        <button onclick="switchAppView('customer')" id="btn-view-cust"
-          class="hidden text-xs bg-emerald-700 hover:bg-emerald-800 px-2 py-1.5 rounded-lg font-medium border border-emerald-500 transition">
-          User
-        </button>
-        <button onclick="switchAppView('driver')" id="btn-view-driver"
-          class="hidden text-xs bg-emerald-700 hover:bg-emerald-800 px-2 py-1.5 rounded-lg font-medium border border-emerald-500 transition">
-          Driver
-        </button>
-        <button onclick="switchAppView('aplikator')" id="btn-view-aplikator"
-          class="hidden text-xs bg-slate-900 hover:bg-slate-800 text-amber-300 px-2 py-1.5 rounded-lg font-bold border border-slate-700 transition">
-          Aplikator
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="max-w-lg w-full mx-auto px-4 py-4 flex-1 pb-24">
-
-    <!-- ==================== MODE PELANGGAN ==================== -->
-    <section id="view-customer" class="space-y-4">
-
-      <div class="grid grid-cols-3 gap-1.5 bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 text-xs font-semibold">
-        <button onclick="switchCustTab('order')" id="tab-order" class="py-2 rounded-xl bg-emerald-600 text-white transition">
-          <i class="fa-solid fa-box-open mr-1"></i> Pesan
-        </button>
-        <button onclick="switchCustTab('room')" id="tab-room" class="py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
-          <i class="fa-solid fa-comments mr-1"></i> Room Chat
-        </button>
-        <button onclick="switchCustTab('history')" id="tab-history" class="py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
-          <i class="fa-solid fa-clock-rotate-left mr-1"></i> Riwayat
-        </button>
-      </div>
-
-      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 flex items-center justify-between">
-        <div>
-          <p class="text-[11px] text-slate-500">Driver Aktif Sekarang</p>
-          <p id="banner-status-label" class="font-bold text-sm text-slate-700">Mengecek...</p>
-          <p id="driver-loc-info" class="text-[10px] text-slate-400">Menunggu lokasi driver...</p>
+      <!-- TAB 2: PEMESANAN MODEL PETA + BOTTOM SHEET -->
+      <section id="cust-panel-order" class="hidden flex-1 flex flex-col bg-white">
+        <div class="relative">
+          <div id="map"></div>
+          <button onclick="switchCustTab('home')"
+            class="absolute top-3 left-3 z-[400] w-9 h-9 bg-white rounded-full shadow-md flex items-center justify-center text-slate-700">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button onclick="useMyLocationAsPickup()"
+            class="absolute bottom-4 right-3 z-[400] bg-white px-3 py-1.5 rounded-full shadow-md text-[11px] font-bold text-grab flex items-center gap-1.5">
+            <i class="fa-solid fa-location-crosshairs"></i> GPS Saya
+          </button>
         </div>
-        <div class="text-right">
-          <p class="text-[11px] text-slate-500">Akun</p>
-          <p id="user-greeting" class="text-xs font-bold text-emerald-700">Belum Login</p>
-          <button onclick="logoutUser()" id="btn-logout" class="hidden text-[10px] text-red-500 underline">Keluar</button>
-        </div>
-      </div>
 
-      <!-- TAB 1: BUAT PESANAN -->
-      <div id="cust-panel-order" class="space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <h2 class="font-bold text-slate-800 flex items-center gap-2 text-sm">
-            <i class="fa-solid fa-map-location-dot text-emerald-600"></i> Tentukan Titik di Peta
-          </h2>
+        <!-- Bottom Sheet Form Pemesanan -->
+        <div class="bottom-sheet bg-white -mt-4 relative z-10 px-4 pt-3 pb-6 flex-1 space-y-3">
+          <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
 
+          <!-- Pilih Mode Pin -->
           <div class="grid grid-cols-2 gap-2 text-xs">
             <button type="button" onclick="setPickMode('pickup')" id="btn-pick-pickup"
-              class="py-2 rounded-xl font-semibold border-2 border-emerald-600 bg-emerald-50 text-emerald-800 transition">
-              <i class="fa-solid fa-location-dot mr-1"></i> 1. Titik Jemput
+              class="py-2 rounded-xl font-bold border-2 border-grab bg-emerald-50 text-grab transition">
+              <i class="fa-solid fa-circle-dot mr-1"></i> 1. Titik Jemput
             </button>
             <button type="button" onclick="setPickMode('dropoff')" id="btn-pick-dropoff"
-              class="py-2 rounded-xl font-semibold border border-slate-300 bg-white text-slate-600 transition">
-              <i class="fa-solid fa-flag-checkered mr-1"></i> 2. Titik Tujuan
+              class="py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition">
+              <i class="fa-solid fa-location-dot mr-1 text-red-500"></i> 2. Titik Tujuan
             </button>
           </div>
 
-          <div id="map" class="border border-slate-300"></div>
-          <p class="text-[11px] text-slate-500 flex items-center justify-between">
-            <span>Ketuk peta untuk pin jemput (hijau) & tujuan (merah).</span>
-            <button type="button" onclick="useMyLocationAsPickup()" class="text-emerald-600 font-semibold underline">
-              Pakai GPS Saya
-            </button>
-          </p>
-
-          <form id="order-form" class="space-y-3 pt-1">
-            <div>
-              <label class="text-xs font-medium text-slate-600">Nama Pemesan</label>
-              <input type="text" id="cust-name" required placeholder="Contoh: Budi"
-                class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <form id="order-form" class="space-y-2.5">
+            <div class="bg-slate-50 rounded-2xl p-3 space-y-2 border border-slate-100">
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-circle-dot text-grab text-xs"></i>
+                <input type="text" id="pickup-loc" required placeholder="Detail lokasi jemput (mis: Pasar Weleri)"
+                  class="flex-1 bg-transparent text-xs focus:outline-none font-medium" />
+              </div>
+              <div class="border-t border-slate-200 ml-5"></div>
+              <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-location-dot text-red-500 text-xs"></i>
+                <input type="text" id="dropoff-loc" required placeholder="Detail tujuan (mis: Penyangkringan)"
+                  class="flex-1 bg-transparent text-xs focus:outline-none font-medium" />
+              </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="cust-name" required placeholder="Nama Anda"
+                class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+              <select id="service-type" onchange="hitungOngkirOtomatis()"
+                class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]">
+                <option value="kurir">Antar Barang</option>
+                <option value="makanan">Makanan & Belanja</option>
+                <option value="ojek">Antar Jemput</option>
+              </select>
+            </div>
+
+            <input type="text" id="order-note" placeholder="Catatan / titipan belanja (opsional)"
+              class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+
+            <!-- Ringkasan Jarak -->
+            <div class="flex justify-between text-[11px] text-slate-500 px-1">
+              <span>Jemput: <strong id="dist-driver-pickup" class="text-slate-700">-</strong></span>
+              <span>Antar: <strong id="dist-pickup-dropoff" class="text-slate-700">-</strong></span>
+              <span>Total: <strong id="dist-total" class="text-slate-700">-</strong></span>
+            </div>
+
+            <!-- Bar Metode Bayar & Harga -->
+            <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-2xl px-3.5 py-2.5">
               <div>
-                <label class="text-xs font-medium text-slate-600">Jenis Layanan</label>
-                <select id="service-type" onchange="hitungOngkirOtomatis()"
-                  class="w-full mt-1 px-3 py-2 text-sm border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                  <option value="kurir">Antar Barang / Paket</option>
-                  <option value="makanan">Makanan & Belanja</option>
-                  <option value="ojek">Antar Jemput</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-xs font-medium text-slate-600">Pembayaran</label>
-                <select id="payment-method"
-                  class="w-full mt-1 px-3 py-2 text-sm border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <select id="payment-method" class="bg-transparent text-xs font-bold text-slate-800 focus:outline-none">
                   <option value="COD">COD (Tunai)</option>
                   <option value="QRIS">QRIS</option>
                 </select>
+                <p id="label-pickup-free" class="text-[10px] text-slate-500">Biaya jemput: <span id="pickup-fee">Rp 0</span></p>
               </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="text-xs font-medium text-slate-600">Detail Alamat Jemput</label>
-                <input type="text" id="pickup-loc" required placeholder="Misal: Pasar Weleri"
-                  class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <div class="text-right">
+                <p class="text-[10px] text-slate-500">Total Ongkir</p>
+                <p id="estimated-price" class="font-extrabold text-grab text-lg leading-tight">Rp 8.000</p>
               </div>
-              <div>
-                <label class="text-xs font-medium text-slate-600">Detail Alamat Tujuan</label>
-                <input type="text" id="dropoff-loc" required placeholder="Misal: Penyangkringan"
-                  class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              </div>
-            </div>
-
-            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1.5 text-xs">
-              <div class="flex justify-between text-slate-600">
-                <span>Driver Terdekat → Jemput:</span>
-                <span id="dist-driver-pickup" class="font-semibold">- km</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span>Jarak Jemput → Tujuan:</span>
-                <span id="dist-pickup-dropoff" class="font-semibold">- km</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span>Total Jarak Tempuh:</span>
-                <span id="dist-total" class="font-semibold">- km</span>
-              </div>
-              <div class="flex justify-between text-slate-600">
-                <span id="label-pickup-free">Biaya Jemput (gratis &le; 2 km):</span>
-                <span id="pickup-fee" class="font-semibold">Rp 0</span>
-              </div>
-              <div class="border-t border-emerald-200 pt-1.5 flex justify-between items-center">
-                <span class="font-bold text-emerald-900">Total Estimasi Ongkir:</span>
-                <span id="estimated-price" class="font-bold text-emerald-700 text-base">Rp 8.000</span>
-              </div>
-            </div>
-
-            <div>
-              <label class="text-xs font-medium text-slate-600">Catatan / Detail Barang</label>
-              <textarea id="order-note" rows="2" placeholder="Contoh: Titip beli nasi goreng 2 bungkus"
-                class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
             </div>
 
             <button type="submit"
-              class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl shadow transition">
-              <i class="fa-solid fa-paper-plane mr-1"></i> Kirim Pesanan
+              class="w-full bg-grab hover:opacity-95 text-white font-bold py-3.5 rounded-2xl shadow-md text-sm active:scale-[0.99] transition">
+              Pesan Sekarang
             </button>
           </form>
         </div>
+      </section>
 
-        <!-- Kartu Pesanan Aktif -->
-        <div id="active-order-card" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-emerald-500 space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-slate-800 text-sm">Pesanan Aktif Anda</h3>
-            <span id="my-order-status" class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
-              Menunggu Konfirmasi
-            </span>
-          </div>
-          <div id="my-order-detail" class="text-xs text-slate-600 space-y-1"></div>
-
-          <!-- Area Rating setelah Selesai -->
-          <div id="rating-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-center space-y-2">
-            <p class="text-xs font-bold text-amber-900">Pesanan Selesai! Beri nilai untuk driver:</p>
-            <div class="flex justify-center gap-2 text-xl" id="rating-stars">
-              <button type="button" onclick="submitRating(1)" class="text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" onclick="submitRating(2)" class="text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" onclick="submitRating(3)" class="text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" onclick="submitRating(4)" class="text-amber-400 hover:scale-110 transition">★</button>
-              <button type="button" onclick="submitRating(5)" class="text-amber-400 hover:scale-110 transition">★</button>
-            </div>
-            <p id="rating-done-text" class="hidden text-xs font-semibold text-emerald-700"></p>
-          </div>
-
-          <div class="border-t pt-3">
-            <p class="text-xs font-bold text-slate-700 mb-2">
-              <i class="fa-solid fa-lock text-emerald-600 mr-1"></i> Chat Privat Pesanan dengan Driver
-            </p>
-            <div id="cust-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-40 overflow-y-auto space-y-2 text-sm mb-2"></div>
-            <form onsubmit="sendOrderChat(event, 'customer')" class="flex gap-2">
-              <input type="text" id="cust-chat-input" placeholder="Tulis pesan untuk driver..." required
-                class="flex-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button type="submit" class="bg-emerald-600 text-white px-4 rounded-xl hover:bg-emerald-700">
-                <i class="fa-solid fa-paper-plane"></i>
-              </button>
-            </form>
-          </div>
+      <!-- TAB 3: ROOM CHAT -->
+      <section id="cust-panel-room" class="hidden flex-1 flex flex-col bg-slate-50">
+        <div class="bg-grab text-white px-4 py-4">
+          <h2 class="font-bold text-base">Room Chat Mas Anter</h2>
+          <p class="text-[11px] text-emerald-100">Tanya ketersediaan driver, area Weleri, atau info tarif.</p>
         </div>
-      </div>
-
-      <!-- TAB 2: ROOM CHAT UMUM -->
-      <div id="cust-panel-room" class="hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <div class="border-b pb-2">
-            <h2 class="font-bold text-slate-800 text-sm">
-              <i class="fa-solid fa-comments text-emerald-600 mr-1"></i> Room Chat Mas Anter Weleri
-            </h2>
-            <p class="text-[11px] text-slate-500">Tanya ketersediaan driver, area antar, atau info umum.</p>
-          </div>
-          <div id="public-chat-box" class="bg-slate-50 border rounded-xl p-3 h-72 overflow-y-auto space-y-2.5 text-sm">
-            <p class="text-xs text-slate-400 text-center py-6">Memuat obrolan...</p>
-          </div>
-          <form onsubmit="sendPublicChat(event, 'customer')" class="flex gap-2">
-            <input type="text" id="public-chat-input" placeholder="Tulis pesan di Room Chat..." required
-              class="flex-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <button type="submit" class="bg-emerald-600 text-white px-4 rounded-xl hover:bg-emerald-700">
-              <i class="fa-solid fa-paper-plane"></i>
-            </button>
-          </form>
+        <div id="public-chat-box" class="flex-1 p-4 overflow-y-auto space-y-2.5 text-sm">
+          <p class="text-xs text-slate-400 text-center py-6">Memuat obrolan...</p>
         </div>
-      </div>
-
-      <!-- TAB 3: RIWAYAT PESANAN -->
-      <div id="cust-panel-history" class="hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-          <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-            <i class="fa-solid fa-clock-rotate-left text-emerald-600"></i> Riwayat Pesanan Saya
-          </h2>
-          <div id="cust-history-list" class="space-y-2.5 text-xs text-slate-600">
-            <p class="text-center text-slate-400 py-6">Masuk dengan akun Anda untuk melihat riwayat pesanan.</p>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ==================== MODE DRIVER ==================== -->
-    <section id="view-driver" class="hidden space-y-4">
-
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <p class="text-xs text-slate-500">Status Kerja Anda</p>
-            <p id="driver-mode-status-text" class="font-bold text-lg text-slate-800">OFFLINE</p>
-            <p id="driver-gps-status" class="text-[11px] text-slate-500 mt-0.5">GPS belum aktif</p>
-          </div>
-          <div class="flex flex-col gap-1.5 items-end">
-            <button onclick="toggleDriverOnline()" id="btn-online-toggle"
-              class="px-5 py-2 rounded-xl font-bold text-sm shadow transition bg-slate-200 text-slate-700">
-              Mulai ONLINE
-            </button>
-            <button onclick="refreshDriverGps()"
-              class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1 rounded-lg font-semibold border transition">
-              <i class="fa-solid fa-location-crosshairs mr-1"></i> Refresh Lokasi
-            </button>
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between pt-2 border-t text-xs">
-          <span class="text-slate-600"><i class="fa-solid fa-bell text-amber-500 mr-1"></i> Suara Notifikasi Order</span>
-          <button onclick="toggleSound()" id="btn-sound-toggle" class="px-3 py-1 rounded-lg font-bold bg-emerald-100 text-emerald-800">Aktif</button>
-        </div>
-
-        <!-- Filter Penghasilan Driver -->
-        <div class="pt-2 border-t space-y-2">
-          <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold text-slate-600">Rekap Pendapatan Anda</p>
-            <select id="driver-period-filter" onchange="renderOrders()" class="text-xs border rounded-lg px-2 py-1 bg-white">
-              <option value="today">Hari Ini</option>
-              <option value="month">Bulan Ini</option>
-              <option value="all">Semua</option>
-            </select>
-          </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-emerald-50 p-3 rounded-xl">
-              <p class="text-xs text-emerald-700">Order Selesai</p>
-              <p id="driver-stat-done" class="font-bold text-xl text-emerald-800">0</p>
-            </div>
-            <div class="bg-amber-50 p-3 rounded-xl">
-              <p class="text-xs text-amber-700">Pendapatan Bersih</p>
-              <p id="driver-stat-income" class="font-bold text-xl text-amber-800">Rp 0</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2.5">
-        <h2 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <i class="fa-solid fa-comments text-amber-500"></i> Room Chat Umum
-        </h2>
-        <div id="driver-public-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-44 overflow-y-auto space-y-2 text-sm"></div>
-        <form onsubmit="sendPublicChat(event, 'driver')" class="flex gap-2">
-          <input type="text" id="driver-public-chat-input" placeholder="Balas di Room Chat sebagai Driver..." required
-            class="flex-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <button type="submit" class="bg-amber-500 text-white px-4 rounded-xl hover:bg-amber-600">
-            <i class="fa-solid fa-paper-plane"></i>
+        <form onsubmit="sendPublicChat(event, 'customer')" class="p-3 bg-white border-t flex gap-2">
+          <input type="text" id="public-chat-input" placeholder="Tulis pesan..." required
+            class="flex-1 px-4 py-2.5 text-xs bg-slate-100 rounded-full focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+          <button type="submit" class="w-10 h-10 bg-grab text-white rounded-full flex items-center justify-center shadow">
+            <i class="fa-solid fa-paper-plane text-xs"></i>
           </button>
         </form>
-      </div>
+      </section>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-        <h2 class="font-bold text-slate-800 mb-3 text-sm flex items-center gap-2">
-          <i class="fa-solid fa-list-check text-emerald-600"></i> Daftar Pesanan Masuk
-        </h2>
-        <div id="driver-orders-list" class="space-y-3 text-sm text-slate-600">
-          <p class="text-center text-slate-400 py-4">Belum ada pesanan masuk.</p>
+      <!-- TAB 4: AKTIVITAS / RIWAYAT -->
+      <section id="cust-panel-history" class="hidden flex-1 flex flex-col bg-slate-50">
+        <div class="bg-grab text-white px-4 py-4">
+          <h2 class="font-bold text-base">Aktivitas Saya</h2>
+          <p class="text-[11px] text-emerald-100">Riwayat seluruh pesanan di akun Anda.</p>
+        </div>
+        <div id="cust-history-list" class="p-4 space-y-2.5 text-xs text-slate-600">
+          <p class="text-center text-slate-400 py-8">Masuk dengan akun Anda untuk melihat riwayat pesanan.</p>
+        </div>
+      </section>
+
+      <!-- TAB 5: AKUN -->
+      <section id="cust-panel-account" class="hidden flex-1 flex flex-col bg-slate-50">
+        <div class="bg-grab text-white px-4 pt-6 pb-8 rounded-b-[28px]">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center text-2xl font-bold">
+              <i class="fa-solid fa-user"></i>
+            </div>
+            <div>
+              <h2 id="acc-name" class="font-bold text-lg leading-tight">Belum Login</h2>
+              <p id="acc-email" class="text-xs text-emerald-100">Masuk untuk mulai memesan</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 space-y-3 -mt-4">
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+            <button onclick="openAuthModal()" id="btn-acc-login"
+              class="w-full bg-grab text-white font-bold py-3 rounded-xl text-sm shadow-sm">
+              Masuk / Daftar Akun
+            </button>
+            <button onclick="logoutUser()" id="btn-acc-logout"
+              class="hidden w-full bg-red-50 text-red-600 font-bold py-3 rounded-xl text-sm border border-red-100">
+              Keluar dari Akun
+            </button>
+          </div>
+          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 text-xs text-slate-500 space-y-1">
+            <p class="font-bold text-slate-700">Tentang Mas Anter Weleri</p>
+            <p>Layanan kurir, titip beli makanan, dan antar jemput lokal area Kecamatan Weleri & sekitarnya.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM NAVIGATION BAR (ALA GRAB) -->
+      <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around z-40">
+        <button onclick="switchCustTab('home')" id="nav-home" class="nav-active flex flex-col items-center gap-0.5 text-[10px] w-16">
+          <i class="fa-solid fa-house text-lg"></i><span>Beranda</span>
+        </button>
+        <button onclick="switchCustTab('history')" id="nav-history" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16">
+          <i class="fa-solid fa-receipt text-lg"></i><span>Aktivitas</span>
+        </button>
+        <button onclick="switchCustTab('room')" id="nav-room" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16">
+          <i class="fa-solid fa-comments text-lg"></i><span>Chat</span>
+        </button>
+        <button onclick="switchCustTab('account')" id="nav-account" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16">
+          <i class="fa-solid fa-user text-lg"></i><span>Akun</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ==================== VIEW: DRIVER ==================== -->
+    <div id="view-driver" class="hidden flex-1 bg-slate-50 pb-10">
+      <div class="bg-slate-900 text-white px-4 py-4 flex items-center justify-between sticky top-0 z-20">
+        <div>
+          <p class="text-[10px] text-slate-400">Mode Kerja Driver</p>
+          <h2 class="font-bold text-base">Mas Anter Driver</h2>
+        </div>
+        <div class="flex gap-1.5">
+          <button onclick="switchAppView('customer')" class="text-xs bg-white/15 px-3 py-1.5 rounded-xl font-semibold">Beranda</button>
+          <button onclick="switchAppView('aplikator')" id="btn-drv-to-app" class="hidden text-xs bg-amber-400 text-slate-900 px-3 py-1.5 rounded-xl font-bold">Admin</button>
         </div>
       </div>
 
-    </section>
-
-    <!-- ==================== PANEL APLIKATOR (ADMIN) ==================== -->
-    <section id="view-aplikator" class="hidden space-y-4">
-
-      <div class="bg-slate-900 text-white rounded-2xl p-4 shadow-md space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <p class="text-xs text-slate-400">Panel Pengelola</p>
-            <h2 class="font-bold text-lg text-amber-300">Aplikator Mas Anter</h2>
+      <div class="p-4 space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[11px] text-slate-400">Status Anda</p>
+              <p id="driver-mode-status-text" class="font-extrabold text-lg text-slate-600">OFFLINE</p>
+              <p id="driver-gps-status" class="text-[10px] text-slate-400">GPS belum aktif</p>
+            </div>
+            <div class="flex flex-col gap-1.5 items-end">
+              <button onclick="toggleDriverOnline()" id="btn-online-toggle"
+                class="px-5 py-2 rounded-xl font-bold text-xs shadow bg-grab text-white">
+                Mulai ONLINE
+              </button>
+              <button onclick="refreshDriverGps()"
+                class="text-[11px] bg-slate-100 text-slate-700 px-3 py-1 rounded-lg font-semibold">
+                <i class="fa-solid fa-location-crosshairs mr-1"></i> Refresh GPS
+              </button>
+            </div>
           </div>
-          <div class="text-right text-xs">
-            <p class="text-slate-400">Driver Online / Total Akun</p>
+
+          <div class="flex items-center justify-between pt-2 border-t text-xs">
+            <span class="text-slate-600"><i class="fa-solid fa-bell text-amber-500 mr-1"></i> Notifikasi Suara</span>
+            <button onclick="toggleSound()" id="btn-sound-toggle" class="px-3 py-1 rounded-lg font-bold bg-emerald-100 text-emerald-800">Aktif</button>
+          </div>
+
+          <div class="pt-2 border-t space-y-2">
+            <div class="flex items-center justify-between">
+              <p class="text-xs font-bold text-slate-700">Rekap Pendapatan</p>
+              <select id="driver-period-filter" onchange="renderOrders()" class="text-xs border rounded-lg px-2 py-1 bg-white">
+                <option value="today">Hari Ini</option>
+                <option value="month">Bulan Ini</option>
+                <option value="all">Semua</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="bg-emerald-50 p-3 rounded-xl">
+                <p class="text-[11px] text-emerald-700">Order Selesai</p>
+                <p id="driver-stat-done" class="font-extrabold text-xl text-emerald-800">0</p>
+              </div>
+              <div class="bg-amber-50 p-3 rounded-xl">
+                <p class="text-[11px] text-amber-700">Pendapatan Bersih</p>
+                <p id="driver-stat-income" class="font-extrabold text-xl text-amber-800">Rp 0</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <h3 class="font-bold text-sm text-slate-800"><i class="fa-solid fa-comments text-amber-500 mr-1"></i> Room Chat Umum</h3>
+          <div id="driver-public-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-40 overflow-y-auto space-y-2 text-xs"></div>
+          <form onsubmit="sendPublicChat(event, 'driver')" class="flex gap-2">
+            <input type="text" id="driver-public-chat-input" placeholder="Balas sebagai Driver..." required
+              class="flex-1 px-3 py-2 text-xs bg-slate-100 rounded-xl focus:outline-none" />
+            <button type="submit" class="bg-amber-500 text-white px-4 rounded-xl"><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+          <h3 class="font-bold text-sm text-slate-800 mb-3">Pesanan Masuk</h3>
+          <div id="driver-orders-list" class="space-y-3 text-xs text-slate-600">
+            <p class="text-center text-slate-400 py-4">Belum ada pesanan masuk.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW: APLIKATOR / ADMIN ==================== -->
+    <div id="view-aplikator" class="hidden flex-1 bg-slate-50 pb-10">
+      <div class="bg-slate-900 text-white px-4 py-4 flex items-center justify-between sticky top-0 z-20">
+        <div>
+          <p class="text-[10px] text-amber-300">Panel Pengelola</p>
+          <h2 class="font-bold text-base">Aplikator Mas Anter</h2>
+        </div>
+        <div class="flex gap-1.5">
+          <button onclick="switchAppView('driver')" class="text-xs bg-white/15 px-3 py-1.5 rounded-xl font-semibold">Driver</button>
+          <button onclick="switchAppView('customer')" class="text-xs bg-grab px-3 py-1.5 rounded-xl font-bold">Beranda</button>
+        </div>
+      </div>
+
+      <div class="p-4 space-y-4">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-slate-800 p-3 rounded-xl">
+            <p class="text-slate-400">Driver Online / Akun</p>
             <p class="font-bold text-base"><span id="app-stat-online">0</span> / <span id="app-stat-users">0</span></p>
           </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-700 text-xs">
-          <div class="bg-slate-800 p-2.5 rounded-xl">
-            <p class="text-slate-400">Total Omzet Selesai</p>
-            <p id="app-stat-omzet" class="font-bold text-sm text-emerald-400">Rp 0</p>
+          <div class="bg-slate-800 p-3 rounded-xl">
+            <p class="text-slate-400">Komisi (<span id="app-label-komisi">10</span>%)</p>
+            <p id="app-stat-komisi" class="font-bold text-base text-amber-300">Rp 0</p>
           </div>
-          <div class="bg-slate-800 p-2.5 rounded-xl">
-            <p class="text-slate-400">Komisi Aplikator (<span id="app-label-komisi">10</span>%)</p>
-            <p id="app-stat-komisi" class="font-bold text-sm text-amber-300">Rp 0</p>
+          <div class="col-span-2 bg-slate-800 p-3 rounded-xl flex justify-between items-center">
+            <span class="text-slate-400">Total Omzet Selesai</span>
+            <span id="app-stat-omzet" class="font-bold text-base text-emerald-400">Rp 0</span>
           </div>
         </div>
-      </div>
 
-      <!-- Pengaturan Tarif & Komisi -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <i class="fa-solid fa-sliders text-emerald-600"></i> Pengaturan Tarif & Komisi
-        </h3>
-        <form onsubmit="saveTariffSettings(event)" class="grid grid-cols-2 gap-3 text-xs">
-          <div>
-            <label class="text-slate-600 font-medium">Dasar Kurir/Ojek (Rp)</label>
-            <input type="number" id="set-base-kurir" required class="w-full mt-1 px-3 py-2 border rounded-xl" />
-          </div>
-          <div>
-            <label class="text-slate-600 font-medium">Dasar Makanan (Rp)</label>
-            <input type="number" id="set-base-makanan" required class="w-full mt-1 px-3 py-2 border rounded-xl" />
-          </div>
-          <div>
-            <label class="text-slate-600 font-medium">Tarif Antar / km (Rp)</label>
-            <input type="number" id="set-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" />
-          </div>
-          <div>
-            <label class="text-slate-600 font-medium">Gratis Jemput (km)</label>
-            <input type="number" id="set-pickup-free" required class="w-full mt-1 px-3 py-2 border rounded-xl" />
-          </div>
-          <div>
-            <label class="text-slate-600 font-medium">Biaya Jemput / km (Rp)</label>
-            <input type="number" id="set-pickup-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" />
-          </div>
-          <div>
-            <label class="text-slate-600 font-medium">Komisi Aplikator (%)</label>
-            <input type="number" id="set-komisi" min="0" max="50" required class="w-full mt-1 px-3 py-2 border rounded-xl" />
-          </div>
-          <button type="submit" class="col-span-2 bg-slate-900 hover:bg-slate-800 text-amber-300 font-bold py-2.5 rounded-xl">
-            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Pengaturan
-          </button>
-        </form>
-      </div>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+          <h3 class="font-bold text-sm text-slate-800">Pengaturan Tarif & Komisi</h3>
+          <form onsubmit="saveTariffSettings(event)" class="grid grid-cols-2 gap-2.5 text-xs">
+            <div><label class="text-slate-500">Dasar Kurir (Rp)</label><input type="number" id="set-base-kurir" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-slate-500">Dasar Makanan (Rp)</label><input type="number" id="set-base-makanan" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-slate-500">Tarif Antar / km</label><input type="number" id="set-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-slate-500">Gratis Jemput (km)</label><input type="number" id="set-pickup-free" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-slate-500">Biaya Jemput / km</label><input type="number" id="set-pickup-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+            <div><label class="text-slate-500">Komisi (%)</label><input type="number" id="set-komisi" min="0" max="50" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+            <button type="submit" class="col-span-2 bg-slate-900 text-amber-300 font-bold py-2.5 rounded-xl">Simpan Pengaturan</button>
+          </form>
+        </div>
 
-      <!-- Kelola Pengguna & Role -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <i class="fa-solid fa-users-gear text-emerald-600"></i> Kelola Pengguna & Role
-        </h3>
-        <div id="aplikator-users-list" class="space-y-2 text-xs">
-          <p class="text-center text-slate-400 py-3">Memuat daftar pengguna...</p>
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <h3 class="font-bold text-sm text-slate-800">Kelola Pengguna & Role</h3>
+          <div id="aplikator-users-list" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <h3 class="font-bold text-sm text-slate-800">Semua Pesanan</h3>
+          <div id="aplikator-orders-list" class="space-y-2 text-xs"></div>
         </div>
       </div>
+    </div>
 
-      <!-- Semua Pesanan -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-        <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
-          <i class="fa-solid fa-database text-emerald-600"></i> Semua Pesanan
-        </h3>
-        <div id="aplikator-orders-list" class="space-y-2 text-xs"></div>
-      </div>
+  </div>
 
-    </section>
-
-  </main>
-
-  <!-- Modal Akun -->
-  <div id="auth-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-sm rounded-2xl p-5 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between border-b pb-2">
-        <h3 class="font-bold text-slate-800" id="auth-modal-title">Masuk Akun</h3>
-        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-700 text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+  <!-- MODAL AUTENTIKASI -->
+  <div id="auth-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-800 text-base" id="auth-modal-title">Masuk Akun</h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
-        <div>
-          <label class="text-xs font-medium text-slate-600">Email</label>
-          <input type="email" id="login-email" required placeholder="nama@email.com"
-            class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-600">Password</label>
-          <input type="password" id="login-password" required placeholder="Minimal 6 karakter"
-            class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm">Masuk</button>
-        <p class="text-xs text-center text-slate-500">
-          Belum punya akun?
-          <button type="button" onclick="toggleAuthForm('register')" class="text-emerald-600 font-bold underline">Daftar Baru</button>
-        </p>
+        <input type="email" id="login-email" required placeholder="Email" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+        <input type="password" id="login-password" required placeholder="Password" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+        <button type="submit" class="w-full bg-grab text-white font-bold py-3 rounded-xl text-sm">Masuk</button>
+        <p class="text-xs text-center text-slate-500">Belum punya akun? <button type="button" onclick="toggleAuthForm('register')" class="text-grab font-bold underline">Daftar Baru</button></p>
       </form>
 
       <form id="register-form" onsubmit="handleRegister(event)" class="hidden space-y-3">
-        <div>
-          <label class="text-xs font-medium text-slate-600">Nama Lengkap</label>
-          <input type="text" id="reg-name" required placeholder="Contoh: Budi Santoso"
-            class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-600">No. HP / WhatsApp</label>
-          <input type="tel" id="reg-phone" required placeholder="08xxxxxxxxxx"
-            class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-600">Email</label>
-          <input type="email" id="reg-email" required placeholder="nama@email.com"
-            class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <div>
-          <label class="text-xs font-medium text-slate-600">Password</label>
-          <input type="password" id="reg-password" required minlength="6" placeholder="Minimal 6 karakter"
-            class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        </div>
-        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-sm">Daftar Akun</button>
-        <p class="text-xs text-center text-slate-500">
-          Sudah punya akun?
-          <button type="button" onclick="toggleAuthForm('login')" class="text-emerald-600 font-bold underline">Masuk</button>
-        </p>
+        <input type="text" id="reg-name" required placeholder="Nama Lengkap" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl" />
+        <input type="tel" id="reg-phone" required placeholder="No. HP / WhatsApp" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl" />
+        <input type="email" id="reg-email" required placeholder="Email" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl" />
+        <input type="password" id="reg-password" required minlength="6" placeholder="Password (min. 6 karakter)" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl" />
+        <button type="submit" class="w-full bg-grab text-white font-bold py-3 rounded-xl text-sm">Daftar Akun</button>
+        <p class="text-xs text-center text-slate-500">Sudah punya akun? <button type="button" onclick="toggleAuthForm('login')" class="text-grab font-bold underline">Masuk</button></p>
       </form>
     </div>
   </div>
 
-  <!-- Modal Chat Privat Driver -->
+  <!-- MODAL CHAT PRIVAT DRIVER -->
   <div id="driver-chat-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-4 space-y-3 shadow-xl">
+    <div class="bg-white w-full max-w-md rounded-3xl p-4 space-y-3 shadow-xl">
       <div class="flex items-center justify-between border-b pb-2">
         <h3 class="font-bold text-slate-800 text-sm" id="driver-chat-title">Chat Pelanggan</h3>
-        <button onclick="closeDriverChat()" class="text-slate-400 hover:text-slate-700 text-lg">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
+        <button onclick="closeDriverChat()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div id="driver-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-56 overflow-y-auto space-y-2 text-sm"></div>
+      <div id="driver-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-56 overflow-y-auto space-y-2 text-xs"></div>
       <form onsubmit="sendOrderChat(event, 'driver')" class="flex gap-2">
-        <input type="text" id="driver-chat-input" placeholder="Balas pesan pelanggan..." required
-          class="flex-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-        <button type="submit" class="bg-emerald-600 text-white px-4 rounded-xl hover:bg-emerald-700">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
+        <input type="text" id="driver-chat-input" placeholder="Balas pesan..." required class="flex-1 px-3 py-2 text-xs bg-slate-100 rounded-full focus:outline-none" />
+        <button type="submit" class="w-9 h-9 bg-grab text-white rounded-full flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button>
       </form>
     </div>
   </div>
@@ -523,25 +543,43 @@
     const ROAD_FACTOR = 1.25;
 
     let tariff = { baseKurir: 8000, baseMakanan: 10000, perKm: 2500, pickupFreeKm: 2, pickupPerKm: 1000, komisiPercent: 10 };
-    let currentUser = null;
-    let currentUserProfile = null;
-    let currentRole = "guest";
-    let currentView = "customer";
-    let myDriverOnline = false;
-    let driverWatchId = null;
-    let allDrivers = {}; // { uid: { name, online, location } }
-    let allOrders = [];
-    let pickupCoords = null;
-    let dropoffCoords = null;
-    let pickMode = "pickup";
+    let currentUser = null, currentUserProfile = null, currentRole = "guest", currentView = "customer";
+    let myDriverOnline = false, driverWatchId = null, allDrivers = {}, allOrders = [];
+    let pickupCoords = null, dropoffCoords = null, pickMode = "pickup";
     let activeOrderId = localStorage.getItem("mas_anter_order_id") || null;
     let selectedDriverChatOrderId = null;
     let lastCalc = { pickupKm: 0, deliveryKm: 0, totalKm: 0, pickupFee: 0, price: 8000 };
-    let soundEnabled = true;
-    let knownOrderIds = new Set();
-    let ordersInitialLoaded = false;
+    let soundEnabled = true, knownOrderIds = new Set(), ordersInitialLoaded = false;
 
-    // 1. PENGATURAN TARIF & KOMISI
+    // 1. NAVIGASI TAB & ALUR GRAB
+    function switchCustTab(tab) {
+      ["home", "order", "room", "history", "account"].forEach((t) => {
+        document.getElementById("cust-panel-" + t).classList.toggle("hidden", t !== tab);
+      });
+      ["home", "history", "room", "account"].forEach((n) => {
+        const el = document.getElementById("nav-" + n);
+        if (el) el.className = n === tab ? "nav-active flex flex-col items-center gap-0.5 text-[10px] w-16" : "text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16";
+      });
+      if (tab === "order") setTimeout(() => map.invalidateSize(), 200);
+      if (tab === "history") loadCustomerHistory();
+    }
+
+    function openOrderFlow(service) {
+      document.getElementById("service-type").value = service;
+      hitungOngkirOtomatis();
+      switchCustTab("order");
+    }
+
+    function switchAppView(view) {
+      currentView = view;
+      document.getElementById("view-customer").classList.toggle("hidden", view !== "customer");
+      document.getElementById("view-driver").classList.toggle("hidden", view !== "driver");
+      document.getElementById("view-aplikator").classList.toggle("hidden", view !== "aplikator");
+      if (view === "customer") setTimeout(() => map.invalidateSize(), 200);
+      if (view === "driver" && myDriverOnline) startDriverGps();
+    }
+
+    // 2. PENGATURAN TARIF
     db.ref("settings").on("value", (snap) => {
       const s = snap.val();
       if (s) {
@@ -554,6 +592,7 @@
           komisiPercent: s.komisiPercent !== undefined ? Number(s.komisiPercent) : 10
         };
       }
+      document.getElementById("home-base-price").textContent = `${formatRupiah(tariff.baseKurir)} / 3 km`;
       document.getElementById("set-base-kurir").value = tariff.baseKurir;
       document.getElementById("set-base-makanan").value = tariff.baseMakanan;
       document.getElementById("set-per-km").value = tariff.perKm;
@@ -561,14 +600,13 @@
       document.getElementById("set-pickup-per-km").value = tariff.pickupPerKm;
       document.getElementById("set-komisi").value = tariff.komisiPercent;
       document.getElementById("app-label-komisi").textContent = tariff.komisiPercent;
-      document.getElementById("label-pickup-free").textContent = `Biaya Jemput (gratis ≤ ${tariff.pickupFreeKm} km):`;
       hitungOngkirOtomatis();
       renderOrders();
     });
 
     function saveTariffSettings(e) {
       e.preventDefault();
-      if (currentRole !== "aplikator") return alert("Hanya Aplikator yang dapat mengubah pengaturan.");
+      if (currentRole !== "aplikator") return;
       db.ref("settings").set({
         baseKurir: Number(document.getElementById("set-base-kurir").value),
         baseMakanan: Number(document.getElementById("set-base-makanan").value),
@@ -577,10 +615,10 @@
         pickupPerKm: Number(document.getElementById("set-pickup-per-km").value),
         komisiPercent: Number(document.getElementById("set-komisi").value),
         updatedAt: Date.now()
-      }).then(() => alert("Pengaturan tarif & komisi disimpan!"));
+      }).then(() => alert("Pengaturan disimpan!"));
     }
 
-    // 2. NOTIFIKASI SUARA
+    // 3. NOTIFIKASI SUARA
     function toggleSound() {
       soundEnabled = !soundEnabled;
       const btn = document.getElementById("btn-sound-toggle");
@@ -593,35 +631,23 @@
       if (!soundEnabled) return;
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(880, ctx.currentTime);
         gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.25);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.25);
         if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
       } catch (e) {}
     }
 
-    // 3. AUTENTIKASI & ROLE
-    function openAuthModal() {
-      if (currentUser) {
-        if (confirm("Logout dari " + (currentUserProfile?.name || currentUser.email) + "?")) logoutUser();
-        return;
-      }
-      document.getElementById("auth-modal").classList.remove("hidden");
-    }
+    // 4. AUTENTIKASI
+    function openAuthModal() { document.getElementById("auth-modal").classList.remove("hidden"); }
     function closeAuthModal() { document.getElementById("auth-modal").classList.add("hidden"); }
-
     function toggleAuthForm(mode) {
       document.getElementById("login-form").classList.toggle("hidden", mode === "register");
       document.getElementById("register-form").classList.toggle("hidden", mode !== "register");
       document.getElementById("auth-modal-title").textContent = mode === "register" ? "Daftar Akun Baru" : "Masuk Akun";
     }
-
     function handleRegister(e) {
       e.preventDefault();
       const name = document.getElementById("reg-name").value.trim();
@@ -629,93 +655,58 @@
       const email = document.getElementById("reg-email").value.trim();
       const pass = document.getElementById("reg-password").value;
       const defaultRole = email.toLowerCase() === SUPER_OWNER_EMAIL.toLowerCase() ? "aplikator" : "customer";
-
       auth.createUserWithEmailAndPassword(email, pass)
         .then((cred) => db.ref("users/" + cred.user.uid).set({ name, phone, email, role: defaultRole, createdAt: Date.now() }))
         .then(() => { closeAuthModal(); alert("Akun berhasil dibuat!"); })
         .catch((err) => alert("Gagal daftar: " + err.message));
     }
-
     function handleLogin(e) {
       e.preventDefault();
-      auth.signInWithEmailAndPassword(
-        document.getElementById("login-email").value.trim(),
-        document.getElementById("login-password").value
-      ).then(() => closeAuthModal()).catch((err) => alert("Gagal masuk: " + err.message));
+      auth.signInWithEmailAndPassword(document.getElementById("login-email").value.trim(), document.getElementById("login-password").value)
+        .then(() => closeAuthModal()).catch((err) => alert("Gagal masuk: " + err.message));
     }
-
-    function logoutUser() {
-      stopDriverGps();
-      switchAppView("customer");
-      auth.signOut();
-    }
+    function logoutUser() { stopDriverGps(); switchAppView("customer"); auth.signOut(); }
 
     auth.onAuthStateChanged((user) => {
       currentUser = user;
-      const greeting = document.getElementById("user-greeting");
-      const btnAuth = document.getElementById("btn-auth-header");
-      const btnLogout = document.getElementById("btn-logout");
-      const bCust = document.getElementById("btn-view-cust");
       const bDrv = document.getElementById("btn-view-driver");
       const bApp = document.getElementById("btn-view-aplikator");
+      const bDrvToApp = document.getElementById("btn-drv-to-app");
 
       if (!user) {
-        currentUserProfile = null;
-        currentRole = "guest";
-        greeting.textContent = "Belum Login";
-        btnAuth.innerHTML = '<i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk';
-        btnLogout.classList.add("hidden");
-        bCust.classList.add("hidden");
-        bDrv.classList.add("hidden");
-        bApp.classList.add("hidden");
-        switchAppView("customer");
-        return;
+        currentUserProfile = null; currentRole = "guest";
+        document.getElementById("acc-name").textContent = "Belum Login";
+        document.getElementById("acc-email").textContent = "Masuk untuk mulai memesan";
+        document.getElementById("btn-acc-login").classList.remove("hidden");
+        document.getElementById("btn-acc-logout").classList.add("hidden");
+        bDrv.classList.add("hidden"); bApp.classList.add("hidden"); bDrvToApp.classList.add("hidden");
+        switchAppView("customer"); return;
       }
 
       db.ref("users/" + user.uid).on("value", (snap) => {
         currentUserProfile = snap.val() || { name: user.email.split("@")[0], role: "customer" };
         const isOwner = user.email.toLowerCase() === SUPER_OWNER_EMAIL.toLowerCase();
         currentRole = isOwner ? "aplikator" : (currentUserProfile.role || "customer");
-
         const roleLabel = currentRole === "aplikator" ? "Aplikator" : (currentRole === "driver" ? "Driver" : "Pelanggan");
-        greeting.textContent = `${currentUserProfile.name} (${roleLabel})`;
-        document.getElementById("cust-name").value = currentUserProfile.name;
-        btnAuth.innerHTML = `<i class="fa-solid fa-user-check mr-1"></i> ${currentUserProfile.name.split(" ")[0]}`;
-        btnLogout.classList.remove("hidden");
 
-        bCust.classList.toggle("hidden", currentRole === "customer");
+        document.getElementById("acc-name").textContent = `${currentUserProfile.name} (${roleLabel})`;
+        document.getElementById("acc-email").textContent = user.email;
+        document.getElementById("cust-name").value = currentUserProfile.name;
+        document.getElementById("btn-acc-login").classList.add("hidden");
+        document.getElementById("btn-acc-logout").classList.remove("hidden");
+
         bDrv.classList.toggle("hidden", currentRole === "customer");
         bApp.classList.toggle("hidden", currentRole !== "aplikator");
+        bDrvToApp.classList.toggle("hidden", currentRole !== "aplikator");
 
-        updateMyDriverUI();
-        loadCustomerHistory();
+        updateMyDriverUI(); loadCustomerHistory();
         if (currentRole === "aplikator") loadAplikatorUsers();
         renderOrders();
       });
     });
 
-    function switchAppView(view) {
-      currentView = view;
-      document.getElementById("view-customer").classList.toggle("hidden", view !== "customer");
-      document.getElementById("view-driver").classList.toggle("hidden", view !== "driver");
-      document.getElementById("view-aplikator").classList.toggle("hidden", view !== "aplikator");
-      if (view === "customer") setTimeout(() => map.invalidateSize(), 200);
-      if (view === "driver" && myDriverOnline) startDriverGps();
-    }
-
-    function switchCustTab(tab) {
-      ["order", "room", "history"].forEach((t) => {
-        document.getElementById("cust-panel-" + t).classList.toggle("hidden", t !== tab);
-        document.getElementById("tab-" + t).className = t === tab
-          ? "py-2 rounded-xl bg-emerald-600 text-white transition"
-          : "py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition";
-      });
-      if (tab === "order") setTimeout(() => map.invalidateSize(), 200);
-      if (tab === "history") loadCustomerHistory();
-    }
-
-    // 4. PETA LEAFLET & MULTI-DRIVER MARKERS
-    const map = L.map("map").setView(WELERI_CENTER, 13);
+    // 5. PETA & ALGORITMA HITUNG JARAK
+    const map = L.map("map", { zoomControl: false }).setView(WELERI_CENTER, 13);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
 
     const driverIcon = L.divIcon({
@@ -723,25 +714,20 @@
       className: "", iconSize: [30, 30], iconAnchor: [15, 15]
     });
     const pickupIcon = L.divIcon({
-      html: '<div style="background:#059669;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-location-dot"></i></div>',
+      html: '<div style="background:#00B14F;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-circle-dot"></i></div>',
       className: "", iconSize: [26, 26], iconAnchor: [13, 13]
     });
     const dropoffIcon = L.divIcon({
-      html: '<div style="background:#dc2626;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-flag-checkered"></i></div>',
+      html: '<div style="background:#ef4444;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-location-dot"></i></div>',
       className: "", iconSize: [26, 26], iconAnchor: [13, 13]
     });
 
-    let driverMarkers = {};
-    let pickupMarker = null, dropoffMarker = null, routeLine = null, pickupLine = null;
+    let driverMarkers = {}, pickupMarker = null, dropoffMarker = null, routeLine = null, pickupLine = null;
 
     function setPickMode(mode) {
       pickMode = mode;
-      document.getElementById("btn-pick-pickup").className = mode === "pickup"
-        ? "py-2 rounded-xl font-semibold border-2 border-emerald-600 bg-emerald-50 text-emerald-800 transition"
-        : "py-2 rounded-xl font-semibold border border-slate-300 bg-white text-slate-600 transition";
-      document.getElementById("btn-pick-dropoff").className = mode === "dropoff"
-        ? "py-2 rounded-xl font-semibold border-2 border-red-500 bg-red-50 text-red-700 transition"
-        : "py-2 rounded-xl font-semibold border border-slate-300 bg-white text-slate-600 transition";
+      document.getElementById("btn-pick-pickup").className = mode === "pickup" ? "py-2 rounded-xl font-bold border-2 border-grab bg-emerald-50 text-grab transition" : "py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition";
+      document.getElementById("btn-pick-dropoff").className = mode === "dropoff" ? "py-2 rounded-xl font-bold border-2 border-red-500 bg-red-50 text-red-600 transition" : "py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition";
     }
 
     map.on("click", (e) => {
@@ -752,43 +738,37 @@
     function setPickupPoint(lat, lng) {
       pickupCoords = { lat, lng };
       if (pickupMarker) pickupMarker.setLatLng([lat, lng]);
-      else pickupMarker = L.marker([lat, lng], { icon: pickupIcon }).addTo(map).bindPopup("Titik Jemput");
+      else pickupMarker = L.marker([lat, lng], { icon: pickupIcon }).addTo(map);
       hitungOngkirOtomatis();
     }
-
     function setDropoffPoint(lat, lng) {
       dropoffCoords = { lat, lng };
       if (dropoffMarker) dropoffMarker.setLatLng([lat, lng]);
-      else dropoffMarker = L.marker([lat, lng], { icon: dropoffIcon }).addTo(map).bindPopup("Titik Tujuan");
+      else dropoffMarker = L.marker([lat, lng], { icon: dropoffIcon }).addTo(map);
       hitungOngkirOtomatis();
     }
-
     function useMyLocationAsPickup() {
-      if (!navigator.geolocation) return alert("Browser tidak mendukung GPS.");
-      navigator.geolocation.getCurrentPosition(
-        (pos) => { setPickupPoint(pos.coords.latitude, pos.coords.longitude); map.setView([pos.coords.latitude, pos.coords.longitude], 15); setPickMode("dropoff"); },
-        () => alert("Izin lokasi ditolak.")
-      );
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition((pos) => {
+        setPickupPoint(pos.coords.latitude, pos.coords.longitude);
+        map.setView([pos.coords.latitude, pos.coords.longitude], 15);
+        setPickMode("dropoff");
+      }, () => alert("Izin lokasi ditolak."));
     }
 
     function haversineKm(a, b) {
       const R = 6371;
-      const dLat = ((b.lat - a.lat) * Math.PI) / 180;
-      const dLon = ((b.lng - a.lng) * Math.PI) / 180;
+      const dLat = ((b.lat - a.lat) * Math.PI) / 180, dLon = ((b.lng - a.lng) * Math.PI) / 180;
       const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
       return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h)) * ROAD_FACTOR;
     }
 
     function findNearestOnlineDriver(targetCoords) {
-      let nearest = null;
-      let minKm = Infinity;
+      let nearest = null, minKm = Infinity;
       Object.entries(allDrivers).forEach(([uid, d]) => {
         if (d.online && d.location && typeof d.location.lat === "number") {
           const km = haversineKm(d.location, targetCoords);
-          if (km < minKm) {
-            minKm = km;
-            nearest = { uid, name: d.name || "Driver", location: d.location, km };
-          }
+          if (km < minKm) { minKm = km; nearest = { uid, name: d.name || "Driver", location: d.location, km }; }
         }
       });
       return nearest;
@@ -808,184 +788,108 @@
       if (pickupCoords && dropoffCoords) {
         deliveryKm = haversineKm(pickupCoords, dropoffCoords);
         if (routeLine) routeLine.setLatLngs([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]]);
-        else routeLine = L.polyline([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]], { color: "#059669", weight: 4 }).addTo(map);
+        else routeLine = L.polyline([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]], { color: "#00B14F", weight: 4 }).addTo(map);
       } else if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
 
       const totalKm = pickupKm + deliveryKm;
       const base = type === "makanan" ? tariff.baseMakanan : tariff.baseKurir;
       const deliveryFee = deliveryKm <= 3 ? base : base + Math.ceil(deliveryKm - 3) * tariff.perKm;
       const pickupFee = pickupKm > tariff.pickupFreeKm ? Math.ceil(pickupKm - tariff.pickupFreeKm) * tariff.pickupPerKm : 0;
-      const totalPrice = deliveryFee + pickupFee;
+      lastCalc = { pickupKm: Number(pickupKm.toFixed(1)), deliveryKm: Number(deliveryKm.toFixed(1)), totalKm: Number(totalKm.toFixed(1)), pickupFee, price: deliveryFee + pickupFee };
 
-      lastCalc = { pickupKm: Number(pickupKm.toFixed(1)), deliveryKm: Number(deliveryKm.toFixed(1)), totalKm: Number(totalKm.toFixed(1)), pickupFee, price: totalPrice };
-
-      document.getElementById("dist-driver-pickup").textContent = nearest ? `${lastCalc.pickupKm} km (${nearest.name})` : "Driver offline / belum dipilih";
+      document.getElementById("dist-driver-pickup").textContent = nearest ? `${lastCalc.pickupKm} km` : "-";
       document.getElementById("dist-pickup-dropoff").textContent = pickupCoords && dropoffCoords ? `${lastCalc.deliveryKm} km` : "-";
       document.getElementById("dist-total").textContent = pickupCoords && dropoffCoords ? `${lastCalc.totalKm} km` : "-";
       document.getElementById("pickup-fee").textContent = formatRupiah(pickupFee);
-      document.getElementById("estimated-price").textContent = formatRupiah(totalPrice);
+      document.getElementById("estimated-price").textContent = formatRupiah(lastCalc.price);
       return lastCalc;
     }
 
     function formatRupiah(angka) { return "Rp " + Math.round(angka || 0).toLocaleString("id-ID"); }
 
-    // 5. SINKRONISASI MULTI-DRIVER
+    // 6. MULTI-DRIVER
     db.ref("drivers").on("value", (snap) => {
       allDrivers = snap.val() || {};
       let onlineCount = 0;
-
-      // Hapus marker lama yang tidak ada / offline
       Object.keys(driverMarkers).forEach((uid) => {
         if (!allDrivers[uid] || !allDrivers[uid].online || !allDrivers[uid].location) {
-          map.removeLayer(driverMarkers[uid]);
-          delete driverMarkers[uid];
+          map.removeLayer(driverMarkers[uid]); delete driverMarkers[uid];
         }
       });
-
       Object.entries(allDrivers).forEach(([uid, d]) => {
         if (d.online) {
           onlineCount++;
           if (d.location && typeof d.location.lat === "number") {
             if (driverMarkers[uid]) driverMarkers[uid].setLatLng([d.location.lat, d.location.lng]);
-            else driverMarkers[uid] = L.marker([d.location.lat, d.location.lng], { icon: driverIcon }).addTo(map).bindPopup("Driver: " + (d.name || "Mas Anter"));
+            else driverMarkers[uid] = L.marker([d.location.lat, d.location.lng], { icon: driverIcon }).addTo(map).bindPopup(d.name || "Driver");
           }
         }
       });
-
-      const dot = document.getElementById("status-dot");
-      const text = document.getElementById("status-text");
-      const banner = document.getElementById("banner-status-label");
-      const info = document.getElementById("driver-loc-info");
       document.getElementById("app-stat-online").textContent = onlineCount;
-
-      if (onlineCount > 0) {
-        dot.className = "w-2 h-2 rounded-full bg-green-300 inline-block animate-pulse";
-        text.textContent = `${onlineCount} Driver ONLINE`;
-        banner.textContent = `ONLINE • ${onlineCount} Driver Siap`;
-        banner.className = "font-bold text-sm text-emerald-600";
-        info.textContent = "Posisi driver tampil di peta";
-      } else {
-        dot.className = "w-2 h-2 rounded-full bg-slate-300 inline-block";
-        text.textContent = "Belum ada driver online";
-        banner.textContent = "OFFLINE • Tutup Sementara";
-        banner.className = "font-bold text-sm text-slate-500";
-        info.textContent = "Menunggu driver aktif";
-      }
-
-      if (currentUser && allDrivers[currentUser.uid]) {
-        myDriverOnline = !!allDrivers[currentUser.uid].online;
-      } else {
-        myDriverOnline = false;
-      }
-      updateMyDriverUI();
-      hitungOngkirOtomatis();
+      document.getElementById("home-online-count").textContent = `${onlineCount} Online`;
+      const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
+      if (onlineCount > 0) { dot.className = "w-2 h-2 rounded-full bg-white inline-block animate-pulse"; text.textContent = `${onlineCount} Driver Online • Siap Antar`; }
+      else { dot.className = "w-2 h-2 rounded-full bg-white/50 inline-block"; text.textContent = "Belum ada driver online"; }
+      myDriverOnline = !!(currentUser && allDrivers[currentUser.uid] && allDrivers[currentUser.uid].online);
+      updateMyDriverUI(); hitungOngkirOtomatis();
     });
 
     function updateMyDriverUI() {
-      const driverText = document.getElementById("driver-mode-status-text");
-      const btn = document.getElementById("btn-online-toggle");
-      if (myDriverOnline) {
-        driverText.textContent = "ONLINE";
-        driverText.className = "font-bold text-lg text-emerald-600";
-        btn.textContent = "Set OFFLINE";
-        btn.className = "px-5 py-2 rounded-xl font-bold text-sm shadow transition bg-red-500 text-white hover:bg-red-600";
-      } else {
-        driverText.textContent = "OFFLINE";
-        driverText.className = "font-bold text-lg text-slate-500";
-        btn.textContent = "Mulai ONLINE";
-        btn.className = "px-5 py-2 rounded-xl font-bold text-sm shadow transition bg-emerald-600 text-white hover:bg-emerald-700";
-      }
+      const t = document.getElementById("driver-mode-status-text"), b = document.getElementById("btn-online-toggle");
+      if (myDriverOnline) { t.textContent = "ONLINE"; t.className = "font-extrabold text-lg text-grab"; b.textContent = "Set OFFLINE"; b.className = "px-5 py-2 rounded-xl font-bold text-xs shadow bg-red-500 text-white"; }
+      else { t.textContent = "OFFLINE"; t.className = "font-extrabold text-lg text-slate-500"; b.textContent = "Mulai ONLINE"; b.className = "px-5 py-2 rounded-xl font-bold text-xs shadow bg-grab text-white"; }
     }
-
     function toggleDriverOnline() {
-      if (!currentUser || (currentRole !== "driver" && currentRole !== "aplikator")) return alert("Akses khusus Driver/Aplikator.");
+      if (!currentUser || (currentRole !== "driver" && currentRole !== "aplikator")) return;
       const next = !myDriverOnline;
-      db.ref("drivers/" + currentUser.uid).update({
-        name: currentUserProfile?.name || "Driver",
-        online: next,
-        updatedAt: Date.now()
-      });
-      if (next) startDriverGps();
-      else stopDriverGps();
+      db.ref("drivers/" + currentUser.uid).update({ name: currentUserProfile?.name || "Driver", online: next, updatedAt: Date.now() });
+      if (next) startDriverGps(); else stopDriverGps();
     }
-
     function startDriverGps() {
       if (!currentUser || !navigator.geolocation || driverWatchId !== null) return;
-      const gpsLabel = document.getElementById("driver-gps-status");
-      driverWatchId = navigator.geolocation.watchPosition(
-        (pos) => {
-          db.ref("drivers/" + currentUser.uid + "/location").set({
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude,
-            updatedAt: Date.now()
-          });
-          gpsLabel.textContent = `GPS Aktif (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
-        },
-        () => { gpsLabel.textContent = "Izin GPS ditolak"; },
-        { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
-      );
+      driverWatchId = navigator.geolocation.watchPosition((pos) => {
+        db.ref("drivers/" + currentUser.uid + "/location").set({ lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() });
+        document.getElementById("driver-gps-status").textContent = `GPS Aktif (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+      }, () => { document.getElementById("driver-gps-status").textContent = "Izin GPS ditolak"; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 });
     }
-
     function refreshDriverGps() {
       if (!currentUser || !navigator.geolocation) return;
-      const gpsLabel = document.getElementById("driver-gps-status");
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          db.ref("drivers/" + currentUser.uid + "/location").set({
-            lat: pos.coords.latitude,
-            lng: pos.coords.longitude,
-            updatedAt: Date.now()
-          });
-          gpsLabel.textContent = `GPS Diperbarui (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
-        },
-        () => { gpsLabel.textContent = "Gagal memperbarui lokasi."; },
-        { enableHighAccuracy: true, timeout: 10000 }
-      );
+      navigator.geolocation.getCurrentPosition((pos) => {
+        db.ref("drivers/" + currentUser.uid + "/location").set({ lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() });
+        document.getElementById("driver-gps-status").textContent = `GPS Diperbarui (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
+      }, () => alert("Gagal memperbarui GPS."));
     }
-
     function stopDriverGps() {
       if (driverWatchId !== null) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; }
       document.getElementById("driver-gps-status").textContent = "GPS tidak aktif (OFFLINE)";
     }
 
-    // 6. PESANAN, RATING & RIWAYAT
+    // 7. PESANAN, RATING, RIWAYAT
     document.getElementById("order-form").addEventListener("submit", (e) => {
       e.preventDefault();
       if (!currentUser) { openAuthModal(); return alert("Silakan Masuk / Daftar akun terlebih dahulu."); }
-      if (!pickupCoords || !dropoffCoords) return alert("Silakan tentukan Titik Jemput & Tujuan di peta.");
+      if (!pickupCoords || !dropoffCoords) return alert("Silakan ketuk peta untuk menentukan Titik Jemput & Tujuan.");
       const calc = hitungOngkirOtomatis();
       const newOrderRef = db.ref("orders").push();
       newOrderRef.set({
-        id: newOrderRef.key,
-        userId: currentUser.uid,
-        name: document.getElementById("cust-name").value.trim(),
-        service: document.getElementById("service-type").value,
-        payment: document.getElementById("payment-method").value,
-        pickup: document.getElementById("pickup-loc").value.trim(),
-        dropoff: document.getElementById("dropoff-loc").value.trim(),
-        pickupCoords, dropoffCoords,
-        pickupKm: calc.pickupKm, km: calc.deliveryKm, totalKm: calc.totalKm,
-        pickupFee: calc.pickupFee, price: calc.price,
-        note: document.getElementById("order-note").value.trim(),
-        status: "menunggu",
-        driverId: null,
-        driverName: null,
-        rating: null,
-        createdAt: Date.now()
+        id: newOrderRef.key, userId: currentUser.uid, name: document.getElementById("cust-name").value.trim(),
+        service: document.getElementById("service-type").value, payment: document.getElementById("payment-method").value,
+        pickup: document.getElementById("pickup-loc").value.trim(), dropoff: document.getElementById("dropoff-loc").value.trim(),
+        pickupCoords, dropoffCoords, pickupKm: calc.pickupKm, km: calc.deliveryKm, totalKm: calc.totalKm,
+        pickupFee: calc.pickupFee, price: calc.price, note: document.getElementById("order-note").value.trim(),
+        status: "menunggu", driverId: null, driverName: null, rating: null, createdAt: Date.now()
       }).then(() => {
-        activeOrderId = newOrderRef.key;
-        localStorage.setItem("mas_anter_order_id", activeOrderId);
-        listenMyOrder(activeOrderId);
-        document.getElementById("order-form").reset();
+        activeOrderId = newOrderRef.key; localStorage.setItem("mas_anter_order_id", activeOrderId);
+        listenMyOrder(activeOrderId); document.getElementById("order-form").reset();
         if (currentUserProfile?.name) document.getElementById("cust-name").value = currentUserProfile.name;
-        alert("Pesanan terkirim!");
+        switchCustTab("home");
       });
     });
 
     const statusLabels = {
-      menunggu: { text: "Menunggu Konfirmasi", cls: "bg-amber-100 text-amber-800" },
-      diterima: { text: "Driver Menuju Jemput", cls: "bg-blue-100 text-blue-800" },
-      mengantar: { text: "Sedang Mengantar", cls: "bg-indigo-100 text-indigo-800" },
+      menunggu: { text: "Menunggu", cls: "bg-amber-100 text-amber-800" },
+      diterima: { text: "Menuju Jemput", cls: "bg-blue-100 text-blue-800" },
+      mengantar: { text: "Mengantar", cls: "bg-indigo-100 text-indigo-800" },
       selesai: { text: "Selesai", cls: "bg-emerald-100 text-emerald-800" },
       ditolak: { text: "Ditolak", cls: "bg-red-100 text-red-800" }
     };
@@ -993,283 +897,140 @@
     function listenMyOrder(orderId) {
       if (!orderId) return;
       db.ref("orders/" + orderId).on("value", (snap) => {
-        const order = snap.val();
-        if (!order) return;
+        const order = snap.val(); if (!order) return;
         document.getElementById("active-order-card").classList.remove("hidden");
         const st = statusLabels[order.status] || statusLabels.menunggu;
         const badge = document.getElementById("my-order-status");
-        badge.textContent = st.text;
-        badge.className = "text-xs font-bold px-2.5 py-1 rounded-full " + st.cls;
-        document.getElementById("my-order-detail").innerHTML = `
-          <p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff}</p>
-          <p><strong>Pembayaran:</strong> ${order.payment || "COD"} • <strong>Ongkir:</strong> ${formatRupiah(order.price)}</p>
-          ${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}
-        `;
-
-        const ratingBox = document.getElementById("rating-box");
-        const ratingStars = document.getElementById("rating-stars");
-        const ratingDone = document.getElementById("rating-done-text");
+        badge.textContent = st.text; badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + st.cls;
+        document.getElementById("my-order-detail").innerHTML = `<p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff}</p><p><strong>Bayar:</strong> ${order.payment || "COD"} • <strong>Ongkir:</strong> ${formatRupiah(order.price)}</p>${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}`;
+        const rb = document.getElementById("rating-box"), rs = document.getElementById("rating-stars"), rd = document.getElementById("rating-done-text");
         if (order.status === "selesai") {
-          ratingBox.classList.remove("hidden");
-          if (order.rating) {
-            ratingStars.classList.add("hidden");
-            ratingDone.classList.remove("hidden");
-            ratingDone.textContent = `Terima kasih! Anda memberi ${"★".repeat(order.rating)}`;
-          } else {
-            ratingStars.classList.remove("hidden");
-            ratingDone.classList.add("hidden");
-          }
-        } else {
-          ratingBox.classList.add("hidden");
-        }
+          rb.classList.remove("hidden");
+          if (order.rating) { rs.classList.add("hidden"); rd.classList.remove("hidden"); rd.textContent = `Anda memberi ${"★".repeat(order.rating)}`; }
+          else { rs.classList.remove("hidden"); rd.classList.add("hidden"); }
+        } else rb.classList.add("hidden");
       });
       db.ref("chats/" + orderId).on("value", (snap) => renderOrderChat("cust-chat-box", snap.val(), "customer"));
     }
     if (activeOrderId) listenMyOrder(activeOrderId);
-
-    function submitRating(stars) {
-      if (!activeOrderId) return;
-      db.ref("orders/" + activeOrderId + "/rating").set(stars);
-    }
+    function submitRating(stars) { if (activeOrderId) db.ref("orders/" + activeOrderId + "/rating").set(stars); }
 
     function loadCustomerHistory() {
       if (!currentUser) return;
       db.ref("orders").orderByChild("userId").equalTo(currentUser.uid).on("value", (snap) => {
-        const container = document.getElementById("cust-history-list");
-        const data = snap.val();
-        if (!data) { container.innerHTML = '<p class="text-center text-slate-400 py-6">Belum ada riwayat pesanan.</p>'; return; }
+        const container = document.getElementById("cust-history-list"), data = snap.val();
+        if (!data) { container.innerHTML = '<p class="text-center text-slate-400 py-8">Belum ada riwayat pesanan.</p>'; return; }
         container.innerHTML = Object.values(data).sort((a, b) => b.createdAt - a.createdAt).map((o) => {
           const st = statusLabels[o.status] || statusLabels.menunggu;
-          return `<div class="border rounded-xl p-3 bg-slate-50 space-y-1">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-slate-800">${o.pickup} → ${o.dropoff}</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span>
-            </div>
-            <p class="text-emerald-700 font-bold">${formatRupiah(o.price)} • ${o.payment || "COD"} ${o.rating ? "• " + "★".repeat(o.rating) : ""}</p>
-          </div>`;
+          return `<div class="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-slate-800">${o.pickup} → ${o.dropoff}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span></div><p class="text-grab font-bold">${formatRupiah(o.price)} • ${o.payment || "COD"} ${o.rating ? "• " + "★".repeat(o.rating) : ""}</p></div>`;
         }).join("");
       });
     }
 
-    // 7. ROOM CHAT UMUM
+    // 8. ROOM CHAT
     db.ref("public_chat").limitToLast(50).on("value", (snap) => {
       renderPublicChat("public-chat-box", snap.val(), "customer");
       renderPublicChat("driver-public-chat-box", snap.val(), "driver");
     });
-
     function sendPublicChat(e, role) {
       e.preventDefault();
       if (!currentUser) { openAuthModal(); return alert("Silakan login untuk mengirim pesan."); }
-      const inputId = role === "driver" ? "driver-public-chat-input" : "public-chat-input";
-      const input = document.getElementById(inputId);
-      const text = input.value.trim();
-      if (!text) return;
+      const input = document.getElementById(role === "driver" ? "driver-public-chat-input" : "public-chat-input");
+      const text = input.value.trim(); if (!text) return;
       const senderName = role === "driver" ? `${currentUserProfile?.name || "Driver"} (Driver)` : (currentUserProfile?.name || "Pelanggan");
-      db.ref("public_chat").push({ senderName, role, text, time: Date.now() });
-      input.value = "";
+      db.ref("public_chat").push({ senderName, role, text, time: Date.now() }); input.value = "";
     }
-
-    function deletePublicChat(msgKey) {
-      if (currentRole !== "aplikator") return;
-      if (confirm("Hapus pesan ini?")) db.ref("public_chat/" + msgKey).remove();
-    }
-
+    function deletePublicChat(k) { if (currentRole === "aplikator" && confirm("Hapus pesan?")) db.ref("public_chat/" + k).remove(); }
     function renderPublicChat(boxId, data, myRole) {
-      const box = document.getElementById(boxId);
-      if (!box) return;
+      const box = document.getElementById(boxId); if (!box) return;
       if (!data) { box.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Belum ada pesan.</p>'; return; }
-      const entries = Object.entries(data).sort((a, b) => a[1].time - b[1].time);
-      box.innerHTML = entries.map(([key, m]) => {
-        const isDriver = m.role === "driver";
-        const isMe = m.role === myRole;
-        return `<div class="flex flex-col ${isMe ? "items-end" : "items-start"}">
-          <div class="flex items-center gap-1.5 mb-0.5">
-            <span class="text-[10px] font-semibold ${isDriver ? "text-amber-600" : "text-slate-500"}">${isDriver ? "🛵 " : ""}${m.senderName}</span>
-            ${currentRole === "aplikator" ? `<button onclick="deletePublicChat('${key}')" class="text-[10px] text-red-500"><i class="fa-solid fa-trash"></i></button>` : ""}
-          </div>
-          <div class="max-w-[85%] px-3 py-1.5 rounded-xl text-xs ${isDriver ? "bg-amber-100 text-amber-950 border border-amber-300" : (isMe ? "bg-emerald-600 text-white" : "bg-white border text-slate-800")}">${m.text}</div>
-        </div>`;
+      box.innerHTML = Object.entries(data).sort((a, b) => a[1].time - b[1].time).map(([k, m]) => {
+        const isD = m.role === "driver", isMe = m.role === myRole;
+        return `<div class="flex flex-col ${isMe ? "items-end" : "items-start"}"><div class="flex items-center gap-1.5 mb-0.5"><span class="text-[10px] font-semibold ${isD ? "text-amber-600" : "text-slate-500"}">${isD ? "🛵 " : ""}${m.senderName}</span>${currentRole === "aplikator" ? `<button onclick="deletePublicChat('${k}')" class="text-[10px] text-red-500"><i class="fa-solid fa-trash"></i></button>` : ""}</div><div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs ${isD ? "bg-amber-100 text-amber-950" : (isMe ? "bg-grab text-white" : "bg-white border text-slate-800")}">${m.text}</div></div>`;
       }).join("");
       box.scrollTop = box.scrollHeight;
     }
 
-    // 8. PESANAN DRIVER & APLIKATOR + FILTER TANGGAL & KOMISI
+    // 9. PESANAN DRIVER & APLIKATOR
     db.ref("orders").on("value", (snap) => {
       const data = snap.val();
       allOrders = data ? Object.values(data).sort((a, b) => b.createdAt - a.createdAt) : [];
-
-      let hasNewOrder = false;
-      allOrders.forEach((o) => {
-        if (!knownOrderIds.has(o.id)) {
-          if (ordersInitialLoaded && o.status === "menunggu") hasNewOrder = true;
-          knownOrderIds.add(o.id);
-        }
-      });
-      if (hasNewOrder && (currentRole === "driver" || currentRole === "aplikator")) playNotificationBeep();
-      ordersInitialLoaded = true;
-
-      renderOrders();
+      let hasNew = false;
+      allOrders.forEach((o) => { if (!knownOrderIds.has(o.id)) { if (ordersInitialLoaded && o.status === "menunggu") hasNew = true; knownOrderIds.add(o.id); } });
+      if (hasNew && (currentRole === "driver" || currentRole === "aplikator")) playNotificationBeep();
+      ordersInitialLoaded = true; renderOrders();
     });
 
     function isInPeriod(ts, period) {
       if (period === "all") return true;
-      const d = new Date(ts);
-      const now = new Date();
-      if (period === "today") return d.toDateString() === now.toDateString();
-      if (period === "month") return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
-      return true;
+      const d = new Date(ts), now = new Date();
+      return period === "today" ? d.toDateString() === now.toDateString() : (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear());
     }
 
     function renderOrders() {
-      const drvContainer = document.getElementById("driver-orders-list");
-      const appContainer = document.getElementById("aplikator-orders-list");
+      const drvC = document.getElementById("driver-orders-list"), appC = document.getElementById("aplikator-orders-list");
       const period = document.getElementById("driver-period-filter").value;
-
-      let myDoneCount = 0, myIncomeGross = 0;
-      let totalOmzet = 0;
-
+      let myDone = 0, myGross = 0, omzet = 0;
       allOrders.forEach((o) => {
         if (o.status === "selesai") {
-          totalOmzet += o.price || 0;
-          if (isInPeriod(o.createdAt, period) && currentUser && (!o.driverId || o.driverId === currentUser.uid)) {
-            myDoneCount++;
-            myIncomeGross += o.price || 0;
-          }
+          omzet += o.price || 0;
+          if (isInPeriod(o.createdAt, period) && currentUser && (!o.driverId || o.driverId === currentUser.uid)) { myDone++; myGross += o.price || 0; }
         }
       });
-
-      const komisiPct = tariff.komisiPercent || 0;
-      const myIncomeNet = myIncomeGross * (1 - komisiPct / 100);
-      const appKomisi = totalOmzet * (komisiPct / 100);
-
-      document.getElementById("driver-stat-done").textContent = myDoneCount;
-      document.getElementById("driver-stat-income").textContent = formatRupiah(myIncomeNet);
-      document.getElementById("app-stat-omzet").textContent = formatRupiah(totalOmzet);
-      document.getElementById("app-stat-komisi").textContent = formatRupiah(appKomisi);
+      const pct = tariff.komisiPercent || 0;
+      document.getElementById("driver-stat-done").textContent = myDone;
+      document.getElementById("driver-stat-income").textContent = formatRupiah(myGross * (1 - pct / 100));
+      document.getElementById("app-stat-omzet").textContent = formatRupiah(omzet);
+      document.getElementById("app-stat-komisi").textContent = formatRupiah(omzet * (pct / 100));
 
       if (!allOrders.length) {
-        drvContainer.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesanan masuk.</p>';
-        appContainer.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesanan.</p>';
-        return;
+        drvC.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesanan masuk.</p>';
+        appC.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesanan.</p>'; return;
       }
 
-      // Driver hanya lihat order menunggu atau yang dia pegang sendiri
-      const visibleForDriver = allOrders.filter((o) =>
-        o.status === "menunggu" || !o.driverId || (currentUser && o.driverId === currentUser.uid) || currentRole === "aplikator"
-      );
-
-      drvContainer.innerHTML = visibleForDriver.map((o) => {
+      const vis = allOrders.filter((o) => o.status === "menunggu" || !o.driverId || (currentUser && o.driverId === currentUser.uid) || currentRole === "aplikator");
+      drvC.innerHTML = vis.map((o) => {
         const st = statusLabels[o.status] || statusLabels.menunggu;
-        const mapsPickup = o.pickupCoords ? `https://www.google.com/maps?q=${o.pickupCoords.lat},${o.pickupCoords.lng}` : null;
-        return `<div class="border rounded-xl p-3 bg-slate-50 space-y-2">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <p class="font-bold text-slate-800">${o.name} <span class="font-normal text-xs text-slate-500">(${o.service} • ${o.payment || "COD"})</span></p>
-              <p class="text-xs text-slate-600">${o.pickup} → ${o.dropoff}</p>
-              <p class="text-xs font-bold text-emerald-700">${formatRupiah(o.price)}</p>
-              ${o.rating ? `<p class="text-xs text-amber-500">${"★".repeat(o.rating)}</p>` : ""}
-            </div>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span>
-          </div>
-          ${o.note ? `<p class="text-xs bg-white p-2 rounded border text-slate-600">${o.note}</p>` : ""}
-          <div class="flex flex-wrap gap-1.5 pt-1">
-            ${o.status === "menunggu" ? `<button onclick="acceptOrder('${o.id}')" class="text-xs bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-medium">Terima</button><button onclick="updateOrderStatus('${o.id}', 'ditolak')" class="text-xs bg-red-500 text-white px-2.5 py-1.5 rounded-lg font-medium">Tolak</button>` : ""}
-            ${o.status === "diterima" ? `<button onclick="updateOrderStatus('${o.id}', 'mengantar')" class="text-xs bg-indigo-600 text-white px-2.5 py-1.5 rounded-lg font-medium">Mulai Antar</button>` : ""}
-            ${o.status === "mengantar" ? `<button onclick="updateOrderStatus('${o.id}', 'selesai')" class="text-xs bg-emerald-700 text-white px-2.5 py-1.5 rounded-lg font-medium">Selesai</button>` : ""}
-            <button onclick="openDriverChat('${o.id}', '${o.name}')" class="text-xs bg-amber-500 text-white px-2.5 py-1.5 rounded-lg font-medium"><i class="fa-solid fa-comments mr-1"></i> Chat</button>
-            ${mapsPickup ? `<a href="${mapsPickup}" target="_blank" class="text-xs bg-slate-700 text-white px-2.5 py-1.5 rounded-lg font-medium">Navigasi</a>` : ""}
-          </div>
-        </div>`;
+        const mapsP = o.pickupCoords ? `https://www.google.com/maps?q=${o.pickupCoords.lat},${o.pickupCoords.lng}` : null;
+        return `<div class="border border-slate-100 rounded-2xl p-3 bg-slate-50 space-y-2"><div class="flex justify-between gap-2"><div><p class="font-bold text-slate-800">${o.name} <span class="font-normal text-slate-500">(${o.payment || "COD"})</span></p><p class="text-slate-600">${o.pickup} → ${o.dropoff}</p><p class="font-bold text-grab">${formatRupiah(o.price)}</p>${o.rating ? `<p class="text-amber-500">${"★".repeat(o.rating)}</p>` : ""}</div><span class="h-fit text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span></div>${o.note ? `<p class="bg-white p-2 rounded-lg border text-slate-600">${o.note}</p>` : ""}<div class="flex flex-wrap gap-1.5">${o.status === "menunggu" ? `<button onclick="acceptOrder('${o.id}')" class="bg-grab text-white px-3 py-1.5 rounded-xl font-bold">Terima</button><button onclick="updateOrderStatus('${o.id}', 'ditolak')" class="bg-red-500 text-white px-3 py-1.5 rounded-xl font-bold">Tolak</button>` : ""}${o.status === "diterima" ? `<button onclick="updateOrderStatus('${o.id}', 'mengantar')" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl font-bold">Mulai Antar</button>` : ""}${o.status === "mengantar" ? `<button onclick="updateOrderStatus('${o.id}', 'selesai')" class="bg-grab text-white px-3 py-1.5 rounded-xl font-bold">Selesai</button>` : ""}<button onclick="openDriverChat('${o.id}', '${o.name}')" class="bg-amber-500 text-white px-3 py-1.5 rounded-xl font-bold">Chat</button>${mapsP ? `<a href="${mapsP}" target="_blank" class="bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold">Navigasi</a>` : ""}</div></div>`;
       }).join("");
 
-      appContainer.innerHTML = allOrders.map((o) => `
-        <div class="flex items-center justify-between border rounded-xl p-2.5 bg-slate-50">
-          <div>
-            <p class="font-bold text-slate-800">${o.name} • ${formatRupiah(o.price)} (${o.payment || "COD"})</p>
-            <p class="text-[11px] text-slate-500">${o.pickup} → ${o.dropoff} • ${o.status}${o.driverName ? " • " + o.driverName : ""}</p>
-          </div>
-          <button onclick="deleteOrder('${o.id}')" class="text-red-500 hover:text-red-700 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
-        </div>
-      `).join("");
+      appC.innerHTML = allOrders.map((o) => `<div class="flex items-center justify-between border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div><p class="font-bold text-slate-800">${o.name} • ${formatRupiah(o.price)}</p><p class="text-[11px] text-slate-500">${o.pickup} → ${o.dropoff} • ${o.status}</p></div><button onclick="deleteOrder('${o.id}')" class="text-red-500 px-2"><i class="fa-solid fa-trash"></i></button></div>`).join("");
     }
 
-    function acceptOrder(orderId) {
-      if (!currentUser) return;
-      db.ref("orders/" + orderId).update({
-        status: "diterima",
-        driverId: currentUser.uid,
-        driverName: currentUserProfile?.name || "Driver"
-      });
-    }
+    function acceptOrder(id) { if (currentUser) db.ref("orders/" + id).update({ status: "diterima", driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver" }); }
+    function updateOrderStatus(id, s) { db.ref("orders/" + id + "/status").set(s); }
+    function deleteOrder(id) { if (currentRole === "aplikator" && confirm("Hapus pesanan?")) db.ref("orders/" + id).remove(); }
 
-    function updateOrderStatus(orderId, status) { db.ref("orders/" + orderId + "/status").set(status); }
-    function deleteOrder(orderId) {
-      if (currentRole !== "aplikator") return;
-      if (confirm("Hapus pesanan ini?")) db.ref("orders/" + orderId).remove();
-    }
-
-    // 9. KELOLA USER (APLIKATOR)
+    // 10. KELOLA USER APLIKATOR
     function loadAplikatorUsers() {
       db.ref("users").on("value", (snap) => {
-        const list = document.getElementById("aplikator-users-list");
-        const data = snap.val();
-        if (!data) {
-          list.innerHTML = '<p class="text-center text-slate-400 py-3">Belum ada pengguna.</p>';
-          document.getElementById("app-stat-users").textContent = "0";
-          return;
-        }
-        const entries = Object.entries(data);
-        document.getElementById("app-stat-users").textContent = entries.length;
-        list.innerHTML = entries.map(([uid, u]) => `
-          <div class="flex items-center justify-between gap-2 border rounded-xl p-2.5 bg-slate-50">
-            <div class="min-w-0">
-              <p class="font-bold text-slate-800 truncate">${u.name || "-"}</p>
-              <p class="text-[11px] text-slate-500 truncate">${u.email || "-"} • ${u.phone || "-"}</p>
-            </div>
-            <select onchange="changeUserRole('${uid}', this.value)" class="border rounded-lg px-2 py-1 text-[11px] font-semibold bg-white">
-              <option value="customer" ${(u.role || "customer") === "customer" ? "selected" : ""}>Pelanggan</option>
-              <option value="driver" ${u.role === "driver" ? "selected" : ""}>Driver</option>
-              <option value="aplikator" ${u.role === "aplikator" ? "selected" : ""}>Aplikator</option>
-            </select>
-          </div>
-        `).join("");
+        const list = document.getElementById("aplikator-users-list"), data = snap.val();
+        if (!data) { list.innerHTML = '<p class="text-center text-slate-400 py-3">Belum ada pengguna.</p>'; document.getElementById("app-stat-users").textContent = "0"; return; }
+        const entries = Object.entries(data); document.getElementById("app-stat-users").textContent = entries.length;
+        list.innerHTML = entries.map(([uid, u]) => `<div class="flex items-center justify-between gap-2 border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div class="min-w-0"><p class="font-bold text-slate-800 truncate">${u.name || "-"}</p><p class="text-[11px] text-slate-500 truncate">${u.email || "-"}</p></div><select onchange="changeUserRole('${uid}', this.value)" class="border rounded-lg px-2 py-1 text-[11px] font-semibold bg-white"><option value="customer" ${(u.role || "customer") === "customer" ? "selected" : ""}>Pelanggan</option><option value="driver" ${u.role === "driver" ? "selected" : ""}>Driver</option><option value="aplikator" ${u.role === "aplikator" ? "selected" : ""}>Aplikator</option></select></div>`).join("");
       });
     }
+    function changeUserRole(uid, r) { if (currentRole === "aplikator") db.ref("users/" + uid + "/role").set(r); }
 
-    function changeUserRole(uid, newRole) {
-      if (currentRole !== "aplikator") return;
-      db.ref("users/" + uid + "/role").set(newRole).then(() => alert("Role diperbarui menjadi " + newRole));
-    }
-
-    // 10. CHAT PRIVAT
-    function openDriverChat(orderId, custName) {
-      selectedDriverChatOrderId = orderId;
-      document.getElementById("driver-chat-title").textContent = "Chat Privat: " + custName;
+    // 11. CHAT PRIVAT
+    function openDriverChat(id, name) {
+      selectedDriverChatOrderId = id; document.getElementById("driver-chat-title").textContent = "Chat: " + name;
       document.getElementById("driver-chat-modal").classList.remove("hidden");
-      db.ref("chats/" + orderId).on("value", (snap) => renderOrderChat("driver-chat-box", snap.val(), "driver"));
+      db.ref("chats/" + id).on("value", (snap) => renderOrderChat("driver-chat-box", snap.val(), "driver"));
     }
     function closeDriverChat() { document.getElementById("driver-chat-modal").classList.add("hidden"); }
-
     function sendOrderChat(e, sender) {
-      e.preventDefault();
-      if (!currentUser) return openAuthModal();
+      e.preventDefault(); if (!currentUser) return openAuthModal();
       const orderId = sender === "driver" ? selectedDriverChatOrderId : activeOrderId;
-      const inputId = sender === "driver" ? "driver-chat-input" : "cust-chat-input";
-      const input = document.getElementById(inputId);
-      const msg = input.value.trim();
-      if (!msg || !orderId) return;
-      db.ref("chats/" + orderId).push({ sender, text: msg, time: Date.now() });
-      input.value = "";
+      const input = document.getElementById(sender === "driver" ? "driver-chat-input" : "cust-chat-input");
+      const msg = input.value.trim(); if (!msg || !orderId) return;
+      db.ref("chats/" + orderId).push({ sender, text: msg, time: Date.now() }); input.value = "";
     }
-
     function renderOrderChat(boxId, data, myRole) {
       const box = document.getElementById(boxId);
-      if (!data) { box.innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Belum ada pesan.</p>'; return; }
-      box.innerHTML = Object.values(data).sort((a, b) => a.time - b.time).map((m) => `
-        <div class="flex ${m.sender === myRole ? "justify-end" : "justify-start"}">
-          <div class="max-w-[80%] px-3 py-1.5 rounded-xl text-xs ${m.sender === myRole ? "bg-emerald-600 text-white" : "bg-white border text-slate-800"}">${m.text}</div>
-        </div>
-      `).join("");
+      if (!data) { box.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesan.</p>'; return; }
+      box.innerHTML = Object.values(data).sort((a, b) => a.time - b.time).map((m) => `<div class="flex ${m.sender === myRole ? "justify-end" : "justify-start"}"><div class="max-w-[80%] px-3 py-1.5 rounded-2xl text-xs ${m.sender === myRole ? "bg-grab text-white" : "bg-white border text-slate-800"}">${m.text}</div></div>`).join("");
       box.scrollTop = box.scrollHeight;
     }
 
