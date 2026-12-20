@@ -32,8 +32,6 @@
 
     <!-- ==================== VIEW: PELANGGAN ==================== -->
     <div id="view-customer" class="flex-1 flex flex-col pb-20">
-
-      <!-- TAB 1: BERANDA -->
       <section id="cust-panel-home" class="flex-1 bg-slate-50">
         <div class="bg-grab text-white px-4 pt-5 pb-10 rounded-b-[28px] relative">
           <div class="flex items-center justify-between">
@@ -50,19 +48,12 @@
               </div>
             </div>
             <div class="flex gap-1">
-              <button onclick="switchAppView('driver')" id="btn-view-driver"
-                class="hidden text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1.5 rounded-xl font-semibold backdrop-blur">
-                Driver
-              </button>
-              <button onclick="switchAppView('aplikator')" id="btn-view-aplikator"
-                class="hidden text-[11px] bg-slate-900 text-amber-300 px-2.5 py-1.5 rounded-xl font-bold">
-                Admin
-              </button>
+              <button onclick="switchAppView('driver')" id="btn-view-driver" class="hidden text-[11px] bg-white/20 hover:bg-white/30 px-2.5 py-1.5 rounded-xl font-semibold backdrop-blur">Driver</button>
+              <button onclick="switchAppView('aplikator')" id="btn-view-aplikator" class="hidden text-[11px] bg-slate-900 text-amber-300 px-2.5 py-1.5 rounded-xl font-bold">Admin</button>
             </div>
           </div>
 
-          <button onclick="openOrderFlow('kurir')"
-            class="mt-5 w-full bg-white text-slate-600 rounded-2xl px-4 py-3.5 shadow-md flex items-center gap-3 text-left active:scale-[0.99] transition">
+          <button onclick="openOrderFlow('kurir')" class="mt-5 w-full bg-white text-slate-600 rounded-2xl px-4 py-3.5 shadow-md flex items-center gap-3 text-left active:scale-[0.99] transition">
             <i class="fa-solid fa-magnifying-glass text-grab text-base"></i>
             <span class="text-sm font-medium flex-1">Mau antar apa di Weleri hari ini?</span>
             <span class="text-[11px] font-bold text-grab bg-emerald-50 px-2.5 py-1 rounded-lg">Pesan</span>
@@ -72,9 +63,7 @@
         <div class="px-4 -mt-5 space-y-4 pb-6">
           <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between">
             <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-grab flex items-center justify-center">
-                <i class="fa-solid fa-tag"></i>
-              </div>
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-grab flex items-center justify-center"><i class="fa-solid fa-tag"></i></div>
               <div>
                 <p class="text-[11px] text-slate-400">Tarif Mulai Dari</p>
                 <p id="home-base-price" class="font-bold text-sm text-slate-800">Rp 8.000 / 3 km</p>
@@ -90,46 +79,36 @@
             <h2 class="font-bold text-sm text-slate-800 mb-3.5">Layanan Mas Anter</h2>
             <div class="grid grid-cols-4 gap-3 text-center">
               <button onclick="openOrderFlow('kurir')" class="flex flex-col items-center gap-1.5 group">
-                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-grab flex items-center justify-center text-2xl group-active:scale-95 transition">
-                  <i class="fa-solid fa-box-open"></i>
-                </div>
+                <div class="w-14 h-14 rounded-2xl bg-emerald-50 text-grab flex items-center justify-center text-2xl"><i class="fa-solid fa-box-open"></i></div>
                 <span class="text-[11px] font-semibold text-slate-700 leading-tight">Antar Barang</span>
               </button>
               <button onclick="openOrderFlow('makanan')" class="flex flex-col items-center gap-1.5 group">
-                <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl group-active:scale-95 transition">
-                  <i class="fa-solid fa-utensils"></i>
-                </div>
+                <div class="w-14 h-14 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-2xl"><i class="fa-solid fa-utensils"></i></div>
                 <span class="text-[11px] font-semibold text-slate-700 leading-tight">Makanan</span>
               </button>
               <button onclick="openOrderFlow('ojek')" class="flex flex-col items-center gap-1.5 group">
-                <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl group-active:scale-95 transition">
-                  <i class="fa-solid fa-motorcycle"></i>
-                </div>
+                <div class="w-14 h-14 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-2xl"><i class="fa-solid fa-motorcycle"></i></div>
                 <span class="text-[11px] font-semibold text-slate-700 leading-tight">Antar Jemput</span>
               </button>
               <button onclick="switchCustTab('room')" class="flex flex-col items-center gap-1.5 group">
-                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl group-active:scale-95 transition">
-                  <i class="fa-solid fa-headset"></i>
-                </div>
+                <div class="w-14 h-14 rounded-2xl bg-amber-50 text-amber-500 flex items-center justify-center text-2xl"><i class="fa-solid fa-headset"></i></div>
                 <span class="text-[11px] font-semibold text-slate-700 leading-tight">CS</span>
               </button>
             </div>
           </div>
 
-          <!-- Kartu Pesanan Aktif + Live Tracking + QRIS Proof -->
+          <!-- Kartu Pesanan Aktif -->
           <div id="active-order-card" class="hidden bg-white rounded-2xl p-4 shadow-sm border-2 border-grab space-y-3">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-grab animate-pulse"></span>
                 <h3 class="font-bold text-slate-800 text-sm">Pesanan Aktif</h3>
               </div>
-              <span id="my-order-status" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
-                Menunggu
-              </span>
+              <span id="my-order-status" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Menunggu</span>
             </div>
             <div id="my-order-detail" class="text-xs text-slate-600 space-y-1"></div>
-            <p id="cust-cod-lock-note" class="hidden text-[10px] font-semibold text-slate-600 bg-slate-100 border border-slate-200 rounded-lg px-2.5 py-1.5">
-              <i class="fa-solid fa-shield-halved text-grab mr-1"></i> Bayar COD sesuai nominal terkunci. Jika driver meminta tambahan di luar kesepakatan chat, lapor CS.
+            <p id="cust-cod-lock-note" class="hidden text-[10px] font-semibold text-slate-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <i class="fa-solid fa-shield-halved text-grab mr-1"></i> Bayar COD sesuai total terkunci. Jika driver meminta tambahan di luar kesepakatan, lapor CS.
             </p>
 
             <div id="live-track-wrapper" class="hidden space-y-1.5">
@@ -145,46 +124,37 @@
               <img id="order-proof-img" src="" alt="Bukti Serah Terima" class="w-full max-h-48 object-cover rounded-lg border bg-white" />
             </div>
 
-            <!-- Kotak QRIS + Form Upload Bukti Bayar Pelanggan -->
+            <!-- QRIS Manual -->
             <div id="qris-payment-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-center space-y-2">
               <p class="text-xs font-bold text-slate-800"><i class="fa-solid fa-qrcode text-grab mr-1"></i> Scan QRIS untuk Pembayaran</p>
-              <img id="qris-image" src="" alt="QRIS Mas Anter Weleri" class="hidden w-48 h-48 mx-auto object-contain rounded-lg border bg-white p-1" />
+              <img id="qris-image" src="" alt="QRIS Mas Anter Weleri" onerror="this.classList.add('hidden');document.getElementById('qris-fallback-msg').classList.remove('hidden');"
+                class="hidden w-48 h-48 mx-auto object-contain rounded-lg border bg-white p-1" />
+              <p id="qris-fallback-msg" class="hidden text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
+                Gambar QRIS gagal dimuat. Silakan konfirmasi rekening/QRIS ke driver atau CS.
+              </p>
               <p id="qris-nominal" class="text-xs font-extrabold text-grab"></p>
-              <p class="text-[10px] text-slate-500">Setelah bayar, unggah bukti transfer di bawah ini agar diverifikasi driver (setelah cek mutasi merchant).</p>
+              <p id="qris-reject-banner" class="hidden text-[11px] font-bold text-red-700 bg-red-50 border border-red-200 rounded-lg p-2 text-left"></p>
 
               <div id="qris-upload-section" class="border-t border-slate-200 pt-2.5 mt-2 text-left space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold text-slate-700">Upload Bukti Bayar QRIS</span>
-                  <span id="qris-verify-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
-                    Menunggu Bukti
-                  </span>
+                  <span id="qris-verify-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Menunggu Bukti</span>
                 </div>
                 <div class="flex gap-2">
                   <label class="flex-1 bg-slate-900 text-amber-300 font-bold py-2 px-3 rounded-xl text-[11px] text-center cursor-pointer">
                     <i class="fa-solid fa-camera mr-1"></i> Foto / Pilih Bukti
-                    <input type="file" id="cust-qris-proof-file" accept="image/*" capture="environment"
-                      onchange="handleCustomerQrisUpload(event)" class="hidden" />
+                    <input type="file" id="cust-qris-proof-file" accept="image/*" capture="environment" onchange="handleCustomerQrisUpload(event)" class="hidden" />
                   </label>
-                  <button type="button" id="btn-submit-qris-proof" onclick="submitCustomerQrisProof()" disabled
-                    class="bg-grab disabled:opacity-40 text-white font-bold px-3.5 py-2 rounded-xl text-[11px]">
-                    Kirim
-                  </button>
+                  <button type="button" id="btn-submit-qris-proof" onclick="submitCustomerQrisProof()" disabled class="bg-grab disabled:opacity-40 text-white font-bold px-3.5 py-2 rounded-xl text-[11px]">Kirim</button>
                 </div>
                 <p id="cust-qris-proof-status" class="text-[10px] text-slate-500">Otomatis dikompres &amp; ditandai waktu WIB (min. 300px).</p>
-                <img id="cust-qris-proof-preview" src="" alt="Bukti Bayar QRIS"
-                  class="hidden w-full max-h-48 object-contain rounded-xl border bg-white p-1" />
+                <img id="cust-qris-proof-preview" src="" alt="Bukti Bayar QRIS" class="hidden w-full max-h-48 object-contain rounded-xl border bg-white p-1" />
               </div>
             </div>
 
             <div class="flex gap-2">
-              <button type="button" id="btn-cancel-order" onclick="cancelActiveOrder()"
-                class="hidden flex-1 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 border border-red-200 hover:bg-red-100 transition">
-                <i class="fa-solid fa-xmark mr-1"></i> Batalkan
-              </button>
-              <button type="button" onclick="reportOrderIssueToCs()"
-                class="flex-1 py-2 rounded-xl text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 hover:bg-amber-100 transition">
-                <i class="fa-solid fa-headset mr-1"></i> Lapor Kendala CS
-              </button>
+              <button type="button" id="btn-cancel-order" onclick="cancelActiveOrder()" class="hidden flex-1 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 border border-red-200"><i class="fa-solid fa-xmark mr-1"></i> Batalkan</button>
+              <button type="button" onclick="reportOrderIssueToCs()" class="flex-1 py-2 rounded-xl text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200"><i class="fa-solid fa-headset mr-1"></i> Lapor Kendala CS</button>
             </div>
 
             <div id="rating-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-center space-y-1.5">
@@ -197,34 +167,17 @@
                 <button type="button" onclick="submitRating(5)" class="text-amber-400">★</button>
               </div>
               <p id="rating-done-text" class="hidden text-xs font-semibold text-grab"></p>
-              <button type="button" onclick="clearActiveOrderCard()"
-                class="mt-2 w-full py-2 rounded-xl text-xs font-bold bg-white border border-amber-300 text-amber-800 hover:bg-amber-100 transition">
-                Tutup &amp; Kembali ke Beranda
-              </button>
+              <button type="button" onclick="clearActiveOrderCard()" class="mt-2 w-full py-2 rounded-xl text-xs font-bold bg-white border border-amber-300 text-amber-800">Tutup &amp; Kembali ke Beranda</button>
             </div>
 
             <div class="border-t pt-3">
-              <p class="text-[11px] font-bold text-slate-700 mb-2">
-                <i class="fa-solid fa-lock text-grab mr-1"></i> Chat Privat dengan Driver
-              </p>
+              <p class="text-[11px] font-bold text-slate-700 mb-2"><i class="fa-solid fa-lock text-grab mr-1"></i> Chat Privat dengan Driver</p>
               <div id="cust-chat-box" class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 h-36 overflow-y-auto space-y-2 text-xs mb-2"></div>
               <form onsubmit="sendOrderChat(event, 'customer')" class="flex gap-2">
-                <input type="text" id="cust-chat-input" placeholder="Tulis pesan..." required
-                  class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
-                <button type="submit" class="bg-grab text-white px-4 rounded-xl">
-                  <i class="fa-solid fa-paper-plane"></i>
-                </button>
+                <input type="text" id="cust-chat-input" placeholder="Tulis pesan..." required class="flex-1 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+                <button type="submit" class="bg-grab text-white px-4 rounded-xl"><i class="fa-solid fa-paper-plane"></i></button>
               </form>
             </div>
-          </div>
-
-          <div class="bg-gradient-to-r from-[#00B14F] to-emerald-600 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-            <div class="space-y-1">
-              <span class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full">Layanan Lokal Weleri</span>
-              <h3 class="font-bold text-sm">Bayar COD atau QRIS Manual</h3>
-              <p class="text-[11px] text-emerald-100">Nominal terkunci di aplikasi &amp; diverifikasi setelah cek mutasi.</p>
-            </div>
-            <i class="fa-solid fa-qrcode text-4xl text-white/30"></i>
           </div>
         </div>
       </section>
@@ -233,67 +186,44 @@
       <section id="cust-panel-order" class="hidden flex-1 flex flex-col bg-white">
         <div class="relative">
           <div id="map"></div>
-          <button onclick="switchCustTab('home')"
-            class="absolute top-3 left-3 z-[400] w-9 h-9 bg-white rounded-full shadow-md flex items-center justify-center text-slate-700">
-            <i class="fa-solid fa-arrow-left"></i>
-          </button>
-
+          <button onclick="switchCustTab('home')" class="absolute top-3 left-3 z-[400] w-9 h-9 bg-white rounded-full shadow-md flex items-center justify-center text-slate-700"><i class="fa-solid fa-arrow-left"></i></button>
           <div class="absolute top-3 left-14 right-3 z-[400]">
             <form onsubmit="searchMapLocation(event)" class="flex bg-white rounded-full shadow-md overflow-hidden border border-slate-100">
-              <input type="text" id="map-search-input" placeholder="Cari tempat di Weleri..."
-                class="flex-1 px-3.5 py-2 text-xs focus:outline-none" />
+              <input type="text" id="map-search-input" placeholder="Cari tempat di Weleri..." class="flex-1 px-3.5 py-2 text-xs focus:outline-none" />
               <button type="submit" class="px-3 text-grab"><i class="fa-solid fa-magnifying-glass text-xs"></i></button>
             </form>
             <div id="map-search-results" class="hidden mt-1 bg-white rounded-xl shadow-lg border border-slate-100 max-h-40 overflow-y-auto text-xs divide-y"></div>
           </div>
-
-          <button onclick="useMyLocationAsPickup()"
-            class="absolute bottom-4 right-3 z-[400] bg-white px-3 py-1.5 rounded-full shadow-md text-[11px] font-bold text-grab flex items-center gap-1.5">
-            <i class="fa-solid fa-location-crosshairs"></i> GPS Saya
-          </button>
+          <button onclick="useMyLocationAsPickup()" class="absolute bottom-4 right-3 z-[400] bg-white px-3 py-1.5 rounded-full shadow-md text-[11px] font-bold text-grab flex items-center gap-1.5"><i class="fa-solid fa-location-crosshairs"></i> GPS Saya</button>
         </div>
 
-        <div class="bottom-sheet bg-white -mt-4 relative z-10 px-4 pt-3 pb-6 flex-1 space-y-3">
+        <div class="bottom-sheet bg-white -mt-4 relative z-10 px-4 pt-3 pb-6 flex-1 space-y-2.5">
           <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
           <div class="grid grid-cols-2 gap-2 text-xs">
-            <button type="button" onclick="setPickMode('pickup')" id="btn-pick-pickup"
-              class="py-2 rounded-xl font-bold border-2 border-grab bg-emerald-50 text-grab transition">
-              <i class="fa-solid fa-circle-dot mr-1"></i> 1. Titik Jemput
-            </button>
-            <button type="button" onclick="setPickMode('dropoff')" id="btn-pick-dropoff"
-              class="py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition">
-              <i class="fa-solid fa-location-dot mr-1 text-red-500"></i> 2. Titik Tujuan
-            </button>
+            <button type="button" onclick="setPickMode('pickup')" id="btn-pick-pickup" class="py-2 rounded-xl font-bold border-2 border-grab bg-emerald-50 text-grab"><i class="fa-solid fa-circle-dot mr-1"></i> 1. Titik Jemput</button>
+            <button type="button" onclick="setPickMode('dropoff')" id="btn-pick-dropoff" class="py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600"><i class="fa-solid fa-location-dot mr-1 text-red-500"></i> 2. Titik Tujuan</button>
           </div>
 
-          <form id="order-form" class="space-y-2.5">
+          <form id="order-form" class="space-y-2">
             <div class="bg-slate-50 rounded-2xl p-3 space-y-2 border border-slate-100">
-              <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-circle-dot text-grab text-xs"></i>
-                <input type="text" id="pickup-loc" required placeholder="Detail lokasi jemput (mis: Pasar Weleri)"
-                  class="flex-1 bg-transparent text-xs focus:outline-none font-medium" />
-              </div>
+              <div class="flex items-center gap-2.5"><i class="fa-solid fa-circle-dot text-grab text-xs"></i><input type="text" id="pickup-loc" required placeholder="Detail lokasi jemput (mis: Pasar Weleri)" class="flex-1 bg-transparent text-xs focus:outline-none font-medium" /></div>
               <div class="border-t border-slate-200 ml-5"></div>
-              <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-location-dot text-red-500 text-xs"></i>
-                <input type="text" id="dropoff-loc" required placeholder="Detail tujuan (mis: Penyangkringan)"
-                  class="flex-1 bg-transparent text-xs focus:outline-none font-medium" />
-              </div>
+              <div class="flex items-center gap-2.5"><i class="fa-solid fa-location-dot text-red-500 text-xs"></i><input type="text" id="dropoff-loc" required placeholder="Detail tujuan (mis: Penyangkringan)" class="flex-1 bg-transparent text-xs focus:outline-none font-medium" /></div>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
-              <input type="text" id="cust-name" required placeholder="Nama Anda"
-                class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
-              <select id="service-type" onchange="hitungOngkirOtomatis()"
-                class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]">
+              <input type="text" id="cust-name" required placeholder="Nama Anda" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+              <select id="service-type" onchange="hitungOngkirOtomatis()" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
                 <option value="kurir">Antar Barang</option>
                 <option value="makanan">Makanan &amp; Belanja</option>
                 <option value="ojek">Antar Jemput</option>
               </select>
             </div>
 
-            <input type="text" id="order-note" placeholder="Catatan / titipan belanja (opsional)"
-              class="w-full px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" id="order-talangan" min="0" step="1000" oninput="hitungOngkirOtomatis()" placeholder="Talangan belanja (Rp, opsional)" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+              <input type="text" id="order-note" placeholder="Catatan / titipan" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+            </div>
 
             <div class="flex justify-between text-[11px] text-slate-500 px-1">
               <span>Jemput: <strong id="dist-driver-pickup" class="text-slate-700">-</strong></span>
@@ -307,18 +237,15 @@
                   <option value="COD">COD (Tunai)</option>
                   <option value="QRIS">QRIS Manual</option>
                 </select>
-                <p id="label-pickup-free" class="text-[10px] text-slate-500">Biaya jemput: <span id="pickup-fee">Rp 0</span></p>
+                <p class="text-[10px] text-slate-500">Ongkir: <span id="estimated-ongkir">Rp 8.000</span> • Jemput: <span id="pickup-fee">Rp 0</span></p>
               </div>
               <div class="text-right">
-                <p class="text-[10px] text-slate-500">Total Ongkir</p>
+                <p class="text-[10px] text-slate-500">Total Tagihan</p>
                 <p id="estimated-price" class="font-extrabold text-grab text-lg leading-tight">Rp 8.000</p>
               </div>
             </div>
 
-            <button type="submit"
-              class="w-full bg-grab hover:opacity-95 text-white font-bold py-3.5 rounded-2xl shadow-md text-sm active:scale-[0.99] transition">
-              Pesan Sekarang
-            </button>
+            <button type="submit" class="w-full bg-grab text-white font-bold py-3.5 rounded-2xl shadow-md text-sm">Pesan Sekarang</button>
           </form>
         </div>
       </section>
@@ -327,38 +254,26 @@
       <section id="cust-panel-room" class="hidden flex-1 flex flex-col bg-slate-50">
         <div class="bg-grab text-white px-4 py-4">
           <h2 class="font-bold text-base"><i class="fa-solid fa-headset mr-1.5"></i> CS Mas Anter</h2>
-          <p class="text-[11px] text-emerald-100">Chat privat langsung dengan admin. Pesan tidak terlihat akun lain.</p>
+          <p class="text-[11px] text-emerald-100">Chat privat langsung dengan admin.</p>
         </div>
-        <div id="cs-chat-box" class="flex-1 p-4 overflow-y-auto space-y-2.5 text-sm">
-          <p class="text-xs text-slate-400 text-center py-6">Masuk dengan akun Anda untuk mulai chat privat dengan CS.</p>
-        </div>
+        <div id="cs-chat-box" class="flex-1 p-4 overflow-y-auto space-y-2.5 text-sm"><p class="text-xs text-slate-400 text-center py-6">Masuk untuk mulai chat privat dengan CS.</p></div>
         <form onsubmit="sendCsChat(event)" class="p-3 bg-white border-t flex gap-2">
-          <input type="text" id="cs-chat-input" placeholder="Tulis pesan ke CS..." required
-            class="flex-1 px-4 py-2.5 text-xs bg-slate-100 rounded-full focus:outline-none focus:ring-2 focus:ring-[#00B14F]" />
-          <button type="submit" class="w-10 h-10 bg-grab text-white rounded-full flex items-center justify-center shadow">
-            <i class="fa-solid fa-paper-plane text-xs"></i>
-          </button>
+          <input type="text" id="cs-chat-input" placeholder="Tulis pesan ke CS..." required class="flex-1 px-4 py-2.5 text-xs bg-slate-100 rounded-full" />
+          <button type="submit" class="w-10 h-10 bg-grab text-white rounded-full flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button>
         </form>
       </section>
 
       <!-- TAB 4: AKTIVITAS -->
       <section id="cust-panel-history" class="hidden flex-1 flex flex-col bg-slate-50">
-        <div class="bg-grab text-white px-4 py-4">
-          <h2 class="font-bold text-base">Aktivitas Saya</h2>
-          <p class="text-[11px] text-emerald-100">Riwayat seluruh pesanan di akun Anda.</p>
-        </div>
-        <div id="cust-history-list" class="p-4 space-y-2.5 text-xs text-slate-600">
-          <p class="text-center text-slate-400 py-8">Masuk dengan akun Anda untuk melihat riwayat pesanan.</p>
-        </div>
+        <div class="bg-grab text-white px-4 py-4"><h2 class="font-bold text-base">Aktivitas Saya</h2></div>
+        <div id="cust-history-list" class="p-4 space-y-2.5 text-xs text-slate-600"><p class="text-center text-slate-400 py-8">Masuk untuk melihat riwayat pesanan.</p></div>
       </section>
 
       <!-- TAB 5: AKUN -->
       <section id="cust-panel-account" class="hidden flex-1 flex flex-col bg-slate-50">
         <div class="bg-grab text-white px-4 pt-6 pb-8 rounded-b-[28px]">
           <div class="flex items-center gap-3">
-            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center text-2xl font-bold">
-              <i class="fa-solid fa-user"></i>
-            </div>
+            <div class="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center text-2xl font-bold"><i class="fa-solid fa-user"></i></div>
             <div>
               <h2 id="acc-name" class="font-bold text-lg leading-tight">Belum Login</h2>
               <p id="acc-email" class="text-xs text-emerald-100">Masuk untuk mulai memesan</p>
@@ -367,35 +282,17 @@
         </div>
         <div class="p-4 space-y-3 -mt-4">
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
-            <button onclick="openAuthModal()" id="btn-acc-login"
-              class="w-full bg-grab text-white font-bold py-3 rounded-xl text-sm shadow-sm">
-              Masuk / Daftar Akun
-            </button>
-            <button onclick="logoutUser()" id="btn-acc-logout"
-              class="hidden w-full bg-red-50 text-red-600 font-bold py-3 rounded-xl text-sm border border-red-100">
-              Keluar dari Akun
-            </button>
-          </div>
-          <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 text-xs text-slate-500 space-y-1">
-            <p class="font-bold text-slate-700">Tentang Mas Anter Weleri</p>
-            <p>Layanan kurir, titip beli makanan, dan antar jemput lokal area Kecamatan Weleri &amp; sekitarnya.</p>
+            <button onclick="openAuthModal()" id="btn-acc-login" class="w-full bg-grab text-white font-bold py-3 rounded-xl text-sm">Masuk / Daftar Akun</button>
+            <button onclick="logoutUser()" id="btn-acc-logout" class="hidden w-full bg-red-50 text-red-600 font-bold py-3 rounded-xl text-sm border border-red-100">Keluar dari Akun</button>
           </div>
         </div>
       </section>
 
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around z-40">
-        <button onclick="switchCustTab('home')" id="nav-home" class="nav-active flex flex-col items-center gap-0.5 text-[10px] w-16">
-          <i class="fa-solid fa-house text-lg"></i><span>Beranda</span>
-        </button>
-        <button onclick="switchCustTab('history')" id="nav-history" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16">
-          <i class="fa-solid fa-receipt text-lg"></i><span>Aktivitas</span>
-        </button>
-        <button onclick="switchCustTab('room')" id="nav-room" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16">
-          <i class="fa-solid fa-headset text-lg"></i><span>CS</span>
-        </button>
-        <button onclick="switchCustTab('account')" id="nav-account" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16">
-          <i class="fa-solid fa-user text-lg"></i><span>Akun</span>
-        </button>
+        <button onclick="switchCustTab('home')" id="nav-home" class="nav-active flex flex-col items-center gap-0.5 text-[10px] w-16"><i class="fa-solid fa-house text-lg"></i><span>Beranda</span></button>
+        <button onclick="switchCustTab('history')" id="nav-history" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16"><i class="fa-solid fa-receipt text-lg"></i><span>Aktivitas</span></button>
+        <button onclick="switchCustTab('room')" id="nav-room" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16"><i class="fa-solid fa-headset text-lg"></i><span>CS</span></button>
+        <button onclick="switchCustTab('account')" id="nav-account" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16"><i class="fa-solid fa-user text-lg"></i><span>Akun</span></button>
       </nav>
     </div>
 
@@ -404,20 +301,20 @@
       <div class="bg-slate-900 text-white px-4 pt-4 pb-5 rounded-b-[24px] sticky top-0 z-20 shadow-md">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-full bg-grab flex items-center justify-center text-white shadow">
-              <i class="fa-solid fa-motorcycle text-sm"></i>
-            </div>
+            <div class="w-9 h-9 rounded-full bg-grab flex items-center justify-center text-white"><i class="fa-solid fa-motorcycle text-sm"></i></div>
             <div>
               <p class="text-[10px] text-emerald-300 font-semibold leading-none">GrabDriver Mode</p>
               <h2 class="font-extrabold text-base leading-tight">Mas Anter Driver</h2>
             </div>
           </div>
           <div class="flex gap-1.5">
-            <button onclick="switchAppView('customer')" class="text-[11px] bg-white/15 hover:bg-white/25 px-2.5 py-1.5 rounded-xl font-semibold">Beranda</button>
+            <button onclick="switchAppView('customer')" class="text-[11px] bg-white/15 px-2.5 py-1.5 rounded-xl font-semibold">Beranda</button>
             <button onclick="switchAppView('aplikator')" id="btn-drv-to-app" class="hidden text-[11px] bg-amber-400 text-slate-900 px-2.5 py-1.5 rounded-xl font-bold">Admin</button>
           </div>
         </div>
-
+        <div id="driver-suspend-banner" class="hidden mb-2.5 text-[11px] font-bold bg-red-600 text-white rounded-xl px-3 py-2">
+          Akun driver sedang DISUSPEND oleh Admin. Hubungi CS untuk klarifikasi.
+        </div>
         <div class="bg-slate-800 rounded-2xl p-3 flex items-center justify-between border border-slate-700">
           <div class="flex items-center gap-2.5">
             <span id="driver-dot-indicator" class="w-3 h-3 rounded-full bg-slate-500"></span>
@@ -426,8 +323,7 @@
               <p id="driver-gps-status" class="text-[10px] text-slate-400">GPS belum aktif</p>
             </div>
           </div>
-          <button onclick="toggleDriverOnline()" id="btn-online-toggle"
-            class="px-5 py-2.5 rounded-xl font-extrabold text-xs shadow-lg bg-grab text-white active:scale-95 transition flex items-center gap-1.5">
+          <button onclick="toggleDriverOnline()" id="btn-online-toggle" class="px-5 py-2.5 rounded-xl font-extrabold text-xs shadow-lg bg-grab text-white flex items-center gap-1.5">
             <i class="fa-solid fa-power-off"></i> <span>ONLINE</span>
           </button>
         </div>
@@ -435,55 +331,33 @@
 
       <section id="drv-panel-orders" class="p-4 space-y-3.5 flex-1">
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 grid grid-cols-3 gap-2 text-center divide-x divide-slate-100">
-          <div>
-            <p class="text-[10px] text-slate-400">Pendapatan</p>
-            <p id="driver-stat-income" class="font-extrabold text-sm text-slate-800 mt-0.5">Rp 0</p>
-          </div>
-          <div>
-            <p class="text-[10px] text-slate-400">Selesai</p>
-            <p id="driver-stat-done" class="font-extrabold text-sm text-grab mt-0.5">0</p>
-          </div>
-          <button onclick="switchDriverTab('wallet')" class="text-center">
-            <p class="text-[10px] text-slate-400">Saldo Dompet</p>
-            <p id="driver-quick-balance" class="font-extrabold text-sm text-emerald-700 mt-0.5">Rp 0</p>
-          </button>
+          <div><p class="text-[10px] text-slate-400">Pendapatan</p><p id="driver-stat-income" class="font-extrabold text-sm text-slate-800 mt-0.5">Rp 0</p></div>
+          <div><p class="text-[10px] text-slate-400">Selesai</p><p id="driver-stat-done" class="font-extrabold text-sm text-grab mt-0.5">0</p></div>
+          <button onclick="switchDriverTab('wallet')" class="text-center"><p class="text-[10px] text-slate-400">Saldo Dompet</p><p id="driver-quick-balance" class="font-extrabold text-sm text-emerald-700 mt-0.5">Rp 0</p></button>
         </div>
-
         <div class="flex items-center justify-between gap-2 text-[11px]">
           <select id="driver-period-filter" onchange="renderOrders()" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 font-semibold text-slate-700">
-            <option value="today">Hari Ini</option>
-            <option value="month">Bulan Ini</option>
-            <option value="all">Semua</option>
+            <option value="today">Hari Ini</option><option value="month">Bulan Ini</option><option value="all">Semua</option>
           </select>
           <div class="flex gap-1.5">
-            <button onclick="refreshDriverGps()" class="bg-white border border-slate-200 text-slate-700 px-2.5 py-1.5 rounded-xl font-semibold">
-              <i class="fa-solid fa-location-crosshairs text-grab mr-1"></i> GPS
-            </button>
-            <button onclick="toggleSound()" id="btn-sound-toggle" class="px-2.5 py-1.5 rounded-xl font-bold bg-emerald-100 text-emerald-800">
-              <i class="fa-solid fa-bell mr-1"></i>Aktif
-            </button>
+            <button onclick="refreshDriverGps()" class="bg-white border border-slate-200 text-slate-700 px-2.5 py-1.5 rounded-xl font-semibold"><i class="fa-solid fa-location-crosshairs text-grab mr-1"></i> GPS</button>
+            <button onclick="toggleSound()" id="btn-sound-toggle" class="px-2.5 py-1.5 rounded-xl font-bold bg-emerald-100 text-emerald-800"><i class="fa-solid fa-bell mr-1"></i>Aktif</button>
           </div>
         </div>
-
-        <div id="driver-orders-list" class="space-y-3 text-xs text-slate-600">
-          <p class="text-center text-slate-400 py-8 bg-white rounded-2xl border border-dashed">Belum ada pesanan masuk.</p>
-        </div>
+        <div id="driver-orders-list" class="space-y-3 text-xs text-slate-600"><p class="text-center text-slate-400 py-8 bg-white rounded-2xl border border-dashed">Belum ada pesanan masuk.</p></div>
       </section>
 
       <section id="drv-panel-wallet" class="hidden p-4 space-y-4 flex-1">
         <div class="bg-gradient-to-br from-[#00B14F] to-emerald-700 text-white rounded-2xl p-4 shadow-md space-y-3">
           <div class="flex items-center justify-between">
-            <div>
-              <p class="text-[11px] text-emerald-100">Saldo Deposit &amp; Pendapatan</p>
-              <p id="driver-deposit-balance" class="font-extrabold text-3xl tracking-tight mt-0.5">Rp 0</p>
-            </div>
+            <div><p class="text-[11px] text-emerald-100">Saldo Deposit &amp; Pendapatan</p><p id="driver-deposit-balance" class="font-extrabold text-3xl tracking-tight mt-0.5">Rp 0</p></div>
             <div class="flex gap-1.5">
-              <button type="button" onclick="exportDriverLedgerCsv()" class="text-[10px] bg-white/20 hover:bg-white/30 text-white px-2.5 py-1.5 rounded-xl font-bold">CSV</button>
-              <button type="button" onclick="copyDriverId()" class="text-[10px] bg-white/20 hover:bg-white/30 text-white px-2.5 py-1.5 rounded-xl font-bold">ID</button>
+              <button type="button" onclick="exportDriverLedgerCsv()" class="text-[10px] bg-white/20 text-white px-2.5 py-1.5 rounded-xl font-bold">CSV</button>
+              <button type="button" onclick="copyDriverId()" class="text-[10px] bg-white/20 text-white px-2.5 py-1.5 rounded-xl font-bold">ID</button>
             </div>
           </div>
           <div class="grid grid-cols-3 gap-1.5 pt-1">
-            <button type="button" onclick="switchWalletTab('topup')" id="btn-wallet-tab-topup" class="bg-white text-grab font-bold py-2 rounded-xl text-[11px] shadow-sm">Top-Up</button>
+            <button type="button" onclick="switchWalletTab('topup')" id="btn-wallet-tab-topup" class="bg-white text-grab font-bold py-2 rounded-xl text-[11px]">Top-Up</button>
             <button type="button" onclick="switchWalletTab('withdraw')" id="btn-wallet-tab-withdraw" class="bg-emerald-900/40 text-white border border-white/30 font-bold py-2 rounded-xl text-[11px]">Tarik</button>
             <button type="button" onclick="switchWalletTab('ledger')" id="btn-wallet-tab-ledger" class="bg-emerald-900/40 text-white border border-white/30 font-bold py-2 rounded-xl text-[11px]">Mutasi</button>
           </div>
@@ -494,18 +368,10 @@
           <div id="driver-topup-qris-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-center space-y-1.5">
             <img id="driver-topup-qris-img" src="" alt="QRIS Admin" class="w-40 h-40 mx-auto object-contain rounded-lg border bg-white p-1" />
           </div>
-          <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-            <button type="button" onclick="document.getElementById('topup-amount').value=20000" class="py-1.5 rounded-lg bg-slate-100 font-bold text-slate-700 border">20rb</button>
-            <button type="button" onclick="document.getElementById('topup-amount').value=50000" class="py-1.5 rounded-lg bg-slate-100 font-bold text-slate-700 border">50rb</button>
-            <button type="button" onclick="document.getElementById('topup-amount').value=100000" class="py-1.5 rounded-lg bg-slate-100 font-bold text-slate-700 border">100rb</button>
-          </div>
           <form onsubmit="requestDriverTopup(event)" class="space-y-2 text-xs">
             <input type="number" id="topup-amount" min="10000" step="5000" required placeholder="Nominal (min Rp 10.000)" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
             <input type="text" id="topup-note" placeholder="Catatan / Nama pengirim" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
-            <label class="block text-[11px] text-slate-600 font-semibold">
-              Bukti Transfer (timestamp otomatis):
-              <input type="file" id="topup-proof-file" accept="image/*" capture="environment" onchange="handleTimestampCamera(event, 'topup')" class="mt-1 block w-full text-[11px]" />
-            </label>
+            <label class="block text-[11px] text-slate-600 font-semibold">Bukti Transfer: <input type="file" id="topup-proof-file" accept="image/*" capture="environment" onchange="handleTimestampCamera(event, 'topup')" class="mt-1 block w-full text-[11px]" /></label>
             <img id="topup-proof-preview" src="" alt="" class="hidden w-full max-h-36 object-contain rounded-lg border bg-slate-50" />
             <button type="submit" class="w-full bg-grab text-white font-bold rounded-xl py-2.5">Ajukan Top-Up</button>
           </form>
@@ -514,19 +380,13 @@
 
         <div id="wallet-panel-withdraw" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
           <h3 class="font-bold text-sm text-slate-800">Tarik Saldo (Withdraw)</h3>
-          <div class="grid grid-cols-4 gap-1.5 text-[11px]">
-            <button type="button" onclick="setWithdrawQuick(20000)" class="py-1.5 rounded-lg bg-slate-100 font-bold border">20rb</button>
-            <button type="button" onclick="setWithdrawQuick(50000)" class="py-1.5 rounded-lg bg-slate-100 font-bold border">50rb</button>
-            <button type="button" onclick="setWithdrawQuick(100000)" class="py-1.5 rounded-lg bg-slate-100 font-bold border">100rb</button>
-            <button type="button" onclick="setWithdrawQuick('all')" class="py-1.5 rounded-lg bg-emerald-50 font-bold text-grab border border-emerald-200">Semua</button>
-          </div>
           <form onsubmit="requestDriverWithdraw(event)" class="space-y-2 text-xs">
             <input type="number" id="withdraw-amount" min="10000" required placeholder="Nominal tarik" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
             <div class="grid grid-cols-2 gap-2">
               <select id="withdraw-method" required class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl font-semibold">
                 <option value="DANA">DANA</option><option value="GoPay">GoPay</option><option value="OVO">OVO</option>
                 <option value="ShopeePay">ShopeePay</option><option value="BRI">Bank BRI</option><option value="BCA">Bank BCA</option>
-                <option value="Bank Jateng">Bank Jateng</option><option value="SeaBank">SeaBank</option><option value="Mandiri">Bank Mandiri</option>
+                <option value="Bank Jateng">Bank Jateng</option><option value="SeaBank">SeaBank</option>
               </select>
               <input type="text" id="withdraw-account" required placeholder="No. HP / Rekening" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl" />
             </div>
@@ -537,10 +397,7 @@
         </div>
 
         <div id="wallet-panel-ledger" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-sm text-slate-800">Mutasi Saldo (Ledger)</h3>
-            <button type="button" onclick="exportDriverLedgerCsv()" class="text-[11px] font-bold text-grab bg-emerald-50 px-2.5 py-1 rounded-lg">Export CSV</button>
-          </div>
+          <div class="flex items-center justify-between"><h3 class="font-bold text-sm text-slate-800">Mutasi Saldo</h3><button type="button" onclick="exportDriverLedgerCsv()" class="text-[11px] font-bold text-grab bg-emerald-50 px-2.5 py-1 rounded-lg">Export CSV</button></div>
           <div id="driver-ledger-list" class="space-y-2 text-[11px] max-h-80 overflow-y-auto"></div>
         </div>
       </section>
@@ -555,25 +412,16 @@
       </section>
 
       <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white border-t border-slate-200 px-2 py-2 flex justify-around z-40">
-        <button onclick="switchDriverTab('orders')" id="drv-nav-orders" class="drv-nav-active flex flex-col items-center gap-0.5 text-[10px] w-20">
-          <i class="fa-solid fa-motorcycle text-lg"></i><span>Order</span>
-        </button>
-        <button onclick="switchDriverTab('wallet')" id="drv-nav-wallet" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-20">
-          <i class="fa-solid fa-wallet text-lg"></i><span>Dompet</span>
-        </button>
-        <button onclick="switchDriverTab('profile')" id="drv-nav-profile" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-20">
-          <i class="fa-solid fa-id-card text-lg"></i><span>Akun</span>
-        </button>
+        <button onclick="switchDriverTab('orders')" id="drv-nav-orders" class="drv-nav-active flex flex-col items-center gap-0.5 text-[10px] w-20"><i class="fa-solid fa-motorcycle text-lg"></i><span>Order</span></button>
+        <button onclick="switchDriverTab('wallet')" id="drv-nav-wallet" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-20"><i class="fa-solid fa-wallet text-lg"></i><span>Dompet</span></button>
+        <button onclick="switchDriverTab('profile')" id="drv-nav-profile" class="text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-20"><i class="fa-solid fa-id-card text-lg"></i><span>Akun</span></button>
       </nav>
     </div>
 
     <!-- ==================== VIEW: APLIKATOR / ADMIN ==================== -->
     <div id="view-aplikator" class="hidden flex-1 bg-slate-50 pb-10">
       <div class="bg-slate-900 text-white px-4 lg:px-6 py-4 flex items-center justify-between sticky top-0 z-20">
-        <div>
-          <p class="text-[10px] text-amber-300">Panel Pengelola</p>
-          <h2 class="font-bold text-base lg:text-lg">Aplikator Mas Anter</h2>
-        </div>
+        <div><p class="text-[10px] text-amber-300">Panel Pengelola</p><h2 class="font-bold text-base lg:text-lg">Aplikator Mas Anter</h2></div>
         <div class="flex gap-1.5">
           <button onclick="exportAdminOrdersCsv()" class="text-xs bg-emerald-600 px-3 py-1.5 rounded-xl font-bold">CSV Order</button>
           <button onclick="switchAppView('driver')" class="text-xs bg-white/15 px-3 py-1.5 rounded-xl font-semibold">Driver</button>
@@ -595,9 +443,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="font-bold text-sm text-slate-800">Rekap Deposit &amp; Status Driver</h3>
             <select id="admin-wallet-filter" onchange="renderAdminDriverSummary()" class="border rounded-xl px-2.5 py-1 text-xs font-semibold bg-slate-50">
-              <option value="all">Semua Driver</option>
-              <option value="minus">Saldo Minus</option>
-              <option value="online">Sedang Online</option>
+              <option value="all">Semua Driver</option><option value="minus">Saldo Minus</option><option value="online">Sedang Online</option><option value="suspended">Tersuspend</option>
             </select>
           </div>
           <div id="aplikator-driver-summary" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
@@ -619,20 +465,27 @@
           </div>
 
           <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-3 h-fit">
-            <h3 class="font-bold text-sm text-slate-800">Validasi Top-Up Deposit Driver</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-sm text-slate-800">Validasi Top-Up</h3>
+              <select id="admin-topup-filter" onchange="renderAplikatorTopups()" class="border rounded-xl px-2 py-1 text-[11px] font-semibold bg-slate-50">
+                <option value="all">Semua</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
+              </select>
+            </div>
             <div id="aplikator-topups-list" class="space-y-2 text-xs max-h-64 overflow-y-auto pr-1"></div>
             <form onsubmit="manualTopupByDriverId(event)" class="space-y-2 text-xs border-t pt-3">
               <input type="text" id="manual-topup-uid" required placeholder="ID Driver (UID)" class="w-full px-3 py-2 border rounded-xl font-mono text-[11px]" />
-              <div class="flex gap-2">
-                <input type="number" id="manual-topup-amount" min="1000" required placeholder="Nominal (Rp)" class="flex-1 px-3 py-2 border rounded-xl" />
-                <button type="submit" class="bg-slate-900 text-amber-300 font-bold px-4 py-2 rounded-xl">Tambah</button>
-              </div>
+              <div class="flex gap-2"><input type="number" id="manual-topup-amount" min="1000" required placeholder="Nominal (Rp)" class="flex-1 px-3 py-2 border rounded-xl" /><button type="submit" class="bg-slate-900 text-amber-300 font-bold px-4 py-2 rounded-xl">Tambah</button></div>
             </form>
           </div>
         </div>
 
         <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-3">
-          <h3 class="font-bold text-sm text-slate-800">Validasi Withdraw Driver</h3>
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-sm text-slate-800">Validasi Withdraw Driver</h3>
+            <select id="admin-withdraw-filter" onchange="renderAplikatorWithdraws()" class="border rounded-xl px-2 py-1 text-[11px] font-semibold bg-slate-50">
+              <option value="all">Semua</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
+            </select>
+          </div>
           <div id="aplikator-withdraws-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs max-h-72 overflow-y-auto pr-1"></div>
         </div>
 
@@ -640,40 +493,33 @@
           <h3 class="font-bold text-sm text-slate-800">Pesan CS Privat Masuk</h3>
           <div id="aplikator-cs-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 text-xs max-h-60 overflow-y-auto pr-1"></div>
           <div id="admin-cs-room" class="hidden border-t pt-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <p class="text-xs font-bold text-slate-700" id="admin-cs-title">Balas Chat:</p>
-              <button type="button" onclick="document.getElementById('admin-cs-room').classList.add('hidden')" class="text-xs text-slate-400">Tutup</button>
-            </div>
+            <div class="flex items-center justify-between"><p class="text-xs font-bold text-slate-700" id="admin-cs-title">Balas Chat:</p><button type="button" onclick="document.getElementById('admin-cs-room').classList.add('hidden')" class="text-xs text-slate-400">Tutup</button></div>
             <div id="admin-cs-box" class="bg-slate-50 border rounded-xl p-2.5 h-48 overflow-y-auto space-y-2 text-xs"></div>
-            <form onsubmit="sendAdminCsReply(event)" class="flex gap-2">
-              <input type="text" id="admin-cs-input" placeholder="Balas sebagai CS Admin..." required class="flex-1 px-3 py-2 text-xs bg-slate-100 rounded-xl" />
-              <button type="submit" class="bg-grab text-white px-4 rounded-xl font-bold">Kirim</button>
-            </form>
+            <form onsubmit="sendAdminCsReply(event)" class="flex gap-2"><input type="text" id="admin-cs-input" placeholder="Balas sebagai CS Admin..." required class="flex-1 px-3 py-2 text-xs bg-slate-100 rounded-xl" /><button type="submit" class="bg-grab text-white px-4 rounded-xl font-bold">Kirim</button></form>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6">
           <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-2.5">
-            <h3 class="font-bold text-sm text-slate-800">Kelola Pengguna &amp; Role</h3>
+            <h3 class="font-bold text-sm text-slate-800">Kelola Pengguna, Role &amp; Suspend</h3>
             <div id="aplikator-users-list" class="space-y-2 text-xs max-h-96 overflow-y-auto pr-1"></div>
           </div>
           <div class="bg-white rounded-2xl p-4 lg:p-5 shadow-sm border border-slate-100 space-y-2.5">
-            <h3 class="font-bold text-sm text-slate-800">Semua Pesanan</h3>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-bold text-sm text-slate-800">Semua Pesanan</h3>
+              <input type="text" id="admin-order-search" oninput="renderOrders()" placeholder="Cari nama/rute..." class="border rounded-xl px-2.5 py-1 text-[11px] bg-slate-50 w-36" />
+            </div>
             <div id="aplikator-orders-list" class="space-y-2 text-xs max-h-96 overflow-y-auto pr-1"></div>
           </div>
         </div>
       </div>
     </div>
-
   </div>
 
   <!-- MODAL AUTH -->
   <div id="auth-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-slate-800 text-base" id="auth-modal-title">Masuk Akun</h3>
-        <button onclick="closeAuthModal()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button>
-      </div>
+      <div class="flex items-center justify-between"><h3 class="font-bold text-slate-800 text-base" id="auth-modal-title">Masuk Akun</h3><button onclick="closeAuthModal()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button></div>
       <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
         <input type="email" id="login-email" required placeholder="Email" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl" />
         <input type="password" id="login-password" required placeholder="Password" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border rounded-xl" />
@@ -694,40 +540,25 @@
   <!-- MODAL CHAT DRIVER -->
   <div id="driver-chat-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-3xl p-4 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between border-b pb-2">
-        <h3 class="font-bold text-slate-800 text-sm" id="driver-chat-title">Chat Pelanggan</h3>
-        <button onclick="closeDriverChat()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button>
-      </div>
+      <div class="flex items-center justify-between border-b pb-2"><h3 class="font-bold text-slate-800 text-sm" id="driver-chat-title">Chat Pelanggan</h3><button onclick="closeDriverChat()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button></div>
       <div id="driver-chat-box" class="bg-slate-50 border rounded-xl p-2.5 h-56 overflow-y-auto space-y-2 text-xs"></div>
-      <form onsubmit="sendOrderChat(event, 'driver')" class="flex gap-2">
-        <input type="text" id="driver-chat-input" placeholder="Balas pesan..." required class="flex-1 px-3 py-2 text-xs bg-slate-100 rounded-full" />
-        <button type="submit" class="w-9 h-9 bg-grab text-white rounded-full flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button>
-      </form>
+      <form onsubmit="sendOrderChat(event, 'driver')" class="flex gap-2"><input type="text" id="driver-chat-input" placeholder="Balas pesan..." required class="flex-1 px-3 py-2 text-xs bg-slate-100 rounded-full" /><button type="submit" class="w-9 h-9 bg-grab text-white rounded-full flex items-center justify-center"><i class="fa-solid fa-paper-plane text-xs"></i></button></form>
     </div>
   </div>
 
-  <!-- MODAL BUKTI SERAH-TERIMA TIMESTAMP -->
+  <!-- MODAL BUKTI SERAH-TERIMA -->
   <div id="complete-proof-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-end sm:items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-bold text-slate-800 text-sm">Foto Bukti Serah-Terima (Timestamp)</h3>
-        <button onclick="closeCompleteProofModal()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button>
-      </div>
-      <p class="text-[11px] text-slate-500">Kamera belakang akan menempelkan waktu WIB, koordinat GPS, dan ID order.</p>
+      <div class="flex items-center justify-between"><h3 class="font-bold text-slate-800 text-sm">Foto Bukti Serah-Terima (Timestamp)</h3><button onclick="closeCompleteProofModal()" class="text-slate-400 text-lg"><i class="fa-solid fa-xmark"></i></button></div>
       <div class="flex gap-2">
-        <label class="flex-1 bg-grab text-white font-bold py-2.5 px-3 rounded-xl text-xs text-center cursor-pointer shadow-sm">
-          <i class="fa-solid fa-camera mr-1"></i> Buka Kamera
-          <input type="file" id="order-proof-file" accept="image/*" capture="environment" onchange="handleTimestampCamera(event, 'order')" class="hidden" />
-        </label>
-        <button type="button" onclick="refreshDriverGps()" class="bg-slate-100 text-slate-700 font-bold px-3 rounded-xl text-xs">
-          <i class="fa-solid fa-location-crosshairs"></i>
-        </button>
+        <label class="flex-1 bg-grab text-white font-bold py-2.5 px-3 rounded-xl text-xs text-center cursor-pointer"><i class="fa-solid fa-camera mr-1"></i> Buka Kamera<input type="file" id="order-proof-file" accept="image/*" capture="environment" onchange="handleTimestampCamera(event, 'order')" class="hidden" /></label>
+        <button type="button" onclick="refreshDriverGps()" class="bg-slate-100 text-slate-700 font-bold px-3 rounded-xl text-xs"><i class="fa-solid fa-location-crosshairs"></i></button>
       </div>
       <p id="order-proof-status" class="text-[11px] text-slate-500 font-medium"></p>
       <img id="order-proof-preview" src="" alt="" class="hidden w-full max-h-52 object-contain rounded-xl border bg-slate-50" />
       <div class="flex gap-2 pt-1">
         <button type="button" onclick="confirmCompleteOrder()" class="flex-1 bg-slate-900 text-amber-300 font-bold py-2.5 rounded-xl text-xs">Konfirmasi Selesai</button>
-        <button type="button" onclick="closeCompleteProofModal()" class="bg-slate-100 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs">Batal</button>
+        <button type="button" onclick="closeCompleteProofModal()" class="bg-slate-100 text-slate-700 font-bold px-4 rounded-xl text-xs">Batal</button>
       </div>
     </div>
   </div>
@@ -747,74 +578,46 @@
       appId: "1:850950654842:web:2323d5544e5c188a7aa4c3",
       measurementId: "G-MKLT8JNFZ8"
     };
-
     firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.database();
+    const auth = firebase.auth(), db = firebase.database();
 
     const SUPER_OWNER_EMAIL = "hendri.driver@gmail.com";
     const WELERI_CENTER = [-6.9682, 110.0686];
-    const ROAD_FACTOR = 1.25;
-    const MAX_PROOF_BASE64_LEN = 500000;
+    const ROAD_FACTOR = 1.25, MAX_PROOF_BASE64_LEN = 500000;
 
     let tariff = { baseKurir: 8000, baseMakanan: 10000, perKm: 2500, pickupFreeKm: 2, pickupPerKm: 1000, komisiPercent: 10, qrisUrl: "" };
-    let currentUser = null, currentUserProfile = null, currentRole = "guest", currentView = "customer";
-    let myDriverOnline = false, driverWatchId = null, allDrivers = {}, allOrders = [], myLedger = [];
+    let currentUser = null, currentUserProfile = null, currentRole = "guest", isSuspended = false, currentView = "customer";
+    let myDriverOnline = false, driverWatchId = null, allDrivers = {}, allUsers = {}, allOrders = [], allTopups = [], allWithdraws = [], myLedger = [];
     let myDriverBalance = 0, pendingCompleteOrderId = null;
-    let compressedProofs = { topup: "", order: "" };
-    let proofMetaStore = { topup: null, order: null };
+    let compressedProofs = { topup: "", order: "" }, proofMetaStore = { topup: null, order: null };
     let pendingCustQrisProof = "", pendingCustQrisMeta = null;
     let pickupCoords = null, dropoffCoords = null, pickMode = "pickup";
-    let activeOrderId = localStorage.getItem("mas_anter_order_id") || null;
-    let currentActiveOrderData = null;
+    let activeOrderId = localStorage.getItem("mas_anter_order_id") || null, currentActiveOrderData = null;
     let selectedDriverChatOrderId = null, activeAdminCsUid = null;
-    let lastCalc = { pickupKm: 0, deliveryKm: 0, totalKm: 0, pickupFee: 0, price: 8000 };
+    let lastCalc = { pickupKm: 0, deliveryKm: 0, totalKm: 0, pickupFee: 0, ongkir: 8000, talangan: 0, price: 8000 };
     let soundEnabled = true, knownOrderIds = new Set(), ordersInitialLoaded = false;
-    let activeAuthListeners = [];
+    let activeAuthListeners = [], activeOrderListeners = [];
 
-    function cleanupAuthListeners() {
-      activeAuthListeners.forEach(({ ref, event, cb }) => {
-        try { cb ? ref.off(event, cb) : ref.off(event); } catch (e) {}
-      });
-      activeAuthListeners = [];
-    }
-    function trackListener(ref, event, cb) {
-      ref.on(event, cb);
-      activeAuthListeners.push({ ref, event, cb });
-    }
-
-    function formatTimestampWib(ts = Date.now()) {
-      return new Intl.DateTimeFormat("id-ID", {
-        timeZone: "Asia/Jakarta", day: "2-digit", month: "2-digit", year: "numeric",
-        hour: "2-digit", minute: "2-digit", second: "2-digit"
-      }).format(new Date(ts)) + " WIB";
-    }
+    function cleanupListeners(arr) { arr.forEach(({ ref, event, cb }) => { try { cb ? ref.off(event, cb) : ref.off(event); } catch (e) {} }); arr.length = 0; }
+    function trackListener(arr, ref, event, cb) { ref.on(event, cb); arr.push({ ref, event, cb }); }
+    function formatTimestampWib(ts = Date.now()) { return new Intl.DateTimeFormat("id-ID", { timeZone: "Asia/Jakarta", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" }).format(new Date(ts)) + " WIB"; }
+    function formatRupiah(angka) { return "Rp " + Math.round(angka || 0).toLocaleString("id-ID"); }
 
     function getCurrentCoordsPromise() {
       return new Promise((resolve) => {
         const fallback = currentUser && allDrivers[currentUser.uid]?.location ? allDrivers[currentUser.uid].location : null;
         if (!navigator.geolocation) return resolve(fallback);
-        navigator.geolocation.getCurrentPosition(
-          (pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-          () => resolve(fallback),
-          { enableHighAccuracy: true, timeout: 4000, maximumAge: 15000 }
-        );
+        navigator.geolocation.getCurrentPosition((pos) => resolve({ lat: pos.coords.latitude, lng: pos.coords.longitude }), () => resolve(fallback), { enableHighAccuracy: true, timeout: 4000, maximumAge: 15000 });
       });
     }
 
     function switchCustTab(tab) {
-      ["home", "order", "room", "history", "account"].forEach((t) => {
-        document.getElementById("cust-panel-" + t).classList.toggle("hidden", t !== tab);
-      });
-      ["home", "history", "room", "account"].forEach((n) => {
-        const el = document.getElementById("nav-" + n);
-        if (el) el.className = n === tab ? "nav-active flex flex-col items-center gap-0.5 text-[10px] w-16" : "text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16";
-      });
+      ["home", "order", "room", "history", "account"].forEach((t) => document.getElementById("cust-panel-" + t).classList.toggle("hidden", t !== tab));
+      ["home", "history", "room", "account"].forEach((n) => { const el = document.getElementById("nav-" + n); if (el) el.className = n === tab ? "nav-active flex flex-col items-center gap-0.5 text-[10px] w-16" : "text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-16"; });
       if (tab === "order") setTimeout(() => map.invalidateSize(), 200);
       if (tab === "home" && liveTrackMap) setTimeout(() => liveTrackMap.invalidateSize(), 200);
       if (tab === "history") loadCustomerHistory();
     }
-
     function switchDriverTab(tab) {
       ["orders", "wallet", "profile"].forEach((t) => {
         document.getElementById("drv-panel-" + t).classList.toggle("hidden", t !== tab);
@@ -822,89 +625,53 @@
         if (nav) nav.className = t === tab ? "drv-nav-active flex flex-col items-center gap-0.5 text-[10px] w-20" : "text-slate-400 flex flex-col items-center gap-0.5 text-[10px] w-20";
       });
     }
-
     function switchWalletTab(mode) {
       ["topup", "withdraw", "ledger"].forEach((m) => {
         document.getElementById("wallet-panel-" + m).classList.toggle("hidden", m !== mode);
         const btn = document.getElementById("btn-wallet-tab-" + m);
-        if (btn) btn.className = m === mode
-          ? "bg-white text-grab font-bold py-2 rounded-xl text-[11px] shadow-sm"
-          : "bg-emerald-900/40 text-white border border-white/30 font-bold py-2 rounded-xl text-[11px]";
+        if (btn) btn.className = m === mode ? "bg-white text-grab font-bold py-2 rounded-xl text-[11px]" : "bg-emerald-900/40 text-white border border-white/30 font-bold py-2 rounded-xl text-[11px]";
       });
     }
-
     function openOrderFlow(service) {
-      if (currentActiveOrderData && ["menunggu", "diterima", "mengantar"].includes(currentActiveOrderData.status)) {
-        return alert("Anda masih memiliki pesanan aktif. Selesaikan atau batalkan terlebih dahulu.");
-      }
-      document.getElementById("service-type").value = service;
-      hitungOngkirOtomatis();
-      switchCustTab("order");
+      if (currentActiveOrderData && ["menunggu", "diterima", "mengantar"].includes(currentActiveOrderData.status)) return alert("Selesaikan atau batalkan pesanan aktif terlebih dahulu.");
+      document.getElementById("service-type").value = service; hitungOngkirOtomatis(); switchCustTab("order");
     }
-
     function switchAppView(view) {
       currentView = view;
       const container = document.getElementById("app-container");
-      container.classList.toggle("max-w-6xl", view === "aplikator");
-      container.classList.toggle("max-w-md", view !== "aplikator");
+      container.classList.toggle("max-w-6xl", view === "aplikator"); container.classList.toggle("max-w-md", view !== "aplikator");
       document.getElementById("view-customer").classList.toggle("hidden", view !== "customer");
       document.getElementById("view-driver").classList.toggle("hidden", view !== "driver");
       document.getElementById("view-aplikator").classList.toggle("hidden", view !== "aplikator");
       if (view === "customer") setTimeout(() => { map.invalidateSize(); if (liveTrackMap) liveTrackMap.invalidateSize(); }, 200);
-      if (view === "driver" && myDriverOnline) startDriverGps();
+      if (view === "driver" && myDriverOnline && !isSuspended) startDriverGps();
       if (view === "aplikator") renderAdminDriverSummary();
     }
 
     async function handleTimestampCamera(e, target) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
+      const file = e.target.files && e.target.files[0]; if (!file) return;
       const statusEl = target === "order" ? document.getElementById("order-proof-status") : null;
       if (statusEl) statusEl.textContent = "Menyiapkan timestamp & GPS...";
-
-      const capturedAt = Date.now();
-      const coords = await getCurrentCoordsPromise();
+      const capturedAt = Date.now(), coords = await getCurrentCoordsPromise();
       const refCode = target === "order" ? (pendingCompleteOrderId || "-") : (currentUser?.uid || "-");
-      const driverLabel = currentUserProfile?.name || "Driver";
-
       const reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const maxSide = 720;
-          let w = img.width, h = img.height;
-          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
-          else if (h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
-
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const barH = Math.max(66, Math.round(h * 0.14));
-          ctx.fillStyle = "rgba(15, 23, 42, 0.84)";
-          ctx.fillRect(0, h - barH, w, barH);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = `bold ${Math.max(13, Math.round(w * 0.028))}px sans-serif`;
-          ctx.fillText(`MAS ANTER WELERI • ${formatTimestampWib(capturedAt)}`, 14, h - barH + 22);
-          ctx.fillStyle = "#6ee7b7";
-          ctx.font = `${Math.max(11, Math.round(w * 0.023))}px monospace`;
-          ctx.fillText(coords ? `GPS ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)} • ${driverLabel}` : `GPS nonaktif • ${driverLabel}`, 14, h - barH + 43);
-          ctx.fillStyle = "#fde68a";
-          ctx.fillText(`REF: ${refCode}`, 14, h - barH + 61);
-
+          const maxSide = 720; let w = img.width, h = img.height;
+          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; } else if (h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+          const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, w, h);
+          const barH = Math.max(60, Math.round(h * 0.13));
+          ctx.fillStyle = "rgba(15,23,42,0.85)"; ctx.fillRect(0, h - barH, w, barH);
+          ctx.fillStyle = "#fff"; ctx.font = `bold ${Math.max(12, Math.round(w * 0.026))}px sans-serif`;
+          ctx.fillText(`MAS ANTER WELERI • ${formatTimestampWib(capturedAt)}`, 12, h - barH + 22);
+          ctx.fillStyle = "#fde68a"; ctx.font = `${Math.max(10, Math.round(w * 0.022))}px monospace`;
+          ctx.fillText(coords ? `GPS ${coords.lat.toFixed(5)}, ${coords.lng.toFixed(5)} • ${refCode}` : `REF ${refCode}`, 12, h - barH + 44);
           let quality = 0.65, dataUrl = canvas.toDataURL("image/jpeg", quality);
-          while (dataUrl.length > MAX_PROOF_BASE64_LEN && quality > 0.3) {
-            quality -= 0.1;
-            dataUrl = canvas.toDataURL("image/jpeg", quality);
-          }
-          if (dataUrl.length > MAX_PROOF_BASE64_LEN) {
-            compressedProofs[target] = ""; proofMetaStore[target] = null;
-            if (statusEl) statusEl.textContent = "Ukuran foto melebihi batas DB.";
-            return alert("Ukuran foto bukti melebihi batas Realtime Database. Foto ulang lebih dekat.");
-          }
-
-          compressedProofs[target] = dataUrl;
-          proofMetaStore[target] = { capturedAt, capturedLabel: formatTimestampWib(capturedAt), coords, driverId: currentUser?.uid || null, refCode };
+          while (dataUrl.length > MAX_PROOF_BASE64_LEN && quality > 0.3) { quality -= 0.1; dataUrl = canvas.toDataURL("image/jpeg", quality); }
+          if (dataUrl.length > MAX_PROOF_BASE64_LEN) return alert("Ukuran foto melebihi batas DB.");
+          compressedProofs[target] = dataUrl; proofMetaStore[target] = { capturedAt, capturedLabel: formatTimestampWib(capturedAt), coords, refCode };
           const prev = document.getElementById(target === "topup" ? "topup-proof-preview" : "order-proof-preview");
           prev.src = dataUrl; prev.classList.remove("hidden");
           if (statusEl) statusEl.textContent = `Timestamp terpasang (${Math.round(dataUrl.length / 1024)} KB).`;
@@ -915,60 +682,31 @@
     }
 
     function handleCustomerQrisUpload(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !activeOrderId) return;
-      const statusEl = document.getElementById("cust-qris-proof-status");
-      const btnSend = document.getElementById("btn-submit-qris-proof");
-      statusEl.textContent = "Menyiapkan timestamp bukti QRIS...";
-
-      const capturedAt = Date.now();
-      const reader = new FileReader();
+      const file = e.target.files && e.target.files[0]; if (!file || !activeOrderId) return;
+      const statusEl = document.getElementById("cust-qris-proof-status"), btnSend = document.getElementById("btn-submit-qris-proof");
+      const capturedAt = Date.now(), reader = new FileReader();
       reader.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
           if (img.width < 300 || img.height < 300) {
             pendingCustQrisProof = ""; pendingCustQrisMeta = null; btnSend.disabled = true;
-            statusEl.textContent = "Foto terlalu kecil/buram. Ambil ulang struk QRIS.";
-            return alert("Resolusi bukti QRIS terlalu kecil (min. 300px). Silakan foto ulang agar terbaca.");
+            statusEl.textContent = "Foto terlalu kecil/buram (min. 300px).";
+            return alert("Resolusi bukti QRIS terlalu kecil. Foto ulang agar terbaca.");
           }
-
-          const maxSide = 720;
-          let w = img.width, h = img.height;
-          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; }
-          else if (h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
-
-          const canvas = document.createElement("canvas");
-          canvas.width = w; canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
-
-          const barH = Math.max(54, Math.round(h * 0.12));
-          ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
-          ctx.fillRect(0, h - barH, w, barH);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = `bold ${Math.max(12, Math.round(w * 0.026))}px sans-serif`;
-          ctx.fillText(`QRIS CUST • ${formatTimestampWib(capturedAt)}`, 12, h - barH + 21);
-          ctx.fillStyle = "#fde68a";
-          ctx.font = `${Math.max(10, Math.round(w * 0.022))}px monospace`;
-          ctx.fillText(`ORDER: ${activeOrderId}`, 12, h - barH + 41);
-
+          const maxSide = 720; let w = img.width, h = img.height;
+          if (w > h && w > maxSide) { h = Math.round((h * maxSide) / w); w = maxSide; } else if (h > maxSide) { w = Math.round((w * maxSide) / h); h = maxSide; }
+          const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+          const ctx = canvas.getContext("2d"); ctx.drawImage(img, 0, 0, w, h);
+          const barH = Math.max(50, Math.round(h * 0.11));
+          ctx.fillStyle = "rgba(15,23,42,0.85)"; ctx.fillRect(0, h - barH, w, barH);
+          ctx.fillStyle = "#fff"; ctx.font = `bold ${Math.max(12, Math.round(w * 0.025))}px sans-serif`;
+          ctx.fillText(`QRIS CUST • ${formatTimestampWib(capturedAt)} • ${activeOrderId}`, 12, h - barH + 26);
           let quality = 0.65, dataUrl = canvas.toDataURL("image/jpeg", quality);
-          while (dataUrl.length > MAX_PROOF_BASE64_LEN && quality > 0.3) {
-            quality -= 0.1;
-            dataUrl = canvas.toDataURL("image/jpeg", quality);
-          }
-          if (dataUrl.length > MAX_PROOF_BASE64_LEN) {
-            pendingCustQrisProof = ""; pendingCustQrisMeta = null; btnSend.disabled = true;
-            statusEl.textContent = "Ukuran foto terlalu besar.";
-            return alert("Ukuran bukti QRIS melebihi batas database.");
-          }
-
-          pendingCustQrisProof = dataUrl;
-          pendingCustQrisMeta = { uploadedAt: capturedAt, uploadedLabel: formatTimestampWib(capturedAt), uploadedBy: currentUser?.uid || null };
-          const prev = document.getElementById("cust-qris-proof-preview");
-          prev.src = dataUrl; prev.classList.remove("hidden");
-          btnSend.disabled = false;
-          statusEl.textContent = `Siap dikirim (${Math.round(dataUrl.length / 1024)} KB).`;
+          while (dataUrl.length > MAX_PROOF_BASE64_LEN && quality > 0.3) { quality -= 0.1; dataUrl = canvas.toDataURL("image/jpeg", quality); }
+          if (dataUrl.length > MAX_PROOF_BASE64_LEN) return alert("Ukuran bukti QRIS terlalu besar.");
+          pendingCustQrisProof = dataUrl; pendingCustQrisMeta = { uploadedAt: capturedAt, uploadedLabel: formatTimestampWib(capturedAt) };
+          const prev = document.getElementById("cust-qris-proof-preview"); prev.src = dataUrl; prev.classList.remove("hidden");
+          btnSend.disabled = false; statusEl.textContent = `Siap dikirim (${Math.round(dataUrl.length / 1024)} KB).`;
         };
         img.src = ev.target.result;
       };
@@ -978,208 +716,123 @@
     function submitCustomerQrisProof() {
       if (!currentUser) return openAuthModal();
       if (!activeOrderId || !pendingCustQrisProof) return alert("Pilih foto bukti QRIS terlebih dahulu.");
-      const orderId = activeOrderId;
-      const metaLabel = pendingCustQrisMeta?.uploadedLabel || formatTimestampWib();
-      db.ref("orders/" + orderId).update({
-        qrisProofUrl: pendingCustQrisProof,
-        qrisProofMeta: pendingCustQrisMeta,
-        qrisVerified: false
-      }).then(() => {
+      const orderId = activeOrderId, metaLabel = pendingCustQrisMeta?.uploadedLabel || formatTimestampWib();
+      db.ref("orders/" + orderId).update({ qrisProofUrl: pendingCustQrisProof, qrisProofMeta: pendingCustQrisMeta, qrisVerified: false, qrisRejectedReason: "" }).then(() => {
         db.ref("chats/" + orderId).push({ sender: "customer", text: `[Bukti QRIS diunggah ${metaLabel}]`, time: Date.now() });
-        pendingCustQrisProof = ""; pendingCustQrisMeta = null;
-        document.getElementById("btn-submit-qris-proof").disabled = true;
+        pendingCustQrisProof = ""; pendingCustQrisMeta = null; document.getElementById("btn-submit-qris-proof").disabled = true;
         document.getElementById("cust-qris-proof-status").textContent = "Diunggah: " + metaLabel + " • Menunggu verifikasi driver.";
         alert("Bukti bayar QRIS berhasil diunggah!");
-      }).catch((err) => alert("Gagal upload bukti QRIS: " + err.message));
+      });
     }
 
     function verifyCustomerQris(orderId) {
       if (!currentUser || !confirm("Pastikan mutasi rekening/e-wallet merchant sudah masuk. Verifikasi QRIS ini?")) return;
-      db.ref("orders/" + orderId).update({ qrisVerified: true, qrisVerifiedAt: Date.now(), qrisVerifiedBy: currentUser.uid })
+      db.ref("orders/" + orderId).update({ qrisVerified: true, qrisRejectedReason: "", qrisVerifiedAt: Date.now(), qrisVerifiedBy: currentUser.uid })
         .then(() => db.ref("chats/" + orderId).push({ sender: "driver", text: "Pembayaran QRIS sudah diverifikasi oleh driver.", time: Date.now() }));
+    }
+
+    function requestReuploadQris(orderId) {
+      const reason = prompt("Alasan minta upload ulang bukti QRIS (mis: buram / nominal tidak sesuai):", "Bukti kurang jelas, silakan foto ulang struk lengkap.");
+      if (reason === null) return;
+      db.ref("orders/" + orderId).update({ qrisVerified: false, qrisProofUrl: "", qrisRejectedReason: reason.trim() || "Silakan upload ulang bukti QRIS." })
+        .then(() => db.ref("chats/" + orderId).push({ sender: "driver", text: "Driver meminta upload ulang bukti QRIS: " + (reason.trim() || "bukti kurang jelas"), time: Date.now() }));
     }
 
     function reportOrderIssueToCs() {
       switchCustTab("room");
       const input = document.getElementById("cs-chat-input");
-      if (input && activeOrderId) {
-        const locked = currentActiveOrderData?.price ? ` (tagihan terkunci ${formatRupiah(currentActiveOrderData.price)})` : "";
-        input.value = `Kendala order ${activeOrderId}${locked}: `;
-      }
+      if (input && activeOrderId) input.value = `Kendala order ${activeOrderId} (tagihan terkunci ${formatRupiah(currentActiveOrderData?.price)}): `;
     }
-
-    function appendWalletLedger(uid, type, delta, balanceAfter, note) {
-      if (!uid) return;
-      db.ref("wallet_logs/" + uid).push({ type, delta: Number(delta) || 0, balanceAfter: Number(balanceAfter) || 0, note: note || "", createdAt: Date.now() });
-    }
+    function appendWalletLedger(uid, type, delta, balanceAfter, note) { if (uid) db.ref("wallet_logs/" + uid).push({ type, delta: Number(delta) || 0, balanceAfter: Number(balanceAfter) || 0, note: note || "", createdAt: Date.now() }); }
 
     db.ref("settings").on("value", (snap) => {
       const s = snap.val();
-      if (s) {
-        tariff = {
-          baseKurir: Number(s.baseKurir) || 8000, baseMakanan: Number(s.baseMakanan) || 10000,
-          perKm: Number(s.perKm) || 2500, pickupFreeKm: Number(s.pickupFreeKm) || 2,
-          pickupPerKm: Number(s.pickupPerKm) || 1000, komisiPercent: s.komisiPercent !== undefined ? Number(s.komisiPercent) : 10,
-          qrisUrl: s.qrisUrl || ""
-        };
-      }
+      if (s) tariff = { baseKurir: Number(s.baseKurir) || 8000, baseMakanan: Number(s.baseMakanan) || 10000, perKm: Number(s.perKm) || 2500, pickupFreeKm: Number(s.pickupFreeKm) || 2, pickupPerKm: Number(s.pickupPerKm) || 1000, komisiPercent: s.komisiPercent !== undefined ? Number(s.komisiPercent) : 10, qrisUrl: s.qrisUrl || "" };
       document.getElementById("home-base-price").textContent = `${formatRupiah(tariff.baseKurir)} / 3 km`;
-      document.getElementById("set-base-kurir").value = tariff.baseKurir;
-      document.getElementById("set-base-makanan").value = tariff.baseMakanan;
-      document.getElementById("set-per-km").value = tariff.perKm;
-      document.getElementById("set-pickup-free").value = tariff.pickupFreeKm;
-      document.getElementById("set-pickup-per-km").value = tariff.pickupPerKm;
-      document.getElementById("set-komisi").value = tariff.komisiPercent;
+      ["baseKurir", "baseMakanan", "perKm", "pickupFreeKm", "pickupPerKm", "komisiPercent"].forEach((k) => {
+        const mapId = { baseKurir: "set-base-kurir", baseMakanan: "set-base-makanan", perKm: "set-per-km", pickupFreeKm: "set-pickup-free", pickupPerKm: "set-pickup-per-km", komisiPercent: "set-komisi" };
+        const el = document.getElementById(mapId[k]); if (el) el.value = tariff[k];
+      });
       document.getElementById("set-qris-url").value = tariff.qrisUrl;
       document.getElementById("app-label-komisi").textContent = tariff.komisiPercent;
       const drvQrisBox = document.getElementById("driver-topup-qris-box");
-      if (drvQrisBox) {
-        if (tariff.qrisUrl) { document.getElementById("driver-topup-qris-img").src = tariff.qrisUrl; drvQrisBox.classList.remove("hidden"); }
-        else drvQrisBox.classList.add("hidden");
-      }
+      if (tariff.qrisUrl) { document.getElementById("driver-topup-qris-img").src = tariff.qrisUrl; drvQrisBox.classList.remove("hidden"); } else drvQrisBox.classList.add("hidden");
       hitungOngkirOtomatis(); renderOrders();
-      if (currentActiveOrderData) listenMyOrder(currentActiveOrderData.id);
     });
 
     function saveTariffSettings(e) {
-      e.preventDefault();
-      if (currentRole !== "aplikator") return;
+      e.preventDefault(); if (currentRole !== "aplikator") return;
       db.ref("settings").set({
-        baseKurir: Number(document.getElementById("set-base-kurir").value),
-        baseMakanan: Number(document.getElementById("set-base-makanan").value),
-        perKm: Number(document.getElementById("set-per-km").value),
-        pickupFreeKm: Number(document.getElementById("set-pickup-free").value),
-        pickupPerKm: Number(document.getElementById("set-pickup-per-km").value),
-        komisiPercent: Number(document.getElementById("set-komisi").value),
-        qrisUrl: document.getElementById("set-qris-url").value.trim(),
-        updatedAt: Date.now()
+        baseKurir: Number(document.getElementById("set-base-kurir").value), baseMakanan: Number(document.getElementById("set-base-makanan").value),
+        perKm: Number(document.getElementById("set-per-km").value), pickupFreeKm: Number(document.getElementById("set-pickup-free").value),
+        pickupPerKm: Number(document.getElementById("set-pickup-per-km").value), komisiPercent: Number(document.getElementById("set-komisi").value),
+        qrisUrl: document.getElementById("set-qris-url").value.trim(), updatedAt: Date.now()
       }).then(() => alert("Pengaturan disimpan!"));
     }
 
     async function searchMapLocation(e) {
-      e.preventDefault();
-      const q = document.getElementById("map-search-input").value.trim();
-      const resBox = document.getElementById("map-search-results");
-      if (!q) return;
-      resBox.classList.remove("hidden");
-      resBox.innerHTML = '<p class="p-2.5 text-slate-400">Mencari lokasi...</p>';
+      e.preventDefault(); const q = document.getElementById("map-search-input").value.trim(), resBox = document.getElementById("map-search-results");
+      if (!q) return; resBox.classList.remove("hidden"); resBox.innerHTML = '<p class="p-2.5 text-slate-400">Mencari lokasi...</p>';
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q=${encodeURIComponent(q + " Kendal")}`);
         const items = await res.json();
-        if (!items.length) { resBox.innerHTML = '<p class="p-2.5 text-slate-400">Lokasi tidak ditemukan.</p>'; return; }
-        resBox.innerHTML = items.map((item) => {
-          const shortName = item.display_name.split(",").slice(0, 2).join(", ").replace(/'/g, "");
-          return `<button type="button" onclick="selectSearchResult(${item.lat}, ${item.lon}, '${shortName}')" class="w-full text-left px-3 py-2 hover:bg-emerald-50 text-slate-700">${item.display_name}</button>`;
-        }).join("");
-      } catch (err) { resBox.innerHTML = '<p class="p-2.5 text-red-500">Gagal mencari lokasi.</p>'; }
+        resBox.innerHTML = items.length ? items.map((item) => `<button type="button" onclick="selectSearchResult(${item.lat}, ${item.lon}, '${item.display_name.split(",").slice(0, 2).join(", ").replace(/'/g, "")}')" class="w-full text-left px-3 py-2 hover:bg-emerald-50 text-slate-700">${item.display_name}</button>`).join("") : '<p class="p-2.5 text-slate-400">Tidak ditemukan.</p>';
+      } catch (err) { resBox.innerHTML = '<p class="p-2.5 text-red-500">Gagal mencari.</p>'; }
     }
-
     function selectSearchResult(lat, lon, label) {
-      document.getElementById("map-search-results").classList.add("hidden");
-      document.getElementById("map-search-input").value = label;
-      map.setView([lat, lon], 16);
+      document.getElementById("map-search-results").classList.add("hidden"); document.getElementById("map-search-input").value = label; map.setView([lat, lon], 16);
       if (pickMode === "pickup") { setPickupPoint(lat, lon); if (!document.getElementById("pickup-loc").value) document.getElementById("pickup-loc").value = label; setPickMode("dropoff"); }
       else { setDropoffPoint(lat, lon); if (!document.getElementById("dropoff-loc").value) document.getElementById("dropoff-loc").value = label; }
     }
 
-    function toggleSound() {
-      soundEnabled = !soundEnabled;
-      const btn = document.getElementById("btn-sound-toggle");
-      btn.innerHTML = soundEnabled ? '<i class="fa-solid fa-bell mr-1"></i>Aktif' : '<i class="fa-solid fa-bell-slash mr-1"></i>Mati';
-      btn.className = soundEnabled ? "px-2.5 py-1.5 rounded-xl font-bold bg-emerald-100 text-emerald-800" : "px-2.5 py-1.5 rounded-xl font-bold bg-slate-200 text-slate-600";
-    }
-
+    function toggleSound() { soundEnabled = !soundEnabled; const btn = document.getElementById("btn-sound-toggle"); btn.innerHTML = soundEnabled ? '<i class="fa-solid fa-bell mr-1"></i>Aktif' : '<i class="fa-solid fa-bell-slash mr-1"></i>Mati'; }
     function playNotificationBeep() {
       if (!soundEnabled) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator(); const gain = ctx.createGain();
-        osc.type = "sine"; osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.15, ctx.currentTime);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.25);
-        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-      } catch (e) {}
+      try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.frequency.setValueAtTime(880, ctx.currentTime); gain.gain.setValueAtTime(0.15, ctx.currentTime); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.25); } catch (e) {}
     }
 
     function openAuthModal() { document.getElementById("auth-modal").classList.remove("hidden"); }
     function closeAuthModal() { document.getElementById("auth-modal").classList.add("hidden"); }
-    function toggleAuthForm(mode) {
-      document.getElementById("login-form").classList.toggle("hidden", mode === "register");
-      document.getElementById("register-form").classList.toggle("hidden", mode !== "register");
-      document.getElementById("auth-modal-title").textContent = mode === "register" ? "Daftar Akun Baru" : "Masuk Akun";
-    }
+    function toggleAuthForm(mode) { document.getElementById("login-form").classList.toggle("hidden", mode === "register"); document.getElementById("register-form").classList.toggle("hidden", mode !== "register"); }
     function handleRegister(e) {
       e.preventDefault();
-      const name = document.getElementById("reg-name").value.trim(), phone = document.getElementById("reg-phone").value.trim();
-      const email = document.getElementById("reg-email").value.trim(), pass = document.getElementById("reg-password").value;
+      const name = document.getElementById("reg-name").value.trim(), phone = document.getElementById("reg-phone").value.trim(), email = document.getElementById("reg-email").value.trim(), pass = document.getElementById("reg-password").value;
       const defaultRole = email.toLowerCase() === SUPER_OWNER_EMAIL.toLowerCase() ? "aplikator" : "customer";
-      auth.createUserWithEmailAndPassword(email, pass)
-        .then((cred) => db.ref("users/" + cred.user.uid).set({ name, phone, email, role: defaultRole, createdAt: Date.now() }))
-        .then(() => { closeAuthModal(); alert("Akun berhasil dibuat!"); })
-        .catch((err) => alert("Gagal daftar: " + err.message));
+      auth.createUserWithEmailAndPassword(email, pass).then((cred) => db.ref("users/" + cred.user.uid).set({ name, phone, email, role: defaultRole, suspended: false, createdAt: Date.now() })).then(() => { closeAuthModal(); alert("Akun dibuat!"); }).catch((err) => alert(err.message));
     }
-    function handleLogin(e) {
-      e.preventDefault();
-      auth.signInWithEmailAndPassword(document.getElementById("login-email").value.trim(), document.getElementById("login-password").value)
-        .then(() => closeAuthModal()).catch((err) => alert("Gagal masuk: " + err.message));
-    }
-    function logoutUser() { cleanupAuthListeners(); stopDriverGps(); switchAppView("customer"); auth.signOut(); }
+    function handleLogin(e) { e.preventDefault(); auth.signInWithEmailAndPassword(document.getElementById("login-email").value.trim(), document.getElementById("login-password").value).then(() => closeAuthModal()).catch((err) => alert(err.message)); }
+    function logoutUser() { cleanupListeners(activeAuthListeners); cleanupListeners(activeOrderListeners); stopDriverGps(); switchAppView("customer"); auth.signOut(); }
 
     auth.onAuthStateChanged((user) => {
-      cleanupAuthListeners();
+      cleanupListeners(activeAuthListeners);
       currentUser = user;
       const bDrv = document.getElementById("btn-view-driver"), bApp = document.getElementById("btn-view-aplikator"), bDrvToApp = document.getElementById("btn-drv-to-app");
-
-      if (!user) {
-        currentUserProfile = null; currentRole = "guest";
-        document.getElementById("acc-name").textContent = "Belum Login";
-        document.getElementById("acc-email").textContent = "Masuk untuk mulai memesan";
-        document.getElementById("btn-acc-login").classList.remove("hidden");
-        document.getElementById("btn-acc-logout").classList.add("hidden");
-        document.getElementById("cs-chat-box").innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Masuk dengan akun Anda untuk mulai chat privat dengan CS.</p>';
-        bDrv.classList.add("hidden"); bApp.classList.add("hidden"); bDrvToApp.classList.add("hidden");
-        switchAppView("customer"); return;
-      }
-
+      if (!user) { currentUserProfile = null; currentRole = "guest"; isSuspended = false; bDrv.classList.add("hidden"); bApp.classList.add("hidden"); bDrvToApp.classList.add("hidden"); switchAppView("customer"); return; }
       const userRef = db.ref("users/" + user.uid);
-      trackListener(userRef, "value", (snap) => {
-        currentUserProfile = snap.val() || { name: user.email.split("@")[0], role: "customer" };
+      trackListener(activeAuthListeners, userRef, "value", (snap) => {
+        currentUserProfile = snap.val() || { name: user.email.split("@")[0], role: "customer", suspended: false };
         const isOwner = user.email.toLowerCase() === SUPER_OWNER_EMAIL.toLowerCase();
         currentRole = isOwner ? "aplikator" : (currentUserProfile.role || "customer");
-        const roleLabel = currentRole === "aplikator" ? "Aplikator" : (currentRole === "driver" ? "Driver" : "Pelanggan");
-
-        document.getElementById("acc-name").textContent = `${currentUserProfile.name} (${roleLabel})`;
-        document.getElementById("acc-email").textContent = user.email;
-        document.getElementById("cust-name").value = currentUserProfile.name;
-        document.getElementById("btn-acc-login").classList.add("hidden");
-        document.getElementById("btn-acc-logout").classList.remove("hidden");
-
-        bDrv.classList.toggle("hidden", currentRole === "customer");
-        bApp.classList.toggle("hidden", currentRole !== "aplikator");
-        bDrvToApp.classList.toggle("hidden", currentRole !== "aplikator");
-
-        updateMyDriverUI();
-        listenMyDriverDeposit();
-        listenMyCsChat();
-        loadCustomerHistory();
+        isSuspended = !isOwner && !!currentUserProfile.suspended;
+        document.getElementById("driver-suspend-banner").classList.toggle("hidden", !isSuspended);
+        if (isSuspended && myDriverOnline) { db.ref("drivers/" + user.uid + "/online").set(false); stopDriverGps(); }
+        document.getElementById("acc-name").textContent = `${currentUserProfile.name} (${currentRole})`;
+        document.getElementById("acc-email").textContent = user.email; document.getElementById("cust-name").value = currentUserProfile.name;
+        document.getElementById("btn-acc-login").classList.add("hidden"); document.getElementById("btn-acc-logout").classList.remove("hidden");
+        bDrv.classList.toggle("hidden", currentRole === "customer"); bApp.classList.toggle("hidden", currentRole !== "aplikator"); bDrvToApp.classList.toggle("hidden", currentRole !== "aplikator");
+        updateMyDriverUI(); listenMyDriverDeposit(); listenMyCsChat(); loadCustomerHistory();
         if (activeOrderId) listenMyOrder(activeOrderId);
-        if (currentRole === "aplikator") {
-          loadAplikatorUsers(); loadAplikatorTopups(); loadAplikatorWithdraws(); loadAplikatorCsList(); renderAdminDriverSummary();
-        }
+        if (currentRole === "aplikator") { loadAplikatorUsers(); loadAplikatorTopups(); loadAplikatorWithdraws(); loadAplikatorCsList(); renderAdminDriverSummary(); }
         renderOrders();
       });
     });
 
     const map = L.map("map", { zoomControl: false }).setView(WELERI_CENTER, 13);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "&copy; OpenStreetMap" }).addTo(map);
-    let liveTrackMap = null, liveDriverMarker = null, livePickupMarker = null;
-
-    const driverIcon = L.divIcon({ html: '<div style="background:#f59e0b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-motorcycle"></i></div>', className: "", iconSize: [30, 30], iconAnchor: [15, 15] });
-    const pickupIcon = L.divIcon({ html: '<div style="background:#00B14F;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-circle-dot"></i></div>', className: "", iconSize: [26, 26], iconAnchor: [13, 13] });
-    const dropoffIcon = L.divIcon({ html: '<div style="background:#ef4444;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-location-dot"></i></div>', className: "", iconSize: [26, 26], iconAnchor: [13, 13] });
-
-    let driverMarkers = {}, pickupMarker = null, dropoffMarker = null, routeLine = null, pickupLine = null;
+    let liveTrackMap = null, liveDriverMarker = null, livePickupMarker = null, driverMarkers = {}, pickupMarker = null, dropoffMarker = null, routeLine = null, pickupLine = null;
+    const driverIcon = L.divIcon({ html: '<div style="background:#f59e0b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;"><i class="fa-solid fa-motorcycle"></i></div>', className: "", iconSize: [30, 30], iconAnchor: [15, 15] });
+    const pickupIcon = L.divIcon({ html: '<div style="background:#00B14F;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;"><i class="fa-solid fa-circle-dot"></i></div>', className: "", iconSize: [26, 26], iconAnchor: [13, 13] });
+    const dropoffIcon = L.divIcon({ html: '<div style="background:#ef4444;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;"><i class="fa-solid fa-location-dot"></i></div>', className: "", iconSize: [26, 26], iconAnchor: [13, 13] });
 
     function updateLiveTrackingMap(order) {
       const wrap = document.getElementById("live-track-wrapper");
@@ -1187,52 +840,29 @@
       const drv = allDrivers[order.driverId];
       if (!drv || !drv.location || typeof drv.location.lat !== "number") { wrap.classList.add("hidden"); return; }
       wrap.classList.remove("hidden");
-      if (!liveTrackMap) {
-        liveTrackMap = L.map("live-track-map", { zoomControl: false, attributionControl: false }).setView([drv.location.lat, drv.location.lng], 15);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(liveTrackMap);
-      }
-      if (liveDriverMarker) liveDriverMarker.setLatLng([drv.location.lat, drv.location.lng]);
-      else liveDriverMarker = L.marker([drv.location.lat, drv.location.lng], { icon: driverIcon }).addTo(liveTrackMap);
+      if (!liveTrackMap) { liveTrackMap = L.map("live-track-map", { zoomControl: false, attributionControl: false }).setView([drv.location.lat, drv.location.lng], 15); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(liveTrackMap); }
+      if (liveDriverMarker) liveDriverMarker.setLatLng([drv.location.lat, drv.location.lng]); else liveDriverMarker = L.marker([drv.location.lat, drv.location.lng], { icon: driverIcon }).addTo(liveTrackMap);
       if (order.pickupCoords) {
-        if (livePickupMarker) livePickupMarker.setLatLng([order.pickupCoords.lat, order.pickupCoords.lng]);
-        else livePickupMarker = L.marker([order.pickupCoords.lat, order.pickupCoords.lng], { icon: pickupIcon }).addTo(liveTrackMap);
+        if (livePickupMarker) livePickupMarker.setLatLng([order.pickupCoords.lat, order.pickupCoords.lng]); else livePickupMarker = L.marker([order.pickupCoords.lat, order.pickupCoords.lng], { icon: pickupIcon }).addTo(liveTrackMap);
         document.getElementById("live-driver-eta").textContent = `~${haversineKm(drv.location, order.pickupCoords).toFixed(1)} km ke jemput`;
         liveTrackMap.fitBounds([[drv.location.lat, drv.location.lng], [order.pickupCoords.lat, order.pickupCoords.lng]], { padding: [22, 22] });
       }
       setTimeout(() => liveTrackMap.invalidateSize(), 120);
     }
 
-    function setPickMode(mode) {
-      pickMode = mode;
-      document.getElementById("btn-pick-pickup").className = mode === "pickup" ? "py-2 rounded-xl font-bold border-2 border-grab bg-emerald-50 text-grab transition" : "py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition";
-      document.getElementById("btn-pick-dropoff").className = mode === "dropoff" ? "py-2 rounded-xl font-bold border-2 border-red-500 bg-red-50 text-red-600 transition" : "py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600 transition";
-    }
-
-    map.on("click", (e) => {
-      document.getElementById("map-search-results").classList.add("hidden");
-      if (pickMode === "pickup") { setPickupPoint(e.latlng.lat, e.latlng.lng); setPickMode("dropoff"); }
-      else { setDropoffPoint(e.latlng.lat, e.latlng.lng); }
-    });
-
+    function setPickMode(mode) { pickMode = mode; document.getElementById("btn-pick-pickup").className = mode === "pickup" ? "py-2 rounded-xl font-bold border-2 border-grab bg-emerald-50 text-grab" : "py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600"; document.getElementById("btn-pick-dropoff").className = mode === "dropoff" ? "py-2 rounded-xl font-bold border-2 border-red-500 bg-red-50 text-red-600" : "py-2 rounded-xl font-semibold border border-slate-200 bg-slate-50 text-slate-600"; }
+    map.on("click", (e) => { document.getElementById("map-search-results").classList.add("hidden"); if (pickMode === "pickup") { setPickupPoint(e.latlng.lat, e.latlng.lng); setPickMode("dropoff"); } else { setDropoffPoint(e.latlng.lat, e.latlng.lng); } });
     function setPickupPoint(lat, lng) { pickupCoords = { lat, lng }; if (pickupMarker) pickupMarker.setLatLng([lat, lng]); else pickupMarker = L.marker([lat, lng], { icon: pickupIcon }).addTo(map); hitungOngkirOtomatis(); }
     function setDropoffPoint(lat, lng) { dropoffCoords = { lat, lng }; if (dropoffMarker) dropoffMarker.setLatLng([lat, lng]); else dropoffMarker = L.marker([lat, lng], { icon: dropoffIcon }).addTo(map); hitungOngkirOtomatis(); }
-    function useMyLocationAsPickup() {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => { setPickupPoint(pos.coords.latitude, pos.coords.longitude); map.setView([pos.coords.latitude, pos.coords.longitude], 15); setPickMode("dropoff"); }, () => alert("Izin lokasi ditolak."));
-    }
+    function useMyLocationAsPickup() { navigator.geolocation?.getCurrentPosition((pos) => { setPickupPoint(pos.coords.latitude, pos.coords.longitude); map.setView([pos.coords.latitude, pos.coords.longitude], 15); setPickMode("dropoff"); }, () => alert("Izin lokasi ditolak.")); }
 
-    function haversineKm(a, b) {
-      const R = 6371, dLat = ((b.lat - a.lat) * Math.PI) / 180, dLon = ((b.lng - a.lng) * Math.PI) / 180;
-      const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
-      return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h)) * ROAD_FACTOR;
-    }
-
+    function haversineKm(a, b) { const R = 6371, dLat = ((b.lat - a.lat) * Math.PI) / 180, dLon = ((b.lng - a.lng) * Math.PI) / 180; const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * Math.PI / 180) * Math.cos(b.lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2; return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h)) * ROAD_FACTOR; }
     function findNearestOnlineDriver(targetCoords) {
       let nearest = null, minKm = Infinity;
       Object.entries(allDrivers).forEach(([uid, d]) => {
-        if (d.online && d.location && typeof d.location.lat === "number") {
+        if (d.online && !allUsers[uid]?.suspended && d.location && typeof d.location.lat === "number") {
           const km = haversineKm(d.location, targetCoords);
-          if (km < minKm) { minKm = km; nearest = { uid, name: d.name || "Driver", location: d.location, km }; }
+          if (km < minKm) { minKm = km; nearest = { uid, location: d.location, km }; }
         }
       });
       return nearest;
@@ -1240,52 +870,41 @@
 
     function hitungOngkirOtomatis() {
       const type = document.getElementById("service-type").value;
+      const talangan = Math.max(0, Number(document.getElementById("order-talangan")?.value) || 0);
       let pickupKm = 0, deliveryKm = 0;
       const nearest = pickupCoords ? findNearestOnlineDriver(pickupCoords) : null;
-      if (nearest && pickupCoords) {
-        pickupKm = nearest.km;
-        if (pickupLine) pickupLine.setLatLngs([[nearest.location.lat, nearest.location.lng], [pickupCoords.lat, pickupCoords.lng]]);
-        else pickupLine = L.polyline([[nearest.location.lat, nearest.location.lng], [pickupCoords.lat, pickupCoords.lng]], { color: "#f59e0b", dashArray: "6,6", weight: 3 }).addTo(map);
-      } else if (pickupLine) { map.removeLayer(pickupLine); pickupLine = null; }
-      if (pickupCoords && dropoffCoords) {
-        deliveryKm = haversineKm(pickupCoords, dropoffCoords);
-        if (routeLine) routeLine.setLatLngs([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]]);
-        else routeLine = L.polyline([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]], { color: "#00B14F", weight: 4 }).addTo(map);
-      } else if (routeLine) { map.removeLayer(routeLine); routeLine = null; }
-      const totalKm = pickupKm + deliveryKm;
+      if (nearest && pickupCoords) { pickupKm = nearest.km; if (pickupLine) pickupLine.setLatLngs([[nearest.location.lat, nearest.location.lng], [pickupCoords.lat, pickupCoords.lng]]); else pickupLine = L.polyline([[nearest.location.lat, nearest.location.lng], [pickupCoords.lat, pickupCoords.lng]], { color: "#f59e0b", dashArray: "6,6", weight: 3 }).addTo(map); }
+      if (pickupCoords && dropoffCoords) { deliveryKm = haversineKm(pickupCoords, dropoffCoords); if (routeLine) routeLine.setLatLngs([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]]); else routeLine = L.polyline([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]], { color: "#00B14F", weight: 4 }).addTo(map); }
       const base = type === "makanan" ? tariff.baseMakanan : tariff.baseKurir;
       const deliveryFee = deliveryKm <= 3 ? base : base + Math.ceil(deliveryKm - 3) * tariff.perKm;
       const pickupFee = pickupKm > tariff.pickupFreeKm ? Math.ceil(pickupKm - tariff.pickupFreeKm) * tariff.pickupPerKm : 0;
-      lastCalc = { pickupKm: Number(pickupKm.toFixed(1)), deliveryKm: Number(deliveryKm.toFixed(1)), totalKm: Number(totalKm.toFixed(1)), pickupFee, price: deliveryFee + pickupFee };
+      const ongkir = deliveryFee + pickupFee;
+      lastCalc = { pickupKm: Number(pickupKm.toFixed(1)), deliveryKm: Number(deliveryKm.toFixed(1)), totalKm: Number((pickupKm + deliveryKm).toFixed(1)), pickupFee, ongkir, talangan, price: ongkir + talangan };
       document.getElementById("dist-driver-pickup").textContent = nearest ? `${lastCalc.pickupKm} km` : "-";
       document.getElementById("dist-pickup-dropoff").textContent = pickupCoords && dropoffCoords ? `${lastCalc.deliveryKm} km` : "-";
       document.getElementById("dist-total").textContent = pickupCoords && dropoffCoords ? `${lastCalc.totalKm} km` : "-";
       document.getElementById("pickup-fee").textContent = formatRupiah(pickupFee);
+      document.getElementById("estimated-ongkir").textContent = formatRupiah(ongkir);
       document.getElementById("estimated-price").textContent = formatRupiah(lastCalc.price);
       return lastCalc;
     }
 
-    function formatRupiah(angka) { return "Rp " + Math.round(angka || 0).toLocaleString("id-ID"); }
-
     db.ref("drivers").on("value", (snap) => {
       allDrivers = snap.val() || {};
       let onlineCount = 0;
-      Object.keys(driverMarkers).forEach((uid) => { if (!allDrivers[uid] || !allDrivers[uid].online || !allDrivers[uid].location) { map.removeLayer(driverMarkers[uid]); delete driverMarkers[uid]; } });
       Object.entries(allDrivers).forEach(([uid, d]) => {
-        if (d.online) {
+        if (d.online && !allUsers[uid]?.suspended) {
           onlineCount++;
           if (d.location && typeof d.location.lat === "number") {
             if (driverMarkers[uid]) driverMarkers[uid].setLatLng([d.location.lat, d.location.lng]);
             else driverMarkers[uid] = L.marker([d.location.lat, d.location.lng], { icon: driverIcon }).addTo(map).bindPopup(d.name || "Driver");
           }
-        }
+        } else if (driverMarkers[uid]) { map.removeLayer(driverMarkers[uid]); delete driverMarkers[uid]; }
       });
       document.getElementById("app-stat-online").textContent = onlineCount;
       document.getElementById("home-online-count").textContent = `${onlineCount} Online`;
-      const dot = document.getElementById("status-dot"), text = document.getElementById("status-text");
-      if (onlineCount > 0) { dot.className = "w-2 h-2 rounded-full bg-white inline-block animate-pulse"; text.textContent = `${onlineCount} Driver Online • Siap Antar`; }
-      else { dot.className = "w-2 h-2 rounded-full bg-white/50 inline-block"; text.textContent = "Belum ada driver online"; }
-      myDriverOnline = !!(currentUser && allDrivers[currentUser.uid] && allDrivers[currentUser.uid].online);
+      document.getElementById("status-text").textContent = onlineCount > 0 ? `${onlineCount} Driver Online • Siap Antar` : "Belum ada driver online";
+      myDriverOnline = !!(currentUser && allDrivers[currentUser.uid]?.online);
       updateMyDriverUI(); hitungOngkirOtomatis();
       if (currentActiveOrderData) updateLiveTrackingMap(currentActiveOrderData);
       if (currentRole === "aplikator") renderAdminDriverSummary();
@@ -1293,228 +912,118 @@
 
     function updateMyDriverUI() {
       const t = document.getElementById("driver-mode-status-text"), b = document.getElementById("btn-online-toggle"), dot = document.getElementById("driver-dot-indicator");
-      if (myDriverOnline) {
-        t.textContent = "ONLINE • Siap Terima Order"; t.className = "font-extrabold text-sm text-emerald-400 leading-tight";
-        dot.className = "w-3 h-3 rounded-full bg-emerald-400 animate-pulse";
-        b.innerHTML = '<i class="fa-solid fa-power-off"></i> <span>OFFLINE</span>';
-        b.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg bg-red-500 text-white active:scale-95 transition flex items-center gap-1.5";
-      } else {
-        t.textContent = "OFFLINE"; t.className = "font-extrabold text-sm text-slate-300 leading-tight";
-        dot.className = "w-3 h-3 rounded-full bg-slate-500";
-        b.innerHTML = '<i class="fa-solid fa-power-off"></i> <span>ONLINE</span>';
-        b.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg bg-grab text-white active:scale-95 transition flex items-center gap-1.5";
-      }
+      if (isSuspended) { b.disabled = true; t.textContent = "DISUSPEND"; dot.className = "w-3 h-3 rounded-full bg-red-500"; return; }
+      b.disabled = false;
+      if (myDriverOnline) { t.textContent = "ONLINE • Siap Terima Order"; dot.className = "w-3 h-3 rounded-full bg-emerald-400 animate-pulse"; b.innerHTML = '<i class="fa-solid fa-power-off"></i> <span>OFFLINE</span>'; b.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg bg-red-500 text-white flex items-center gap-1.5"; }
+      else { t.textContent = "OFFLINE"; dot.className = "w-3 h-3 rounded-full bg-slate-500"; b.innerHTML = '<i class="fa-solid fa-power-off"></i> <span>ONLINE</span>'; b.className = "px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg bg-grab text-white flex items-center gap-1.5"; }
     }
-
     function toggleDriverOnline() {
-      if (!currentUser || (currentRole !== "driver" && currentRole !== "aplikator")) return;
+      if (!currentUser || isSuspended) return alert(isSuspended ? "Akun driver disuspend." : "Akses ditolak.");
       const next = !myDriverOnline;
-      if (next && myDriverBalance < 0) return alert("Saldo deposit komisi Anda minus. Silakan top-up terlebih dahulu!");
+      if (next && myDriverBalance < 0) return alert("Saldo deposit minus. Silakan top-up.");
       db.ref("drivers/" + currentUser.uid).update({ name: currentUserProfile?.name || "Driver", online: next, updatedAt: Date.now() });
       if (next) startDriverGps(); else stopDriverGps();
     }
-
-    function startDriverGps() {
-      if (!currentUser || !navigator.geolocation || driverWatchId !== null) return;
-      driverWatchId = navigator.geolocation.watchPosition((pos) => {
-        db.ref("drivers/" + currentUser.uid + "/location").set({ lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() });
-        document.getElementById("driver-gps-status").textContent = `GPS Aktif (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
-      }, () => { document.getElementById("driver-gps-status").textContent = "Izin GPS ditolak"; }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 });
-    }
-    function refreshDriverGps() {
-      if (!currentUser || !navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => {
-        db.ref("drivers/" + currentUser.uid + "/location").set({ lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() });
-        document.getElementById("driver-gps-status").textContent = `GPS Diperbarui (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`;
-      }, () => alert("Gagal memperbarui GPS."));
-    }
-    function stopDriverGps() { if (driverWatchId !== null) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; } document.getElementById("driver-gps-status").textContent = "GPS tidak aktif (OFFLINE)"; }
+    function startDriverGps() { if (!currentUser || !navigator.geolocation || driverWatchId !== null) return; driverWatchId = navigator.geolocation.watchPosition((pos) => { db.ref("drivers/" + currentUser.uid + "/location").set({ lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() }); document.getElementById("driver-gps-status").textContent = `GPS Aktif (${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)})`; }, null, { enableHighAccuracy: true, maximumAge: 5000 }); }
+    function refreshDriverGps() { navigator.geolocation?.getCurrentPosition((pos) => { db.ref("drivers/" + currentUser.uid + "/location").set({ lat: pos.coords.latitude, lng: pos.coords.longitude, updatedAt: Date.now() }); }); }
+    function stopDriverGps() { if (driverWatchId !== null) { navigator.geolocation.clearWatch(driverWatchId); driverWatchId = null; } }
 
     document.getElementById("order-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      if (!currentUser) { openAuthModal(); return alert("Silakan Masuk / Daftar akun terlebih dahulu."); }
-      if (currentActiveOrderData && ["menunggu", "diterima", "mengantar"].includes(currentActiveOrderData.status)) {
-        return alert("Masih ada pesanan aktif yang berjalan.");
-      }
-      if (!pickupCoords || !dropoffCoords) return alert("Silakan ketuk peta untuk menentukan Titik Jemput & Tujuan.");
-      const calc = hitungOngkirOtomatis();
-      const newOrderRef = db.ref("orders").push();
-      newOrderRef.set({
-        id: newOrderRef.key, userId: currentUser.uid, name: document.getElementById("cust-name").value.trim(),
+      if (!currentUser) { openAuthModal(); return alert("Silakan masuk terlebih dahulu."); }
+      if (!pickupCoords || !dropoffCoords) return alert("Ketuk peta untuk menentukan Titik Jemput & Tujuan.");
+      const calc = hitungOngkirOtomatis(), ref = db.ref("orders").push();
+      ref.set({
+        id: ref.key, userId: currentUser.uid, name: document.getElementById("cust-name").value.trim(),
         service: document.getElementById("service-type").value, payment: document.getElementById("payment-method").value,
         pickup: document.getElementById("pickup-loc").value.trim(), dropoff: document.getElementById("dropoff-loc").value.trim(),
-        pickupCoords, dropoffCoords, pickupKm: calc.pickupKm, km: calc.deliveryKm, totalKm: calc.totalKm,
-        pickupFee: calc.pickupFee, price: calc.price, note: document.getElementById("order-note").value.trim(),
-        status: "menunggu", driverId: null, driverName: null, rating: null, proofUrl: "",
-        qrisProofUrl: "", qrisVerified: false, createdAt: Date.now()
-      }).then(() => {
-        activeOrderId = newOrderRef.key; localStorage.setItem("mas_anter_order_id", activeOrderId);
-        listenMyOrder(activeOrderId); document.getElementById("order-form").reset();
-        if (currentUserProfile?.name) document.getElementById("cust-name").value = currentUserProfile.name;
-        switchCustTab("home");
-      });
+        pickupCoords, dropoffCoords, ongkir: calc.ongkir, talangan: calc.talangan, price: calc.price,
+        note: document.getElementById("order-note").value.trim(), status: "menunggu", driverId: null, driverName: null,
+        qrisProofUrl: "", qrisVerified: false, qrisRejectedReason: "", createdAt: Date.now()
+      }).then(() => { activeOrderId = ref.key; localStorage.setItem("mas_anter_order_id", activeOrderId); listenMyOrder(activeOrderId); document.getElementById("order-form").reset(); switchCustTab("home"); });
     });
 
-    const statusLabels = {
-      menunggu: { text: "Menunggu", cls: "bg-amber-100 text-amber-800" },
-      diterima: { text: "Menuju Jemput", cls: "bg-blue-100 text-blue-800" },
-      mengantar: { text: "Mengantar", cls: "bg-indigo-100 text-indigo-800" },
-      selesai: { text: "Selesai", cls: "bg-emerald-100 text-emerald-800" },
-      ditolak: { text: "Ditolak", cls: "bg-red-100 text-red-800" }
-    };
+    const statusLabels = { menunggu: { text: "Menunggu", cls: "bg-amber-100 text-amber-800" }, diterima: { text: "Menuju Jemput", cls: "bg-blue-100 text-blue-800" }, mengantar: { text: "Mengantar", cls: "bg-indigo-100 text-indigo-800" }, selesai: { text: "Selesai", cls: "bg-emerald-100 text-emerald-800" }, ditolak: { text: "Ditolak", cls: "bg-red-100 text-red-800" } };
 
     function listenMyOrder(orderId) {
+      cleanupListeners(activeOrderListeners);
       if (!orderId) return;
-      const oRef = db.ref("orders/" + orderId);
-      const cRef = db.ref("chats/" + orderId);
-      trackListener(oRef, "value", (snap) => {
-        const order = snap.val();
-        if (!order || order.status === "ditolak") { clearActiveOrderCard(); return; }
+      const oRef = db.ref("orders/" + orderId), cRef = db.ref("chats/" + orderId);
+      trackListener(activeOrderListeners, oRef, "value", (snap) => {
+        const order = snap.val(); if (!order || order.status === "ditolak") { clearActiveOrderCard(); return; }
         currentActiveOrderData = order;
         document.getElementById("active-order-card").classList.remove("hidden");
         const st = statusLabels[order.status] || statusLabels.menunggu;
-        const badge = document.getElementById("my-order-status");
-        badge.textContent = st.text; badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + st.cls;
-        document.getElementById("my-order-detail").innerHTML = `<p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff}</p><p><strong>Bayar:</strong> ${order.payment || "COD"} • <strong>Tagihan Terkunci:</strong> ${formatRupiah(order.price)}</p>${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}`;
-
-        const codLockNote = document.getElementById("cust-cod-lock-note");
-        if (codLockNote) codLockNote.classList.toggle("hidden", (order.payment || "COD") !== "COD");
-
+        const badge = document.getElementById("my-order-status"); badge.textContent = st.text; badge.className = "text-[11px] font-bold px-2.5 py-1 rounded-full " + st.cls;
+        const talanganTxt = order.talangan ? ` (Ongkir ${formatRupiah(order.ongkir || order.price)} + Talangan ${formatRupiah(order.talangan)})` : "";
+        document.getElementById("my-order-detail").innerHTML = `<p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff}</p><p><strong>Bayar:</strong> ${order.payment || "COD"} • <strong>Total Terkunci:</strong> ${formatRupiah(order.price)}${talanganTxt}</p>${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}`;
+        document.getElementById("cust-cod-lock-note").classList.toggle("hidden", (order.payment || "COD") !== "COD");
         updateLiveTrackingMap(order);
-
         const proofBox = document.getElementById("order-proof-box");
-        if (order.proofUrl) { document.getElementById("order-proof-img").src = order.proofUrl; proofBox.classList.remove("hidden"); }
-        else proofBox.classList.add("hidden");
-
+        if (order.proofUrl) { document.getElementById("order-proof-img").src = order.proofUrl; proofBox.classList.remove("hidden"); } else proofBox.classList.add("hidden");
         const qrisBox = document.getElementById("qris-payment-box");
-        if (order.payment === "QRIS" && order.status !== "ditolak") {
-          const qrisImg = document.getElementById("qris-image");
-          if (tariff.qrisUrl) { qrisImg.src = tariff.qrisUrl; qrisImg.classList.remove("hidden"); }
-          else qrisImg.classList.add("hidden");
+        if (order.payment === "QRIS") {
+          const qrisImg = document.getElementById("qris-image"), fallback = document.getElementById("qris-fallback-msg");
+          fallback.classList.add("hidden");
+          if (tariff.qrisUrl) { qrisImg.src = tariff.qrisUrl; qrisImg.classList.remove("hidden"); } else { qrisImg.classList.add("hidden"); fallback.classList.remove("hidden"); }
           document.getElementById("qris-nominal").textContent = "Nominal: " + formatRupiah(order.price);
+          const rej = document.getElementById("qris-reject-banner");
+          if (order.qrisRejectedReason) { rej.textContent = "Diminta upload ulang: " + order.qrisRejectedReason; rej.classList.remove("hidden"); } else rej.classList.add("hidden");
           qrisBox.classList.remove("hidden");
           const vBadge = document.getElementById("qris-verify-badge");
-          const prev = document.getElementById("cust-qris-proof-preview");
-          const stEl = document.getElementById("cust-qris-proof-status");
-          if (order.qrisProofUrl && !pendingCustQrisProof) { prev.src = order.qrisProofUrl; prev.classList.remove("hidden"); }
-          if (order.qrisProofMeta?.uploadedLabel && !pendingCustQrisProof) stEl.textContent = "Diunggah: " + order.qrisProofMeta.uploadedLabel;
           if (order.qrisVerified) { vBadge.textContent = "Terverifikasi"; vBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800"; }
           else if (order.qrisProofUrl) { vBadge.textContent = "Menunggu Driver"; vBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800"; }
           else { vBadge.textContent = "Menunggu Bukti"; vBadge.className = "text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800"; }
         } else qrisBox.classList.add("hidden");
-
-        const btnCancel = document.getElementById("btn-cancel-order");
-        if (btnCancel) btnCancel.classList.toggle("hidden", order.status !== "menunggu");
-
+        document.getElementById("btn-cancel-order").classList.toggle("hidden", order.status !== "menunggu");
         const rb = document.getElementById("rating-box"), rs = document.getElementById("rating-stars"), rd = document.getElementById("rating-done-text");
-        if (order.status === "selesai") {
-          rb.classList.remove("hidden");
-          if (order.rating) { rs.classList.add("hidden"); rd.classList.remove("hidden"); rd.textContent = `Anda memberi ${"★".repeat(order.rating)}`; }
-          else { rs.classList.remove("hidden"); rd.classList.add("hidden"); }
-        } else rb.classList.add("hidden");
+        if (order.status === "selesai") { rb.classList.remove("hidden"); if (order.rating) { rs.classList.add("hidden"); rd.classList.remove("hidden"); rd.textContent = `Anda memberi ${"★".repeat(order.rating)}`; } else { rs.classList.remove("hidden"); rd.classList.add("hidden"); } } else rb.classList.add("hidden");
       });
-      trackListener(cRef, "value", (snap) => renderOrderChat("cust-chat-box", snap.val(), "customer"));
+      trackListener(activeOrderListeners, cRef, "value", (snap) => renderOrderChat("cust-chat-box", snap.val(), "customer"));
     }
     if (activeOrderId) listenMyOrder(activeOrderId);
 
-    function cancelActiveOrder() {
-      if (!activeOrderId || !confirm("Yakin ingin membatalkan pesanan ini?")) return;
-      db.ref("orders/" + activeOrderId).update({ status: "ditolak", note: "(Dibatalkan pelanggan)" }).then(() => { clearActiveOrderCard(); alert("Pesanan dibatalkan."); });
-    }
-    function submitRating(stars) { if (!activeOrderId) return; db.ref("orders/" + activeOrderId + "/rating").set(stars).then(() => setTimeout(() => clearActiveOrderCard(), 800)); }
-    function clearActiveOrderCard() {
-      if (activeOrderId) { db.ref("orders/" + activeOrderId).off(); db.ref("chats/" + activeOrderId).off(); }
-      localStorage.removeItem("mas_anter_order_id"); activeOrderId = null; currentActiveOrderData = null;
-      document.getElementById("active-order-card").classList.add("hidden");
-    }
+    function cancelActiveOrder() { if (activeOrderId && confirm("Batalkan pesanan ini?")) db.ref("orders/" + activeOrderId).update({ status: "ditolak" }).then(() => clearActiveOrderCard()); }
+    function submitRating(stars) { if (activeOrderId) db.ref("orders/" + activeOrderId + "/rating").set(stars).then(() => setTimeout(() => clearActiveOrderCard(), 800)); }
+    function clearActiveOrderCard() { cleanupListeners(activeOrderListeners); localStorage.removeItem("mas_anter_order_id"); activeOrderId = null; currentActiveOrderData = null; document.getElementById("active-order-card").classList.add("hidden"); }
 
     function loadCustomerHistory() {
       if (!currentUser) return;
-      const hRef = db.ref("orders").orderByChild("userId").equalTo(currentUser.uid);
-      trackListener(hRef, "value", (snap) => {
+      trackListener(activeAuthListeners, db.ref("orders").orderByChild("userId").equalTo(currentUser.uid), "value", (snap) => {
         const container = document.getElementById("cust-history-list"), data = snap.val();
-        if (!data) { container.innerHTML = '<p class="text-center text-slate-400 py-8">Belum ada riwayat pesanan.</p>'; return; }
-        container.innerHTML = Object.values(data).sort((a, b) => b.createdAt - a.createdAt).map((o) => {
-          const st = statusLabels[o.status] || statusLabels.menunggu;
-          return `<div class="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-slate-800">${o.pickup} → ${o.dropoff}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span></div><p class="text-grab font-bold">${formatRupiah(o.price)} • ${o.payment || "COD"} ${o.rating ? "• " + "★".repeat(o.rating) : ""}</p></div>`;
-        }).join("");
+        container.innerHTML = data ? Object.values(data).sort((a, b) => b.createdAt - a.createdAt).map((o) => `<div class="bg-white border border-slate-100 rounded-2xl p-3.5 shadow-sm space-y-1"><div class="flex justify-between items-center"><span class="font-bold text-slate-800">${o.pickup} → ${o.dropoff}</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${(statusLabels[o.status] || statusLabels.menunggu).cls}">${(statusLabels[o.status] || statusLabels.menunggu).text}</span></div><p class="text-grab font-bold">${formatRupiah(o.price)} • ${o.payment || "COD"}</p></div>`).join("") : '<p class="text-center text-slate-400 py-8">Belum ada riwayat.</p>';
       });
     }
 
-    function listenMyCsChat() {
-      if (!currentUser) return;
-      trackListener(db.ref("cs_chats/" + currentUser.uid + "/messages"), "value", (snap) => renderCsMessages("cs-chat-box", snap.val(), "user"));
-    }
-    function sendCsChat(e) {
-      e.preventDefault(); if (!currentUser) { openAuthModal(); return alert("Silakan masuk terlebih dahulu."); }
-      const input = document.getElementById("cs-chat-input"), text = input.value.trim(); if (!text) return;
-      const roomRef = db.ref("cs_chats/" + currentUser.uid);
-      roomRef.update({ userName: currentUserProfile?.name || "Pengguna", userEmail: currentUser.email || "", lastMessage: text, updatedAt: Date.now() });
-      roomRef.child("messages").push({ sender: "user", senderName: currentUserProfile?.name || "Pengguna", text, time: Date.now() });
-      input.value = "";
-    }
-    function renderCsMessages(boxId, data, viewerRole) {
-      const box = document.getElementById(boxId); if (!box) return;
-      if (!data) { box.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Belum ada pesan.</p>'; return; }
-      box.innerHTML = Object.values(data).sort((a, b) => a.time - b.time).map((m) => {
-        const isMe = m.sender === viewerRole;
-        return `<div class="flex flex-col ${isMe ? "items-end" : "items-start"}"><span class="text-[10px] text-slate-400 mb-0.5">${m.sender === "admin" ? "CS Admin" : (m.senderName || "User")}</span><div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs ${isMe ? "bg-grab text-white" : "bg-white border text-slate-800"}">${m.text}</div></div>`;
-      }).join("");
-      box.scrollTop = box.scrollHeight;
-    }
-    function loadAplikatorCsList() {
-      if (currentRole !== "aplikator") return;
-      trackListener(db.ref("cs_chats"), "value", (snap) => {
-        const list = document.getElementById("aplikator-cs-list"), data = snap.val();
-        if (!data) { list.innerHTML = '<p class="text-center text-slate-400 py-2 col-span-full">Belum ada pesan CS.</p>'; return; }
-        list.innerHTML = Object.entries(data).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0)).map(([uid, info]) => `
-          <button type="button" onclick="openAdminCsRoom('${uid}', '${(info.userName || "Pengguna").replace(/'/g, "")}')" class="w-full text-left border rounded-xl p-2.5 bg-slate-50 hover:bg-emerald-50 flex justify-between items-center gap-2">
-            <div class="min-w-0"><p class="font-bold text-slate-800 truncate">${info.userName || "Pengguna"}</p><p class="text-[11px] text-slate-500 truncate">${info.lastMessage || ""}</p></div>
-            <span class="text-[10px] font-bold text-grab bg-emerald-100 px-2 py-0.5 rounded-full">Buka</span>
-          </button>`).join("");
-      });
-    }
-    function openAdminCsRoom(uid, name) {
-      activeAdminCsUid = uid;
-      document.getElementById("admin-cs-room").classList.remove("hidden");
-      document.getElementById("admin-cs-title").textContent = "Balas Chat: " + name;
-      trackListener(db.ref("cs_chats/" + uid + "/messages"), "value", (snap) => renderCsMessages("admin-cs-box", snap.val(), "admin"));
-    }
-    function sendAdminCsReply(e) {
-      e.preventDefault(); if (currentRole !== "aplikator" || !activeAdminCsUid) return;
-      const input = document.getElementById("admin-cs-input"), text = input.value.trim(); if (!text) return;
-      const roomRef = db.ref("cs_chats/" + activeAdminCsUid);
-      roomRef.update({ lastMessage: "CS: " + text, updatedAt: Date.now() });
-      roomRef.child("messages").push({ sender: "admin", senderName: "CS Admin", text, time: Date.now() });
-      input.value = "";
-    }
+    function listenMyCsChat() { if (currentUser) trackListener(activeAuthListeners, db.ref("cs_chats/" + currentUser.uid + "/messages"), "value", (snap) => renderCsMessages("cs-chat-box", snap.val(), "user")); }
+    function sendCsChat(e) { e.preventDefault(); if (!currentUser) return openAuthModal(); const input = document.getElementById("cs-chat-input"), text = input.value.trim(); if (!text) return; const r = db.ref("cs_chats/" + currentUser.uid); r.update({ userName: currentUserProfile?.name || "Pengguna", lastMessage: text, updatedAt: Date.now() }); r.child("messages").push({ sender: "user", senderName: currentUserProfile?.name || "Pengguna", text, time: Date.now() }); input.value = ""; }
+    function renderCsMessages(boxId, data, viewerRole) { const box = document.getElementById(boxId); if (!data) { box.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Belum ada pesan.</p>'; return; } box.innerHTML = Object.values(data).sort((a, b) => a.time - b.time).map((m) => `<div class="flex flex-col ${m.sender === viewerRole ? "items-end" : "items-start"}"><span class="text-[10px] text-slate-400 mb-0.5">${m.sender === "admin" ? "CS Admin" : (m.senderName || "User")}</span><div class="max-w-[85%] px-3 py-2 rounded-2xl text-xs ${m.sender === viewerRole ? "bg-grab text-white" : "bg-white border text-slate-800"}">${m.text}</div></div>`).join(""); box.scrollTop = box.scrollHeight; }
+    function loadAplikatorCsList() { if (currentRole === "aplikator") trackListener(activeAuthListeners, db.ref("cs_chats"), "value", (snap) => { const list = document.getElementById("aplikator-cs-list"), data = snap.val(); list.innerHTML = data ? Object.entries(data).sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0)).map(([uid, info]) => `<button type="button" onclick="openAdminCsRoom('${uid}', '${(info.userName || "Pengguna").replace(/'/g, "")}')" class="w-full text-left border rounded-xl p-2.5 bg-slate-50 hover:bg-emerald-50 flex justify-between items-center gap-2"><div class="min-w-0"><p class="font-bold text-slate-800 truncate">${info.userName || "Pengguna"}</p><p class="text-[11px] text-slate-500 truncate">${info.lastMessage || ""}</p></div><span class="text-[10px] font-bold text-grab bg-emerald-100 px-2 py-0.5 rounded-full">Buka</span></button>`).join("") : '<p class="text-center text-slate-400 py-2 col-span-full">Belum ada pesan CS.</p>'; }); }
+    function openAdminCsRoom(uid, name) { activeAdminCsUid = uid; document.getElementById("admin-cs-room").classList.remove("hidden"); document.getElementById("admin-cs-title").textContent = "Balas Chat: " + name; trackListener(activeAuthListeners, db.ref("cs_chats/" + uid + "/messages"), "value", (snap) => renderCsMessages("admin-cs-box", snap.val(), "admin")); }
+    function sendAdminCsReply(e) { e.preventDefault(); if (currentRole !== "aplikator" || !activeAdminCsUid) return; const input = document.getElementById("admin-cs-input"), text = input.value.trim(); if (!text) return; const r = db.ref("cs_chats/" + activeAdminCsUid); r.update({ lastMessage: "CS: " + text, updatedAt: Date.now() }); r.child("messages").push({ sender: "admin", senderName: "CS Admin", text, time: Date.now() }); input.value = ""; }
 
     db.ref("orders").on("value", (snap) => {
       const data = snap.val();
       allOrders = data ? Object.values(data).sort((a, b) => b.createdAt - a.createdAt) : [];
       let hasNew = false;
       allOrders.forEach((o) => { if (!knownOrderIds.has(o.id)) { if (ordersInitialLoaded && o.status === "menunggu") hasNew = true; knownOrderIds.add(o.id); } });
-      if (hasNew && (currentRole === "driver" || currentRole === "aplikator")) playNotificationBeep();
-      ordersInitialLoaded = true; renderOrders();
-      if (currentRole === "aplikator") renderAdminDriverSummary();
+      if (hasNew && (currentRole === "driver" || currentRole === "aplikator") && !isSuspended) playNotificationBeep();
+      ordersInitialLoaded = true; renderOrders(); if (currentRole === "aplikator") renderAdminDriverSummary();
     });
 
-    function isInPeriod(ts, period) {
-      if (period === "all") return true;
-      const d = new Date(ts), now = new Date();
-      return period === "today" ? d.toDateString() === now.toDateString() : (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear());
-    }
+    function isInPeriod(ts, period) { if (period === "all") return true; const d = new Date(ts), now = new Date(); return period === "today" ? d.toDateString() === now.toDateString() : (d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear()); }
 
     function renderOrders() {
       const drvC = document.getElementById("driver-orders-list"), appC = document.getElementById("aplikator-orders-list");
       const period = document.getElementById("driver-period-filter").value;
+      const q = (document.getElementById("admin-order-search")?.value || "").toLowerCase().trim();
       let myDone = 0, myGross = 0, omzet = 0, codOmzet = 0, qrisOmzet = 0;
       allOrders.forEach((o) => {
         if (o.status === "selesai") {
-          const p = o.price || 0;
-          omzet += p;
-          if (o.payment === "QRIS") qrisOmzet += p; else codOmzet += p;
-          if (isInPeriod(o.createdAt, period) && currentUser && (!o.driverId || o.driverId === currentUser.uid)) { myDone++; myGross += p; }
+          const ongkir = o.ongkir ?? o.price ?? 0;
+          omzet += ongkir;
+          if (o.payment === "QRIS") qrisOmzet += ongkir; else codOmzet += ongkir;
+          if (isInPeriod(o.createdAt, period) && currentUser && (!o.driverId || o.driverId === currentUser.uid)) { myDone++; myGross += ongkir; }
         }
       });
       const pct = tariff.komisiPercent || 0;
@@ -1525,264 +1034,141 @@
       document.getElementById("app-stat-omzet").textContent = formatRupiah(omzet);
       document.getElementById("app-stat-komisi").textContent = formatRupiah(omzet * (pct / 100));
 
-      if (!allOrders.length) {
-        drvC.innerHTML = '<p class="text-center text-slate-400 py-8 bg-white rounded-2xl border border-dashed">Belum ada pesanan masuk.</p>';
-        appC.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesanan.</p>'; return;
-      }
-
       const vis = allOrders.filter((o) => o.status === "menunggu" || !o.driverId || (currentUser && o.driverId === currentUser.uid) || currentRole === "aplikator");
-
-      drvC.innerHTML = vis.map((o) => {
+      drvC.innerHTML = vis.length ? vis.map((o) => {
         const st = statusLabels[o.status] || statusLabels.menunggu;
-        const mapsPickup = o.pickupCoords ? `https://www.google.com/maps?q=${o.pickupCoords.lat},${o.pickupCoords.lng}` : null;
-        const mapsDropoff = o.dropoffCoords ? `https://www.google.com/maps?q=${o.dropoffCoords.lat},${o.dropoffCoords.lng}` : null;
-        const myLoc = currentUser && allDrivers[currentUser.uid]?.location;
-        const distText = (myLoc && o.pickupCoords) ? ` • ~${haversineKm(myLoc, o.pickupCoords).toFixed(1)} km dari Anda` : "";
-        const qrisWarn = (o.payment === "QRIS" && !o.qrisVerified)
-          ? `<p class="col-span-2 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Cek mutasi merchant &amp; klik Verifikasi QRIS Masuk sebelum menyelesaikan order.</p>`
-          : "";
-        const codTag = (o.payment || "COD") === "COD"
-          ? `<p class="text-[10px] font-bold text-slate-700 bg-emerald-50 border border-emerald-200 rounded-lg px-2.5 py-1 mt-1">Tagihan COD Final (Terkunci): ${formatRupiah(o.price)}</p>`
-          : "";
+        const qrisWarn = (o.payment === "QRIS" && !o.qrisVerified) ? `<p class="col-span-2 text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">Cek mutasi merchant &amp; klik Verifikasi QRIS Masuk sebelum menyelesaikan order.</p>` : "";
         return `<div class="bg-white border ${o.status === 'menunggu' ? 'border-2 border-grab' : 'border-slate-100'} rounded-2xl p-3.5 shadow-sm space-y-2.5">
           <div class="flex items-start justify-between gap-2">
             <div>
-              <div class="flex items-center gap-1.5">
-                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${o.service || "kurir"}</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${o.payment === 'QRIS' ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-grab'}">${o.payment || "COD"}</span>
-              </div>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${o.service || "kurir"}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${o.payment === 'QRIS' ? 'bg-indigo-50 text-indigo-700' : 'bg-emerald-50 text-grab'}">${o.payment || "COD"}</span>
               <p class="font-extrabold text-lg text-grab mt-1">${formatRupiah(o.price)}</p>
-              <p class="text-[11px] font-bold text-slate-700">${o.name}<span class="font-normal text-slate-400">${distText}</span></p>
-              ${codTag}
+              ${o.talangan ? `<p class="text-[10px] text-slate-500">Ongkir ${formatRupiah(o.ongkir || o.price)} + Talangan ${formatRupiah(o.talangan)}</p>` : ""}
+              <p class="text-[11px] font-bold text-slate-700">${o.name}</p>
             </div>
             <span class="h-fit text-[10px] font-bold px-2.5 py-1 rounded-full ${st.cls}">${st.text}</span>
           </div>
-          <div class="bg-slate-50 rounded-xl p-2.5 space-y-1.5 text-[11px]">
-            <div class="flex items-start gap-2"><i class="fa-solid fa-circle-dot text-grab mt-0.5"></i><span class="font-medium text-slate-700">${o.pickup}</span></div>
-            <div class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-red-500 mt-0.5"></i><span class="font-medium text-slate-700">${o.dropoff}</span></div>
-          </div>
-          ${o.payment === "QRIS" ? `
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-bold text-slate-700"><i class="fa-solid fa-qrcode text-grab mr-1"></i>Bukti QRIS Pelanggan</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${o.qrisVerified ? "bg-emerald-100 text-emerald-800" : (o.qrisProofUrl ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800")}">${o.qrisVerified ? "Terverifikasi" : (o.qrisProofUrl ? "Sudah Upload" : "Belum Upload")}</span>
-              </div>
-              ${o.qrisProofUrl ? `<a href="${o.qrisProofUrl}" target="_blank" class="block"><img src="${o.qrisProofUrl}" alt="Bukti QRIS" class="w-full max-h-40 object-contain rounded-lg border bg-white" /></a>${!o.qrisVerified ? `<button onclick="verifyCustomerQris('${o.id}')" class="w-full bg-emerald-700 text-white py-1.5 rounded-lg font-bold text-[11px]">Verifikasi QRIS Masuk</button>` : ""}` : `<p class="text-[10px] text-slate-400">Pelanggan belum mengunggah bukti transfer QRIS.</p>`}
-            </div>` : ""}
-          ${o.note ? `<p class="bg-amber-50 border border-amber-100 p-2 rounded-xl text-[11px] text-amber-900"><i class="fa-solid fa-note-sticky mr-1"></i>${o.note}</p>` : ""}
-          <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <div class="bg-slate-50 rounded-xl p-2.5 space-y-1 text-[11px]"><div><i class="fa-solid fa-circle-dot text-grab mr-1"></i>${o.pickup}</div><div><i class="fa-solid fa-location-dot text-red-500 mr-1"></i>${o.dropoff}</div></div>
+          ${o.payment === "QRIS" ? `<div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5"><div class="flex justify-between text-[11px]"><span class="font-bold">Bukti QRIS</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${o.qrisVerified ? "bg-emerald-100 text-emerald-800" : (o.qrisProofUrl ? "bg-sky-100 text-sky-800" : "bg-amber-100 text-amber-800")}">${o.qrisVerified ? "Terverifikasi" : (o.qrisProofUrl ? "Sudah Upload" : "Belum Upload")}</span></div>${o.qrisProofUrl ? `<a href="${o.qrisProofUrl}" target="_blank"><img src="${o.qrisProofUrl}" class="w-full max-h-40 object-contain rounded-lg border bg-white" /></a>${!o.qrisVerified ? `<div class="flex gap-1.5"><button onclick="verifyCustomerQris('${o.id}')" class="flex-1 bg-emerald-700 text-white py-1.5 rounded-lg font-bold text-[11px]">Verifikasi QRIS Masuk</button><button onclick="requestReuploadQris('${o.id}')" class="bg-amber-100 text-amber-900 px-2.5 py-1.5 rounded-lg font-bold text-[11px]">Minta Ulang</button></div>` : ""}` : ""}</div>` : ""}
+          <div class="grid grid-cols-2 gap-2">
             ${o.status === "menunggu" ? `<button onclick="acceptOrder('${o.id}')" class="bg-grab text-white py-2.5 rounded-xl font-extrabold text-xs">TERIMA ORDER</button><button onclick="updateOrderStatus('${o.id}', 'ditolak')" class="bg-red-50 text-red-600 border border-red-200 py-2.5 rounded-xl font-bold text-xs">Tolak</button>` : ""}
             ${o.status === "diterima" ? `<button onclick="updateOrderStatus('${o.id}', 'mengantar')" class="bg-indigo-600 text-white py-2.5 rounded-xl font-extrabold text-xs">MULAI ANTAR</button><button onclick="releaseOrder('${o.id}')" class="bg-slate-100 text-slate-700 py-2.5 rounded-xl font-bold text-xs">Lepas Order</button>` : ""}
             ${o.status === "mengantar" ? `${qrisWarn}<button onclick="openCompleteProofModal('${o.id}')" class="col-span-2 bg-grab text-white py-2.5 rounded-xl font-extrabold text-xs">SELESAIKAN ORDER (+TIMESTAMP)</button>` : ""}
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-1 border-t border-slate-100">
-            <button onclick="openDriverChat('${o.id}', '${o.name}')" class="flex-1 bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-xl font-bold text-[11px]">Chat</button>
-            ${mapsPickup ? `<a href="${mapsPickup}" target="_blank" class="flex-1 text-center bg-slate-800 text-white px-3 py-1.5 rounded-xl font-bold text-[11px]">Jemput</a>` : ""}
-            ${mapsDropoff ? `<a href="${mapsDropoff}" target="_blank" class="flex-1 text-center bg-emerald-700 text-white px-3 py-1.5 rounded-xl font-bold text-[11px]">Tujuan</a>` : ""}
-          </div>
+          <div class="flex gap-1.5 pt-1 border-t border-slate-100"><button onclick="openDriverChat('${o.id}', '${o.name}')" class="flex-1 bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-xl font-bold text-[11px]">Chat</button></div>
         </div>`;
-      }).join("");
+      }).join("") : '<p class="text-center text-slate-400 py-8 bg-white rounded-2xl border border-dashed">Belum ada pesanan masuk.</p>';
 
-      appC.innerHTML = allOrders.map((o) => `<div class="flex items-center justify-between border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div><p class="font-bold text-slate-800">${o.name} • ${formatRupiah(o.price)}</p><p class="text-[11px] text-slate-500">${o.pickup} → ${o.dropoff} • ${o.payment || "COD"} • ${o.status}</p></div><button onclick="deleteOrder('${o.id}')" class="text-red-500 px-2"><i class="fa-solid fa-trash"></i></button></div>`).join("");
+      const filteredAdmin = allOrders.filter((o) => !q || `${o.name} ${o.pickup} ${o.dropoff} ${o.status}`.toLowerCase().includes(q));
+      appC.innerHTML = filteredAdmin.map((o) => `<div class="flex items-center justify-between border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div><p class="font-bold text-slate-800">${o.name} • ${formatRupiah(o.price)}</p><p class="text-[11px] text-slate-500">${o.pickup} → ${o.dropoff} • ${o.payment || "COD"} • ${o.status}</p></div><button onclick="deleteOrder('${o.id}')" class="text-red-500 px-2"><i class="fa-solid fa-trash"></i></button></div>`).join("");
     }
 
     function renderAdminDriverSummary() {
       const box = document.getElementById("aplikator-driver-summary"); if (!box) return;
       const filter = document.getElementById("admin-wallet-filter")?.value || "all";
-      const entries = Object.entries(allDrivers).filter(([, d]) => {
-        const bal = Number(d.deposit) || 0;
-        if (filter === "minus") return bal < 0;
-        if (filter === "online") return !!d.online;
-        return true;
+      const entries = Object.entries(allDrivers).filter(([uid, d]) => {
+        const bal = Number(d.deposit) || 0, susp = !!allUsers[uid]?.suspended;
+        if (filter === "minus") return bal < 0; if (filter === "online") return !!d.online; if (filter === "suspended") return susp; return true;
       });
-      if (!entries.length) { box.innerHTML = '<p class="text-slate-400 col-span-full py-2">Tidak ada data driver.</p>'; return; }
-      box.innerHTML = entries.map(([uid, d]) => {
-        const bal = Number(d.deposit) || 0;
-        const doneCount = allOrders.filter((o) => o.driverId === uid && o.status === "selesai").length;
-        return `<div class="border rounded-xl p-3 bg-slate-50 space-y-1"><div class="flex items-center justify-between"><p class="font-bold text-slate-800 truncate">${d.name || "Driver"}</p><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${d.online ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"}">${d.online ? "ONLINE" : "OFFLINE"}</span></div><p class="font-extrabold ${bal < 0 ? "text-red-600" : "text-grab"}">${formatRupiah(bal)}</p><p class="text-[10px] text-slate-500">Selesai: ${doneCount} • <span class="font-mono">${uid.slice(0, 8)}...</span></p></div>`;
-      }).join("");
+      box.innerHTML = entries.length ? entries.map(([uid, d]) => `<div class="border rounded-xl p-3 bg-slate-50 space-y-1"><div class="flex justify-between"><p class="font-bold text-slate-800 truncate">${d.name || "Driver"}</p><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${allUsers[uid]?.suspended ? "bg-red-100 text-red-700" : (d.online ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600")}">${allUsers[uid]?.suspended ? "SUSPEND" : (d.online ? "ONLINE" : "OFFLINE")}</span></div><p class="font-extrabold ${(Number(d.deposit) || 0) < 0 ? "text-red-600" : "text-grab"}">${formatRupiah(d.deposit)}</p><p class="text-[10px] text-slate-400 font-mono truncate">${uid}</p></div>`).join("") : '<p class="text-slate-400 col-span-full py-2">Tidak ada data driver.</p>';
     }
 
     function acceptOrder(id) {
-      if (!currentUser) return;
-      db.ref("orders/" + id).transaction((cur) => {
-        if (!cur || cur.status !== "menunggu") return cur;
-        return { ...cur, status: "diterima", driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver" };
-      }).then((res) => { if (!res.committed) alert("Order sudah diambil driver lain."); });
+      if (!currentUser || isSuspended) return alert(isSuspended ? "Akun driver disuspend." : "Silakan masuk.");
+      const hasActive = allOrders.some((o) => o.driverId === currentUser.uid && ["diterima", "mengantar"].includes(o.status));
+      if (hasActive) return alert("Selesaikan dulu order aktif Anda sebelum mengambil order baru.");
+      db.ref("orders/" + id).transaction((cur) => (!cur || cur.status !== "menunggu") ? cur : { ...cur, status: "diterima", driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver" }).then((r) => { if (!r.committed) alert("Order sudah diambil driver lain."); });
     }
     function releaseOrder(id) { if (confirm("Lepas order ini?")) db.ref("orders/" + id).update({ status: "menunggu", driverId: null, driverName: null }); }
-    function openCompleteProofModal(orderId) {
-      pendingCompleteOrderId = orderId; compressedProofs.order = ""; proofMetaStore.order = null;
-      document.getElementById("order-proof-file").value = ""; document.getElementById("order-proof-status").textContent = "";
-      document.getElementById("order-proof-preview").classList.add("hidden"); document.getElementById("complete-proof-modal").classList.remove("hidden");
-    }
+    function openCompleteProofModal(orderId) { pendingCompleteOrderId = orderId; compressedProofs.order = ""; proofMetaStore.order = null; document.getElementById("order-proof-preview").classList.add("hidden"); document.getElementById("complete-proof-modal").classList.remove("hidden"); }
     function closeCompleteProofModal() { pendingCompleteOrderId = null; document.getElementById("complete-proof-modal").classList.add("hidden"); }
-    function confirmCompleteOrder() {
-      if (!pendingCompleteOrderId) return;
-      const id = pendingCompleteOrderId, proofUrl = compressedProofs.order || "", proofMeta = proofMetaStore.order || null;
-      closeCompleteProofModal();
-      db.ref("orders/" + id + "/proofMeta").set(proofMeta);
-      updateOrderStatus(id, "selesai", proofUrl);
-    }
+    function confirmCompleteOrder() { if (!pendingCompleteOrderId) return; const id = pendingCompleteOrderId, pUrl = compressedProofs.order || "", pMeta = proofMetaStore.order || null; closeCompleteProofModal(); db.ref("orders/" + id + "/proofMeta").set(pMeta); updateOrderStatus(id, "selesai", pUrl); }
     function updateOrderStatus(id, s, proofUrl = "") {
       if (s !== "selesai") return db.ref("orders/" + id + "/status").set(s);
       db.ref("orders/" + id).once("value").then((snap) => {
         const o = snap.val(); if (!o || o.status === "selesai") return;
-        if (o.payment === "QRIS" && !o.qrisVerified) {
-          if (!confirm("Bukti QRIS belum terverifikasi di mutasi merchant. Tetap selesaikan order ini?")) return;
-        }
-        const komisi = Math.round((o.price || 0) * ((tariff.komisiPercent || 0) / 100));
-        const dId = o.driverId || (currentUser ? currentUser.uid : null);
+        if (o.payment === "QRIS" && !o.qrisVerified && !confirm("Bukti QRIS belum terverifikasi. Tetap selesaikan order ini?")) return;
+        const ongkir = o.ongkir ?? o.price ?? 0, komisi = Math.round(ongkir * ((tariff.komisiPercent || 0) / 100)), dId = o.driverId || currentUser?.uid;
         return db.ref("orders/" + id).update({ status: "selesai", proofUrl: proofUrl || o.proofUrl || "" }).then(() => {
           if (!dId) return;
-          const delta = o.payment === "QRIS" ? ((o.price || 0) - komisi) : -komisi;
-          return db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + delta).then((tx) => {
-            appendWalletLedger(dId, o.payment === "QRIS" ? "qris_net" : "komisi_cod", delta, Number(tx.snapshot?.val()) || 0, `Order ${o.name} (${o.payment || "COD"})`);
-          });
+          const delta = o.payment === "QRIS" ? (ongkir - komisi) : -komisi;
+          return db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + delta).then((tx) => appendWalletLedger(dId, o.payment === "QRIS" ? "qris_net" : "komisi_cod", delta, Number(tx.snapshot?.val()) || 0, `Order ${o.name} (${o.payment || "COD"})`));
         });
       });
     }
     function deleteOrder(id) { if (currentRole === "aplikator" && confirm("Hapus pesanan?")) db.ref("orders/" + id).remove(); }
 
     function exportAdminOrdersCsv() {
-      if (!allOrders.length) return alert("Belum ada data order.");
-      const rows = [["ID", "Nama", "Layanan", "Bayar", "QRIS_Verified", "Jemput", "Tujuan", "Ongkir", "Status", "Driver"]];
-      allOrders.forEach((o) => rows.push([o.id, o.name, o.service, o.payment, o.qrisVerified ? "YA" : "TIDAK", o.pickup, o.dropoff, o.price, o.status, o.driverName || ""]));
+      const rows = [["ID", "Nama", "Layanan", "Bayar", "QRIS_Verified", "Ongkir", "Talangan", "Total", "Status", "Driver"]];
+      allOrders.forEach((o) => rows.push([o.id, o.name, o.service, o.payment, o.qrisVerified ? "YA" : "TIDAK", o.ongkir ?? o.price, o.talangan || 0, o.price, o.status, o.driverName || ""]));
       downloadCsv(rows, "mas-anter-orders.csv");
     }
-    function exportDriverLedgerCsv() {
-      if (!myLedger.length) return alert("Belum ada mutasi saldo.");
-      const rows = [["Waktu", "Tipe", "Perubahan", "SaldoAkhir", "Catatan"]];
-      myLedger.forEach((l) => rows.push([new Date(l.createdAt).toLocaleString("id-ID"), l.type, l.delta, l.balanceAfter, l.note || ""]));
-      downloadCsv(rows, "mutasi-saldo-driver.csv");
-    }
-    function downloadCsv(rows, filename) {
-      const csv = rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n");
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = filename; a.click();
-    }
+    function exportDriverLedgerCsv() { const rows = [["Waktu", "Tipe", "Perubahan", "SaldoAkhir", "Catatan"]]; myLedger.forEach((l) => rows.push([new Date(l.createdAt).toLocaleString("id-ID"), l.type, l.delta, l.balanceAfter, l.note || ""])); downloadCsv(rows, "mutasi-saldo-driver.csv"); }
+    function downloadCsv(rows, filename) { const csv = rows.map((r) => r.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\n"); const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = filename; a.click(); }
 
     function loadAplikatorUsers() {
-      trackListener(db.ref("users"), "value", (snap) => {
-        const list = document.getElementById("aplikator-users-list"), data = snap.val();
-        if (!data) { list.innerHTML = '<p class="text-center text-slate-400 py-3">Belum ada pengguna.</p>'; document.getElementById("app-stat-users").textContent = "0"; return; }
-        const entries = Object.entries(data); document.getElementById("app-stat-users").textContent = entries.length;
-        list.innerHTML = entries.map(([uid, u]) => `<div class="flex items-center justify-between gap-2 border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div class="min-w-0"><p class="font-bold text-slate-800 truncate">${u.name || "-"}</p><p class="text-[11px] text-slate-500 truncate">${u.email || "-"}</p><p class="text-[9px] font-mono text-slate-400 truncate">ID: ${uid}</p></div><select onchange="changeUserRole('${uid}', this.value)" class="border rounded-lg px-2 py-1 text-[11px] font-semibold bg-white"><option value="customer" ${(u.role || "customer") === "customer" ? "selected" : ""}>Pelanggan</option><option value="driver" ${u.role === "driver" ? "selected" : ""}>Driver</option><option value="aplikator" ${u.role === "aplikator" ? "selected" : ""}>Aplikator</option></select></div>`).join("");
+      trackListener(activeAuthListeners, db.ref("users"), "value", (snap) => {
+        allUsers = snap.val() || {}; const entries = Object.entries(allUsers);
+        document.getElementById("app-stat-users").textContent = entries.length;
+        document.getElementById("aplikator-users-list").innerHTML = entries.map(([uid, u]) => `<div class="flex items-center justify-between gap-2 border border-slate-100 rounded-xl p-2.5 bg-slate-50"><div class="min-w-0"><p class="font-bold text-slate-800 truncate">${u.name || "-"} ${u.suspended ? '<span class="text-[10px] text-red-600">[SUSPEND]</span>' : ""}</p><p class="text-[11px] text-slate-500 truncate">${u.email || "-"}</p></div><div class="flex items-center gap-1.5"><select onchange="changeUserRole('${uid}', this.value)" class="border rounded-lg px-2 py-1 text-[11px] bg-white"><option value="customer" ${(u.role || "customer") === "customer" ? "selected" : ""}>Pelanggan</option><option value="driver" ${u.role === "driver" ? "selected" : ""}>Driver</option><option value="aplikator" ${u.role === "aplikator" ? "selected" : ""}>Aplikator</option></select><button onclick="toggleSuspendUser('${uid}', ${!u.suspended})" class="px-2 py-1 rounded-lg text-[10px] font-bold ${u.suspended ? "bg-emerald-100 text-emerald-800" : "bg-red-100 text-red-700"}">${u.suspended ? "Buka" : "Suspend"}</button></div></div>`).join("");
+        renderAdminDriverSummary();
       });
     }
     function changeUserRole(uid, r) { if (currentRole === "aplikator") db.ref("users/" + uid + "/role").set(r); }
+    function toggleSuspendUser(uid, nextSusp) {
+      if (currentRole !== "aplikator") return;
+      db.ref("users/" + uid + "/suspended").set(nextSusp);
+      if (nextSusp) db.ref("drivers/" + uid + "/online").set(false);
+    }
 
-    function openDriverChat(id, name) {
-      selectedDriverChatOrderId = id; document.getElementById("driver-chat-title").textContent = "Chat: " + name;
-      document.getElementById("driver-chat-modal").classList.remove("hidden");
-      trackListener(db.ref("chats/" + id), "value", (snap) => renderOrderChat("driver-chat-box", snap.val(), "driver"));
-    }
+    function openDriverChat(id, name) { selectedDriverChatOrderId = id; document.getElementById("driver-chat-title").textContent = "Chat: " + name; document.getElementById("driver-chat-modal").classList.remove("hidden"); trackListener(activeAuthListeners, db.ref("chats/" + id), "value", (snap) => renderOrderChat("driver-chat-box", snap.val(), "driver")); }
     function closeDriverChat() { document.getElementById("driver-chat-modal").classList.add("hidden"); }
-    function sendOrderChat(e, sender) {
-      e.preventDefault(); if (!currentUser) return openAuthModal();
-      const orderId = sender === "driver" ? selectedDriverChatOrderId : activeOrderId;
-      const input = document.getElementById(sender === "driver" ? "driver-chat-input" : "cust-chat-input");
-      const msg = input.value.trim(); if (!msg || !orderId) return;
-      db.ref("chats/" + orderId).push({ sender, text: msg, time: Date.now() }); input.value = "";
-    }
-    function renderOrderChat(boxId, data, myRole) {
-      const box = document.getElementById(boxId); if (!data) { box.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesan.</p>'; return; }
-      box.innerHTML = Object.values(data).sort((a, b) => a.time - b.time).map((m) => `<div class="flex ${m.sender === myRole ? "justify-end" : "justify-start"}"><div class="max-w-[80%] px-3 py-1.5 rounded-2xl text-xs ${m.sender === myRole ? "bg-grab text-white" : "bg-white border text-slate-800"}">${m.text}</div></div>`).join("");
-      box.scrollTop = box.scrollHeight;
-    }
+    function sendOrderChat(e, sender) { e.preventDefault(); if (!currentUser) return openAuthModal(); const orderId = sender === "driver" ? selectedDriverChatOrderId : activeOrderId, input = document.getElementById(sender === "driver" ? "driver-chat-input" : "cust-chat-input"), msg = input.value.trim(); if (!msg || !orderId) return; db.ref("chats/" + orderId).push({ sender, text: msg, time: Date.now() }); input.value = ""; }
+    function renderOrderChat(boxId, data, myRole) { const box = document.getElementById(boxId); if (!data) { box.innerHTML = '<p class="text-center text-slate-400 py-4">Belum ada pesan.</p>'; return; } box.innerHTML = Object.values(data).sort((a, b) => a.time - b.time).map((m) => `<div class="flex ${m.sender === myRole ? "justify-end" : "justify-start"}"><div class="max-w-[80%] px-3 py-1.5 rounded-2xl text-xs ${m.sender === myRole ? "bg-grab text-white" : "bg-white border text-slate-800"}">${m.text}</div></div>`).join(""); box.scrollTop = box.scrollHeight; }
 
     function listenMyDriverDeposit() {
       if (!currentUser) return;
       document.getElementById("driver-uid-display").textContent = currentUser.uid;
-      trackListener(db.ref("drivers/" + currentUser.uid + "/deposit"), "value", (snap) => {
-        const bal = Number(snap.val()) || 0; myDriverBalance = bal;
-        const el = document.getElementById("driver-deposit-balance"); el.textContent = formatRupiah(bal);
-        el.className = bal < 0 ? "font-extrabold text-3xl tracking-tight mt-0.5 text-red-200" : "font-extrabold text-3xl tracking-tight mt-0.5";
-        const qBal = document.getElementById("driver-quick-balance");
-        if (qBal) { qBal.textContent = formatRupiah(bal); qBal.className = bal < 0 ? "font-extrabold text-sm text-red-600 mt-0.5" : "font-extrabold text-sm text-emerald-700 mt-0.5"; }
-        if (bal < 0 && myDriverOnline) { db.ref("drivers/" + currentUser.uid + "/online").set(false); stopDriverGps(); }
-      });
-      trackListener(db.ref("wallet_logs/" + currentUser.uid).limitToLast(50), "value", (snap) => {
-        const box = document.getElementById("driver-ledger-list"), data = snap.val();
-        if (!data) { myLedger = []; box.innerHTML = '<p class="text-slate-400 text-center py-4">Belum ada mutasi saldo.</p>'; return; }
-        myLedger = Object.values(data).sort((a, b) => b.createdAt - a.createdAt);
-        box.innerHTML = myLedger.map((l) => `<div class="border rounded-xl p-2.5 bg-slate-50 flex justify-between items-center gap-2"><div class="min-w-0"><p class="font-bold text-slate-800">${l.type} • ${l.note || "-"}</p><p class="text-[10px] text-slate-400">${new Date(l.createdAt).toLocaleString("id-ID")} • Saldo: ${formatRupiah(l.balanceAfter)}</p></div><span class="font-extrabold ${(l.delta || 0) >= 0 ? "text-grab" : "text-red-600"}">${(l.delta || 0) >= 0 ? "+" : ""}${formatRupiah(l.delta)}</span></div>`).join("");
-      });
-      trackListener(db.ref("topups").orderByChild("driverId").equalTo(currentUser.uid), "value", (snap) => {
-        const box = document.getElementById("driver-topup-history"), data = snap.val();
-        if (!data) { box.innerHTML = '<p class="text-slate-400">Belum ada riwayat top-up.</p>'; return; }
-        box.innerHTML = Object.values(data).sort((a, b) => b.createdAt - a.createdAt).slice(0, 5).map((t) => `<div class="flex justify-between items-center border rounded-lg px-2.5 py-1.5 bg-slate-50"><span>${formatRupiah(t.amount)} • ${t.note || "-"}</span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.status === "approved" ? "bg-emerald-100 text-emerald-800" : (t.status === "rejected" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800")}">${t.status}</span></div>`).join("");
-      });
-      trackListener(db.ref("withdraws").orderByChild("driverId").equalTo(currentUser.uid), "value", (snap) => {
-        const box = document.getElementById("driver-withdraw-history"), data = snap.val();
-        if (!data) { box.innerHTML = '<p class="text-slate-400">Belum ada riwayat penarikan.</p>'; return; }
-        box.innerHTML = Object.values(data).sort((a, b) => b.createdAt - a.createdAt).slice(0, 5).map((w) => `<div class="border rounded-lg px-2.5 py-1.5 bg-slate-50 flex justify-between items-center gap-2"><div class="min-w-0"><p class="font-bold text-slate-800">${formatRupiah(w.amount)}</p><p class="text-[10px] text-slate-500 truncate">${w.method} • ${w.account} (${w.holder})</p></div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${w.status === "approved" ? "bg-emerald-100 text-emerald-800" : (w.status === "rejected" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800")}">${w.status}</span></div>`).join("");
-      });
+      trackListener(activeAuthListeners, db.ref("drivers/" + currentUser.uid + "/deposit"), "value", (snap) => { const bal = Number(snap.val()) || 0; myDriverBalance = bal; document.getElementById("driver-deposit-balance").textContent = formatRupiah(bal); document.getElementById("driver-quick-balance").textContent = formatRupiah(bal); });
+      trackListener(activeAuthListeners, db.ref("wallet_logs/" + currentUser.uid).limitToLast(50), "value", (snap) => { const d = snap.val(); myLedger = d ? Object.values(d).sort((a, b) => b.createdAt - a.createdAt) : []; document.getElementById("driver-ledger-list").innerHTML = myLedger.length ? myLedger.map((l) => `<div class="border rounded-xl p-2.5 bg-slate-50 flex justify-between"><div><p class="font-bold">${l.type} • ${l.note || "-"}</p><p class="text-[10px] text-slate-400">${new Date(l.createdAt).toLocaleString("id-ID")}</p></div><span class="font-extrabold ${(l.delta || 0) >= 0 ? "text-grab" : "text-red-600"}">${(l.delta || 0) >= 0 ? "+" : ""}${formatRupiah(l.delta)}</span></div>`).join("") : '<p class="text-slate-400 text-center py-4">Belum ada mutasi.</p>'; });
+      trackListener(activeAuthListeners, db.ref("topups").orderByChild("driverId").equalTo(currentUser.uid), "value", (snap) => { const d = snap.val(); document.getElementById("driver-topup-history").innerHTML = d ? Object.values(d).sort((a, b) => b.createdAt - a.createdAt).slice(0, 5).map((t) => `<div class="flex justify-between border rounded-lg px-2.5 py-1.5 bg-slate-50"><span>${formatRupiah(t.amount)}</span><span class="font-bold">${t.status}</span></div>`).join("") : ""; });
+      trackListener(activeAuthListeners, db.ref("withdraws").orderByChild("driverId").equalTo(currentUser.uid), "value", (snap) => { const d = snap.val(); document.getElementById("driver-withdraw-history").innerHTML = d ? Object.values(d).sort((a, b) => b.createdAt - a.createdAt).slice(0, 5).map((w) => `<div class="flex justify-between border rounded-lg px-2.5 py-1.5 bg-slate-50"><span>${formatRupiah(w.amount)} • ${w.method}</span><span class="font-bold">${w.status}</span></div>`).join("") : ""; });
     }
 
-    function setWithdrawQuick(val) { document.getElementById("withdraw-amount").value = val === "all" ? Math.max(0, Math.floor(myDriverBalance)) : val; }
     function requestDriverWithdraw(e) {
-      e.preventDefault(); if (!currentUser || (currentRole !== "driver" && currentRole !== "aplikator")) return;
-      const amount = Number(document.getElementById("withdraw-amount").value), method = document.getElementById("withdraw-method").value;
-      const account = document.getElementById("withdraw-account").value.trim(), holder = document.getElementById("withdraw-holder").value.trim();
-      if (amount < 10000 || amount > myDriverBalance || !confirm(`Ajukan tarik ${formatRupiah(amount)} ke ${method} ${account}?`)) return;
-      db.ref("drivers/" + currentUser.uid + "/deposit").transaction((cur) => { const c = Number(cur) || 0; return c < amount ? undefined : c - amount; }).then((res) => {
-        if (!res.committed) return alert("Saldo tidak mencukupi.");
-        const after = Number(res.snapshot?.val()) || 0, ref = db.ref("withdraws").push();
-        return ref.set({ id: ref.key, driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver", amount, method, account, holder, status: "pending", createdAt: Date.now() })
-          .then(() => { appendWalletLedger(currentUser.uid, "withdraw_hold", -amount, after, `WD ke ${method} ${account}`); alert("Pengajuan withdraw terkirim!"); });
+      e.preventDefault(); if (!currentUser || isSuspended) return alert("Akun driver disuspend / tidak berhak.");
+      const amount = Number(document.getElementById("withdraw-amount").value), method = document.getElementById("withdraw-method").value, account = document.getElementById("withdraw-account").value.trim(), holder = document.getElementById("withdraw-holder").value.trim();
+      if (amount < 10000 || amount > myDriverBalance) return alert("Saldo tidak mencukupi.");
+      db.ref("drivers/" + currentUser.uid + "/deposit").transaction((cur) => (Number(cur) || 0) < amount ? undefined : (Number(cur) || 0) - amount).then((r) => {
+        if (!r.committed) return; const ref = db.ref("withdraws").push();
+        ref.set({ id: ref.key, driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver", amount, method, account, holder, status: "pending", createdAt: Date.now() });
+        appendWalletLedger(currentUser.uid, "withdraw_hold", -amount, Number(r.snapshot?.val()) || 0, `WD ke ${method}`); alert("WD terkirim!");
       });
     }
-    function copyDriverId() { if (currentUser) navigator.clipboard.writeText(currentUser.uid).then(() => alert("ID Driver disalin!")); }
+    function copyDriverId() { if (currentUser) navigator.clipboard.writeText(currentUser.uid).then(() => alert("ID disalin!")); }
     function requestDriverTopup(e) {
-      e.preventDefault(); if (!currentUser || (currentRole !== "driver" && currentRole !== "aplikator")) return;
-      const amount = Number(document.getElementById("topup-amount").value), note = document.getElementById("topup-note").value.trim();
-      const ref = db.ref("topups").push();
-      ref.set({ id: ref.key, driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver", amount, note: note || "Transfer", proofUrl: compressedProofs.topup || "", proofMeta: proofMetaStore.topup || null, status: "pending", createdAt: Date.now() })
-        .then(() => { compressedProofs.topup = ""; proofMetaStore.topup = null; document.getElementById("topup-proof-preview").classList.add("hidden"); alert("Pengajuan top-up terkirim!"); });
+      e.preventDefault(); if (!currentUser) return;
+      const amount = Number(document.getElementById("topup-amount").value), note = document.getElementById("topup-note").value.trim(), ref = db.ref("topups").push();
+      ref.set({ id: ref.key, driverId: currentUser.uid, driverName: currentUserProfile?.name || "Driver", amount, note: note || "Transfer", proofUrl: compressedProofs.topup || "", status: "pending", createdAt: Date.now() }).then(() => { compressedProofs.topup = ""; document.getElementById("topup-proof-preview").classList.add("hidden"); alert("Top-up terkirim!"); });
     }
-    function loadAplikatorTopups() {
-      if (currentRole !== "aplikator") return;
-      trackListener(db.ref("topups"), "value", (snap) => {
-        const list = document.getElementById("aplikator-topups-list"), data = snap.val();
-        if (!data) { list.innerHTML = '<p class="text-center text-slate-400 py-2">Belum ada top-up.</p>'; return; }
-        list.innerHTML = Object.values(data).sort((a, b) => b.createdAt - a.createdAt).map((t) => `<div class="border rounded-xl p-2.5 bg-slate-50 space-y-1.5"><div class="flex justify-between items-start gap-2"><div class="min-w-0"><p class="font-bold text-slate-800">${t.driverName} • ${formatRupiah(t.amount)}</p><p class="text-[11px] text-slate-600">${t.note || "-"}</p></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${t.status === "approved" ? "bg-emerald-100 text-emerald-800" : (t.status === "rejected" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800")}">${t.status}</span></div>${t.proofUrl ? `<a href="${t.proofUrl}" target="_blank"><img src="${t.proofUrl}" class="w-full max-h-32 object-cover rounded-lg border bg-white" /></a>` : ""}${t.status === "pending" ? `<div class="flex gap-1.5"><button onclick="approveTopup('${t.id}', '${t.driverId}', ${t.amount})" class="flex-1 bg-grab text-white py-1.5 rounded-lg font-bold">Validasi</button><button onclick="rejectTopup('${t.id}')" class="bg-red-500 text-white px-3 py-1.5 rounded-lg font-bold">Tolak</button></div>` : ""}</div>`).join("");
-      });
+    function loadAplikatorTopups() { if (currentRole === "aplikator") trackListener(activeAuthListeners, db.ref("topups"), "value", (snap) => { allTopups = snap.val() ? Object.values(snap.val()).sort((a, b) => b.createdAt - a.createdAt) : []; renderAplikatorTopups(); }); }
+    function renderAplikatorTopups() {
+      const f = document.getElementById("admin-topup-filter")?.value || "all", list = document.getElementById("aplikator-topups-list");
+      const items = allTopups.filter((t) => f === "all" || t.status === f);
+      list.innerHTML = items.length ? items.map((t) => `<div class="border rounded-xl p-2.5 bg-slate-50 space-y-1.5"><div class="flex justify-between"><div><p class="font-bold">${t.driverName} • ${formatRupiah(t.amount)}</p><p class="text-[11px] text-slate-500">${t.note || "-"}</p></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200">${t.status}</span></div>${t.proofUrl ? `<a href="${t.proofUrl}" target="_blank"><img src="${t.proofUrl}" class="w-full max-h-32 object-cover rounded-lg border bg-white" /></a>` : ""}${t.status === "pending" ? `<div class="flex gap-1.5"><button onclick="approveTopup('${t.id}', '${t.driverId}', ${t.amount})" class="flex-1 bg-grab text-white py-1.5 rounded-lg font-bold">Validasi</button><button onclick="rejectTopup('${t.id}')" class="bg-red-500 text-white px-3 py-1.5 rounded-lg font-bold">Tolak</button></div>` : ""}</div>`).join("") : '<p class="text-slate-400 text-center py-2">Tidak ada data.</p>';
     }
-    function loadAplikatorWithdraws() {
-      if (currentRole !== "aplikator") return;
-      trackListener(db.ref("withdraws"), "value", (snap) => {
-        const list = document.getElementById("aplikator-withdraws-list"), data = snap.val();
-        if (!data) { list.innerHTML = '<p class="text-center text-slate-400 py-2 col-span-full">Belum ada withdraw.</p>'; return; }
-        list.innerHTML = Object.values(data).sort((a, b) => b.createdAt - a.createdAt).map((w) => `<div class="border rounded-xl p-3 bg-slate-50 space-y-2"><div class="flex justify-between items-start gap-2"><div><p class="font-bold text-slate-800">${w.driverName}</p><p class="font-extrabold text-amber-600">${formatRupiah(w.amount)}</p><p class="text-[11px] text-slate-700">${w.method} • ${w.account} (${w.holder})</p></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${w.status === "approved" ? "bg-emerald-100 text-emerald-800" : (w.status === "rejected" ? "bg-red-100 text-red-700" : "bg-amber-100 text-amber-800")}">${w.status}</span></div>${w.status === "pending" ? `<div class="flex gap-1.5"><button onclick="approveWithdraw('${w.id}')" class="flex-1 bg-grab text-white py-1.5 rounded-lg font-bold">Sudah Transfer</button><button onclick="rejectWithdraw('${w.id}', '${w.driverId}', ${w.amount})" class="bg-red-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Tolak &amp; Refund</button></div>` : ""}</div>`).join("");
-      });
+    function loadAplikatorWithdraws() { if (currentRole === "aplikator") trackListener(activeAuthListeners, db.ref("withdraws"), "value", (snap) => { allWithdraws = snap.val() ? Object.values(snap.val()).sort((a, b) => b.createdAt - a.createdAt) : []; renderAplikatorWithdraws(); }); }
+    function renderAplikatorWithdraws() {
+      const f = document.getElementById("admin-withdraw-filter")?.value || "all", list = document.getElementById("aplikator-withdraws-list");
+      const items = allWithdraws.filter((w) => f === "all" || w.status === f);
+      list.innerHTML = items.length ? items.map((w) => `<div class="border rounded-xl p-3 bg-slate-50 space-y-2"><div class="flex justify-between"><div><p class="font-bold">${w.driverName}</p><p class="font-extrabold text-amber-600">${formatRupiah(w.amount)}</p><p class="text-[11px] text-slate-600">${w.method} • ${w.account} (${w.holder})</p></div><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200">${w.status}</span></div>${w.status === "pending" ? `<div class="flex gap-1.5"><button onclick="approveWithdraw('${w.id}')" class="flex-1 bg-grab text-white py-1.5 rounded-lg font-bold">Sudah Transfer</button><button onclick="rejectWithdraw('${w.id}', '${w.driverId}', ${w.amount})" class="bg-red-500 text-white px-2.5 py-1.5 rounded-lg font-bold">Tolak &amp; Refund</button></div>` : ""}</div>`).join("") : '<p class="text-slate-400 text-center py-2 col-span-full">Tidak ada data.</p>';
     }
-    function approveWithdraw(id) { if (currentRole === "aplikator" && confirm("Tandai withdraw SUDAH DITRANSFER?")) db.ref("withdraws/" + id).update({ status: "approved", validatedAt: Date.now() }); }
-    function rejectWithdraw(id, dId, amount) {
-      if (currentRole !== "aplikator" || !confirm("Tolak & refund saldo?")) return;
-      db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + Number(amount)).then((tx) => {
-        appendWalletLedger(dId, "withdraw_refund", Number(amount), Number(tx.snapshot?.val()) || 0, "Refund WD ditolak admin");
-        return db.ref("withdraws/" + id).update({ status: "rejected", validatedAt: Date.now() });
-      });
-    }
-    function approveTopup(id, dId, amount) {
-      if (currentRole !== "aplikator" || !confirm("Validasi top-up?")) return;
-      db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + Number(amount)).then((tx) => {
-        appendWalletLedger(dId, "topup_approved", Number(amount), Number(tx.snapshot?.val()) || 0, "Top-up disetujui admin");
-        return db.ref("topups/" + id).update({ status: "approved", validatedAt: Date.now() });
-      });
-    }
+    function approveWithdraw(id) { if (currentRole === "aplikator" && confirm("Tandai WD SUDAH DITRANSFER?")) db.ref("withdraws/" + id).update({ status: "approved", validatedAt: Date.now() }); }
+    function rejectWithdraw(id, dId, amount) { if (currentRole === "aplikator" && confirm("Tolak & refund?")) db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + Number(amount)).then((tx) => { appendWalletLedger(dId, "withdraw_refund", Number(amount), Number(tx.snapshot?.val()) || 0, "Refund WD ditolak"); db.ref("withdraws/" + id).update({ status: "rejected", validatedAt: Date.now() }); }); }
+    function approveTopup(id, dId, amount) { if (currentRole === "aplikator" && confirm("Validasi top-up?")) db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + Number(amount)).then((tx) => { appendWalletLedger(dId, "topup_approved", Number(amount), Number(tx.snapshot?.val()) || 0, "Top-up disetujui"); db.ref("topups/" + id).update({ status: "approved", validatedAt: Date.now() }); }); }
     function rejectTopup(id) { if (currentRole === "aplikator" && confirm("Tolak top-up?")) db.ref("topups/" + id).update({ status: "rejected", validatedAt: Date.now() }); }
-    function manualTopupByDriverId(e) {
-      e.preventDefault(); if (currentRole !== "aplikator") return;
-      const dId = document.getElementById("manual-topup-uid").value.trim(), amount = Number(document.getElementById("manual-topup-amount").value);
-      db.ref("users/" + dId).once("value").then((snap) => {
-        if (!snap.exists()) return alert("ID Driver tidak ditemukan!");
-        return db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + amount).then((tx) => {
-          appendWalletLedger(dId, "topup_manual", amount, Number(tx.snapshot?.val()) || 0, "Top-up manual admin");
-          alert("Saldo ditambahkan!");
-        });
-      });
-    }
+    function manualTopupByDriverId(e) { e.preventDefault(); if (currentRole !== "aplikator") return; const dId = document.getElementById("manual-topup-uid").value.trim(), amount = Number(document.getElementById("manual-topup-amount").value); db.ref("drivers/" + dId + "/deposit").transaction((cur) => (Number(cur) || 0) + amount).then((tx) => { appendWalletLedger(dId, "topup_manual", amount, Number(tx.snapshot?.val()) || 0, "Top-up manual admin"); alert("Saldo ditambahkan!"); }); }
 
     hitungOngkirOtomatis();
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
