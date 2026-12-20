@@ -127,6 +127,14 @@
             </div>
             <div id="my-order-detail" class="text-xs text-slate-600 space-y-1"></div>
 
+            <!-- Kotak QRIS Otomatis -->
+            <div id="qris-payment-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-center space-y-2">
+              <p class="text-xs font-bold text-slate-800"><i class="fa-solid fa-qrcode text-grab mr-1"></i> Scan QRIS untuk Pembayaran</p>
+              <img id="qris-image" src="" alt="QRIS Mas Anter Weleri" class="w-48 h-48 mx-auto object-contain rounded-lg border bg-white p-1" />
+              <p id="qris-nominal" class="text-xs font-extrabold text-grab"></p>
+              <p class="text-[10px] text-slate-500">Tunjukkan bukti bayar ke driver atau konfirmasi lewat chat di bawah.</p>
+            </div>
+
             <!-- Tombol Batalkan Pesanan -->
             <button type="button" id="btn-cancel-order" onclick="cancelActiveOrder()"
               class="hidden w-full py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 border border-red-200 hover:bg-red-100 transition">
@@ -173,7 +181,7 @@
         </div>
       </section>
 
-      <!-- TAB 2: PEMESANAN MODEL PETA + BOTTOM SHEET -->
+      <!-- TAB 2: PEMESANAN MODEL PETA + SEARCH + BOTTOM SHEET -->
       <section id="cust-panel-order" class="hidden flex-1 flex flex-col bg-white">
         <div class="relative">
           <div id="map"></div>
@@ -181,6 +189,17 @@
             class="absolute top-3 left-3 z-[400] w-9 h-9 bg-white rounded-full shadow-md flex items-center justify-center text-slate-700">
             <i class="fa-solid fa-arrow-left"></i>
           </button>
+
+          <!-- Search Lokasi (Nominatim OpenStreetMap) -->
+          <div class="absolute top-3 left-14 right-3 z-[400]">
+            <form onsubmit="searchMapLocation(event)" class="flex bg-white rounded-full shadow-md overflow-hidden border border-slate-100">
+              <input type="text" id="map-search-input" placeholder="Cari tempat di Weleri..."
+                class="flex-1 px-3.5 py-2 text-xs focus:outline-none" />
+              <button type="submit" class="px-3 text-grab"><i class="fa-solid fa-magnifying-glass text-xs"></i></button>
+            </form>
+            <div id="map-search-results" class="hidden mt-1 bg-white rounded-xl shadow-lg border border-slate-100 max-h-40 overflow-y-auto text-xs divide-y"></div>
+          </div>
+
           <button onclick="useMyLocationAsPickup()"
             class="absolute bottom-4 right-3 z-[400] bg-white px-3 py-1.5 rounded-full shadow-md text-[11px] font-bold text-grab flex items-center gap-1.5">
             <i class="fa-solid fa-location-crosshairs"></i> GPS Saya
@@ -445,7 +464,7 @@
         </div>
 
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
-          <h3 class="font-bold text-sm text-slate-800">Pengaturan Tarif & Komisi</h3>
+          <h3 class="font-bold text-sm text-slate-800">Pengaturan Tarif, Komisi & QRIS</h3>
           <form onsubmit="saveTariffSettings(event)" class="grid grid-cols-2 gap-2.5 text-xs">
             <div><label class="text-slate-500">Dasar Kurir (Rp)</label><input type="number" id="set-base-kurir" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
             <div><label class="text-slate-500">Dasar Makanan (Rp)</label><input type="number" id="set-base-makanan" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
@@ -453,6 +472,7 @@
             <div><label class="text-slate-500">Gratis Jemput (km)</label><input type="number" id="set-pickup-free" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
             <div><label class="text-slate-500">Biaya Jemput / km</label><input type="number" id="set-pickup-per-km" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
             <div><label class="text-slate-500">Komisi (%)</label><input type="number" id="set-komisi" min="0" max="50" required class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
+            <div class="col-span-2"><label class="text-slate-500">URL Gambar QRIS (opsional)</label><input type="url" id="set-qris-url" placeholder="https://.../qris.png" class="w-full mt-1 px-3 py-2 border rounded-xl" /></div>
             <button type="submit" class="col-span-2 bg-slate-900 text-amber-300 font-bold py-2.5 rounded-xl">Simpan Pengaturan</button>
           </form>
         </div>
@@ -537,7 +557,7 @@
     const WELERI_CENTER = [-6.9682, 110.0686];
     const ROAD_FACTOR = 1.25;
 
-    let tariff = { baseKurir: 8000, baseMakanan: 10000, perKm: 2500, pickupFreeKm: 2, pickupPerKm: 1000, komisiPercent: 10 };
+    let tariff = { baseKurir: 8000, baseMakanan: 10000, perKm: 2500, pickupFreeKm: 2, pickupPerKm: 1000, komisiPercent: 10, qrisUrl: "" };
     let currentUser = null, currentUserProfile = null, currentRole = "guest", currentView = "customer";
     let myDriverOnline = false, driverWatchId = null, allDrivers = {}, allOrders = [];
     let pickupCoords = null, dropoffCoords = null, pickMode = "pickup";
@@ -582,7 +602,8 @@
           perKm: Number(s.perKm) || 2500,
           pickupFreeKm: Number(s.pickupFreeKm) || 2,
           pickupPerKm: Number(s.pickupPerKm) || 1000,
-          komisiPercent: s.komisiPercent !== undefined ? Number(s.komisiPercent) : 10
+          komisiPercent: s.komisiPercent !== undefined ? Number(s.komisiPercent) : 10,
+          qrisUrl: s.qrisUrl || ""
         };
       }
       document.getElementById("home-base-price").textContent = `${formatRupiah(tariff.baseKurir)} / 3 km`;
@@ -592,6 +613,7 @@
       document.getElementById("set-pickup-free").value = tariff.pickupFreeKm;
       document.getElementById("set-pickup-per-km").value = tariff.pickupPerKm;
       document.getElementById("set-komisi").value = tariff.komisiPercent;
+      document.getElementById("set-qris-url").value = tariff.qrisUrl;
       document.getElementById("app-label-komisi").textContent = tariff.komisiPercent;
       hitungOngkirOtomatis();
       renderOrders();
@@ -607,8 +629,48 @@
         pickupFreeKm: Number(document.getElementById("set-pickup-free").value),
         pickupPerKm: Number(document.getElementById("set-pickup-per-km").value),
         komisiPercent: Number(document.getElementById("set-komisi").value),
+        qrisUrl: document.getElementById("set-qris-url").value.trim(),
         updatedAt: Date.now()
       }).then(() => alert("Pengaturan disimpan!"));
+    }
+
+    // Pencarian Lokasi Peta (Nominatim OpenStreetMap)
+    async function searchMapLocation(e) {
+      e.preventDefault();
+      const q = document.getElementById("map-search-input").value.trim();
+      const resBox = document.getElementById("map-search-results");
+      if (!q) return;
+      resBox.classList.remove("hidden");
+      resBox.innerHTML = '<p class="p-2.5 text-slate-400">Mencari lokasi...</p>';
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=5&countrycodes=id&q=${encodeURIComponent(q + " Kendal")}`);
+        const items = await res.json();
+        if (!items.length) {
+          resBox.innerHTML = '<p class="p-2.5 text-slate-400">Lokasi tidak ditemukan.</p>';
+          return;
+        }
+        resBox.innerHTML = items.map((item) => {
+          const shortName = item.display_name.split(",").slice(0, 2).join(", ").replace(/'/g, "");
+          return `<button type="button" onclick="selectSearchResult(${item.lat}, ${item.lon}, '${shortName}')"
+            class="w-full text-left px-3 py-2 hover:bg-emerald-50 text-slate-700">${item.display_name}</button>`;
+        }).join("");
+      } catch (err) {
+        resBox.innerHTML = '<p class="p-2.5 text-red-500">Gagal mencari lokasi.</p>';
+      }
+    }
+
+    function selectSearchResult(lat, lon, label) {
+      document.getElementById("map-search-results").classList.add("hidden");
+      document.getElementById("map-search-input").value = label;
+      map.setView([lat, lon], 16);
+      if (pickMode === "pickup") {
+        setPickupPoint(lat, lon);
+        if (!document.getElementById("pickup-loc").value) document.getElementById("pickup-loc").value = label;
+        setPickMode("dropoff");
+      } else {
+        setDropoffPoint(lat, lon);
+        if (!document.getElementById("dropoff-loc").value) document.getElementById("dropoff-loc").value = label;
+      }
     }
 
     function toggleSound() {
@@ -721,6 +783,7 @@
     }
 
     map.on("click", (e) => {
+      document.getElementById("map-search-results").classList.add("hidden");
       if (pickMode === "pickup") { setPickupPoint(e.latlng.lat, e.latlng.lng); setPickMode("dropoff"); }
       else { setDropoffPoint(e.latlng.lat, e.latlng.lng); }
     });
@@ -900,6 +963,16 @@
           <p><strong>Bayar:</strong> ${order.payment || "COD"} • <strong>Ongkir:</strong> ${formatRupiah(order.price)}</p>
           ${order.driverName ? `<p><strong>Driver:</strong> ${order.driverName}</p>` : ""}
         `;
+
+        // Tampilkan QRIS jika metode bayar QRIS dan URL tersedia
+        const qrisBox = document.getElementById("qris-payment-box");
+        if (order.payment === "QRIS" && tariff.qrisUrl && order.status !== "ditolak") {
+          document.getElementById("qris-image").src = tariff.qrisUrl;
+          document.getElementById("qris-nominal").textContent = "Nominal: " + formatRupiah(order.price);
+          qrisBox.classList.remove("hidden");
+        } else {
+          qrisBox.classList.add("hidden");
+        }
 
         const btnCancel = document.getElementById("btn-cancel-order");
         if (btnCancel) btnCancel.classList.toggle("hidden", order.status !== "menunggu");
