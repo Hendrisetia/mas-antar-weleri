@@ -6,6 +6,12 @@
   <title>Mas Anter Weleri - Kurir & Antar Jemput Lokal</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+  <!-- Leaflet Maps (Gratis, tanpa API Key) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    #map { height: 260px; width: 100%; border-radius: 14px; z-index: 1; }
+  </style>
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
 
@@ -25,7 +31,6 @@
         </div>
       </div>
 
-      <!-- Tombol Ganti Mode -->
       <button onclick="toggleMode()" id="btn-toggle-mode"
         class="text-xs bg-emerald-700 hover:bg-emerald-800 px-3 py-1.5 rounded-lg font-medium border border-emerald-500 transition">
         <i class="fa-solid fa-user-shield mr-1"></i> Mode Driver
@@ -40,10 +45,11 @@
     <section id="view-customer" class="space-y-4">
 
       <!-- Banner Status Driver -->
-      <div id="driver-banner" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex items-center justify-between">
         <div>
           <p class="text-xs text-slate-500">Status Layanan Hari Ini</p>
           <p id="banner-status-label" class="font-bold text-base text-slate-700">Mengecek...</p>
+          <p id="driver-loc-info" class="text-[11px] text-slate-400 mt-0.5">Menunggu sinyal lokasi driver...</p>
         </div>
         <div class="text-right">
           <p class="text-xs text-slate-500">Area Utama</p>
@@ -51,13 +57,34 @@
         </div>
       </div>
 
-      <!-- Form Buat Pesanan -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
-        <h2 class="font-bold text-slate-800 mb-3 flex items-center gap-2">
-          <i class="fa-solid fa-box-open text-emerald-600"></i> Pesan Jasa Antar / Kurir
+      <!-- Form & Peta Buat Pesanan -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <h2 class="font-bold text-slate-800 flex items-center gap-2">
+          <i class="fa-solid fa-map-location-dot text-emerald-600"></i> Tentukan Titik di Peta
         </h2>
 
-        <form id="order-form" class="space-y-3">
+        <!-- Tombol Pilih Mode Klik Peta -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button type="button" onclick="setPickMode('pickup')" id="btn-pick-pickup"
+            class="py-2 rounded-xl font-semibold border-2 border-emerald-600 bg-emerald-50 text-emerald-800 transition">
+            <i class="fa-solid fa-location-dot mr-1"></i> 1. Pilih Titik Jemput
+          </button>
+          <button type="button" onclick="setPickMode('dropoff')" id="btn-pick-dropoff"
+            class="py-2 rounded-xl font-semibold border border-slate-300 bg-white text-slate-600 transition">
+            <i class="fa-solid fa-flag-checkered mr-1"></i> 2. Pilih Titik Tujuan
+          </button>
+        </div>
+
+        <!-- Peta Leaflet -->
+        <div id="map" class="border border-slate-300"></div>
+        <p class="text-[11px] text-slate-500 flex items-center justify-between">
+          <span>Ketuk peta untuk menaruh pin jemput (hijau) & tujuan (merah).</span>
+          <button type="button" onclick="useMyLocationAsPickup()" class="text-emerald-600 font-semibold underline">
+            Pakai GPS Saya
+          </button>
+        </p>
+
+        <form id="order-form" class="space-y-3 pt-1">
           <div>
             <label class="text-xs font-medium text-slate-600">Nama Anda</label>
             <input type="text" id="cust-name" required placeholder="Contoh: Budi"
@@ -66,7 +93,7 @@
 
           <div>
             <label class="text-xs font-medium text-slate-600">Jenis Layanan</label>
-            <select id="service-type" onchange="hitungOngkir()"
+            <select id="service-type" onchange="hitungOngkirOtomatis()"
               class="w-full mt-1 px-3 py-2 text-sm border rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500">
               <option value="kurir">Antar Barang / Paket</option>
               <option value="makanan">Beli / Antar Makanan & Belanja</option>
@@ -76,30 +103,44 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="text-xs font-medium text-slate-600">Lokasi Jemput</label>
+              <label class="text-xs font-medium text-slate-600">Detail Alamat Jemput</label>
               <input type="text" id="pickup-loc" required placeholder="Misal: Pasar Weleri"
                 class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
             <div>
-              <label class="text-xs font-medium text-slate-600">Lokasi Tujuan</label>
+              <label class="text-xs font-medium text-slate-600">Detail Alamat Tujuan</label>
               <input type="text" id="dropoff-loc" required placeholder="Misal: Penyangkringan"
                 class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
           </div>
 
-          <div>
-            <label class="text-xs font-medium text-slate-600">Perkiraan Jarak (km)</label>
-            <input type="number" id="distance-km" min="1" max="50" value="3" oninput="hitungOngkir()"
-              class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            <div class="mt-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 flex justify-between items-center">
-              <span class="text-xs text-emerald-800">Estimasi Ongkir:</span>
+          <!-- Rincian Algoritma Jarak & Ongkir -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1.5 text-xs">
+            <div class="flex justify-between text-slate-600">
+              <span>Jarak Driver → Jemput:</span>
+              <span id="dist-driver-pickup" class="font-semibold">- km</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Jarak Jemput → Tujuan:</span>
+              <span id="dist-pickup-dropoff" class="font-semibold">- km</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Total Jarak Tempuh Driver:</span>
+              <span id="dist-total" class="font-semibold">- km</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Biaya Jemput (gratis &le; 2 km):</span>
+              <span id="pickup-fee" class="font-semibold">Rp 0</span>
+            </div>
+            <div class="border-t border-emerald-200 pt-1.5 flex justify-between items-center">
+              <span class="font-bold text-emerald-900">Total Estimasi Ongkir:</span>
               <span id="estimated-price" class="font-bold text-emerald-700 text-base">Rp 8.000</span>
             </div>
           </div>
 
           <div>
             <label class="text-xs font-medium text-slate-600">Catatan / Detail Barang</label>
-            <textarea id="order-note" rows="2" placeholder="Contoh: Titip beli nasi goreng 2 bungkus, atau ambil paket di depan rumah"
+            <textarea id="order-note" rows="2" placeholder="Contoh: Titip beli nasi goreng 2 bungkus"
               class="w-full mt-1 px-3 py-2 text-sm border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
           </div>
 
@@ -141,12 +182,13 @@
     <!-- ==================== MODE DRIVER ==================== -->
     <section id="view-driver" class="hidden space-y-4">
 
-      <!-- Kontrol Online/Offline & Penghasilan -->
+      <!-- Kontrol Online/Offline & GPS Driver -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <p class="text-xs text-slate-500">Status Kerja Anda</p>
             <p id="driver-mode-status-text" class="font-bold text-lg text-slate-800">OFFLINE</p>
+            <p id="driver-gps-status" class="text-[11px] text-slate-500 mt-0.5">GPS belum aktif</p>
           </div>
           <button onclick="toggleDriverOnline()" id="btn-online-toggle"
             class="px-5 py-2.5 rounded-xl font-bold text-sm shadow transition bg-slate-200 text-slate-700">
@@ -200,7 +242,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (Compat v10 agar simpel dalam 1 file HTML) -->
+  <!-- Firebase SDK (Compat v10) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
@@ -222,25 +264,166 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // PIN sederhana untuk masuk Mode Driver (bisa Anda ubah)
     const DRIVER_PIN = "1234";
+    const WELERI_CENTER = [-6.9682, 110.0686]; // Titik tengah Kecamatan Weleri
+    const ROAD_FACTOR = 1.25; // Faktor koreksi jarak lurus ke jalan raya lokal
 
     let isDriverMode = false;
     let isDriverOnline = false;
+    let driverWatchId = null;
+    let driverCoords = null; // { lat, lng }
+    let pickupCoords = null;
+    let dropoffCoords = null;
+    let pickMode = "pickup"; // 'pickup' | 'dropoff'
     let activeOrderId = localStorage.getItem("mas_anter_order_id") || null;
     let selectedDriverChatOrderId = null;
+    let lastCalc = { pickupKm: 0, deliveryKm: 0, totalKm: 0, pickupFee: 0, price: 8000 };
 
     // =====================================================================
-    // 2. KALKULATOR ONGKIR AREA WELERI
+    // 2. INISIALISASI PETA LEAFLET (OPENSTREETMAP)
     // =====================================================================
-    function hitungOngkir() {
-      const km = parseInt(document.getElementById("distance-km").value) || 1;
+    const map = L.map("map").setView(WELERI_CENTER, 13);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    const driverIcon = L.divIcon({
+      html: '<div style="background:#f59e0b;color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-motorcycle"></i></div>',
+      className: "", iconSize: [30, 30], iconAnchor: [15, 15]
+    });
+    const pickupIcon = L.divIcon({
+      html: '<div style="background:#059669;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-location-dot"></i></div>',
+      className: "", iconSize: [26, 26], iconAnchor: [13, 13]
+    });
+    const dropoffIcon = L.divIcon({
+      html: '<div style="background:#dc2626;color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);"><i class="fa-solid fa-flag-checkered"></i></div>',
+      className: "", iconSize: [26, 26], iconAnchor: [13, 13]
+    });
+
+    let driverMarker = null;
+    let pickupMarker = null;
+    let dropoffMarker = null;
+    let routeLine = null;
+    let pickupLine = null;
+
+    function setPickMode(mode) {
+      pickMode = mode;
+      const b1 = document.getElementById("btn-pick-pickup");
+      const b2 = document.getElementById("btn-pick-dropoff");
+      if (mode === "pickup") {
+        b1.className = "py-2 rounded-xl font-semibold border-2 border-emerald-600 bg-emerald-50 text-emerald-800 transition";
+        b2.className = "py-2 rounded-xl font-semibold border border-slate-300 bg-white text-slate-600 transition";
+      } else {
+        b2.className = "py-2 rounded-xl font-semibold border-2 border-red-500 bg-red-50 text-red-700 transition";
+        b1.className = "py-2 rounded-xl font-semibold border border-slate-300 bg-white text-slate-600 transition";
+      }
+    }
+
+    map.on("click", (e) => {
+      const { lat, lng } = e.latlng;
+      if (pickMode === "pickup") {
+        setPickupPoint(lat, lng);
+        setPickMode("dropoff"); // otomatis lanjut ke pilih tujuan
+      } else {
+        setDropoffPoint(lat, lng);
+      }
+    });
+
+    function setPickupPoint(lat, lng) {
+      pickupCoords = { lat, lng };
+      if (pickupMarker) pickupMarker.setLatLng([lat, lng]);
+      else pickupMarker = L.marker([lat, lng], { icon: pickupIcon }).addTo(map).bindPopup("Titik Jemput");
+      hitungOngkirOtomatis();
+    }
+
+    function setDropoffPoint(lat, lng) {
+      dropoffCoords = { lat, lng };
+      if (dropoffMarker) dropoffMarker.setLatLng([lat, lng]);
+      else dropoffMarker = L.marker([lat, lng], { icon: dropoffIcon }).addTo(map).bindPopup("Titik Tujuan");
+      hitungOngkirOtomatis();
+    }
+
+    function useMyLocationAsPickup() {
+      if (!navigator.geolocation) {
+        alert("Browser tidak mendukung GPS.");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          setPickupPoint(latitude, longitude);
+          map.setView([latitude, longitude], 15);
+          setPickMode("dropoff");
+        },
+        () => alert("Izin lokasi ditolak. Silakan ketuk titik langsung di peta.")
+      );
+    }
+
+    // =====================================================================
+    // 3. ALGORITMA HITUNG JARAK (HAVERSINE) & ONGKIR
+    // =====================================================================
+    function haversineKm(a, b) {
+      const R = 6371;
+      const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+      const dLon = ((b.lng - a.lng) * Math.PI) / 180;
+      const lat1 = (a.lat * Math.PI) / 180;
+      const lat2 = (b.lat * Math.PI) / 180;
+      const h =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      const c = 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+      return R * c * ROAD_FACTOR;
+    }
+
+    function hitungOngkirOtomatis() {
       const type = document.getElementById("service-type").value;
+      let pickupKm = 0;
+      let deliveryKm = 0;
+
+      // Hitung jarak Driver -> Titik Jemput (hanya jika driver ONLINE & punya lokasi)
+      if (isDriverOnline && driverCoords && pickupCoords) {
+        pickupKm = haversineKm(driverCoords, pickupCoords);
+        if (pickupLine) pickupLine.setLatLngs([[driverCoords.lat, driverCoords.lng], [pickupCoords.lat, pickupCoords.lng]]);
+        else pickupLine = L.polyline([[driverCoords.lat, driverCoords.lng], [pickupCoords.lat, pickupCoords.lng]], { color: "#f59e0b", dashArray: "6,6", weight: 3 }).addTo(map);
+      } else if (pickupLine) {
+        map.removeLayer(pickupLine);
+        pickupLine = null;
+      }
+
+      // Hitung jarak Titik Jemput -> Titik Tujuan
+      if (pickupCoords && dropoffCoords) {
+        deliveryKm = haversineKm(pickupCoords, dropoffCoords);
+        if (routeLine) routeLine.setLatLngs([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]]);
+        else routeLine = L.polyline([[pickupCoords.lat, pickupCoords.lng], [dropoffCoords.lat, dropoffCoords.lng]], { color: "#059669", weight: 4 }).addTo(map);
+      } else if (routeLine) {
+        map.removeLayer(routeLine);
+        routeLine = null;
+      }
+
+      const totalKm = pickupKm + deliveryKm;
+
       // Tarif dasar 3 km pertama Rp 8.000 (makanan Rp 10.000), tambahan Rp 2.500/km
-      let base = type === "makanan" ? 10000 : 8000;
-      let total = km <= 3 ? base : base + (km - 3) * 2500;
-      document.getElementById("estimated-price").textContent = formatRupiah(total);
-      return total;
+      const base = type === "makanan" ? 10000 : 8000;
+      const deliveryFee = deliveryKm <= 3 ? base : base + Math.ceil(deliveryKm - 3) * 2500;
+
+      // Biaya jemput jika jarak driver -> titik jemput > 2 km (Rp 1.000/km kelebihannya)
+      const pickupFee = pickupKm > 2 ? Math.ceil(pickupKm - 2) * 1000 : 0;
+
+      const totalPrice = deliveryFee + pickupFee;
+      lastCalc = {
+        pickupKm: Number(pickupKm.toFixed(1)),
+        deliveryKm: Number(deliveryKm.toFixed(1)),
+        totalKm: Number(totalKm.toFixed(1)),
+        pickupFee,
+        price: totalPrice
+      };
+
+      document.getElementById("dist-driver-pickup").textContent = driverCoords && isDriverOnline && pickupCoords ? `${lastCalc.pickupKm} km` : "Driver offline / belum dipilih";
+      document.getElementById("dist-pickup-dropoff").textContent = pickupCoords && dropoffCoords ? `${lastCalc.deliveryKm} km` : "-";
+      document.getElementById("dist-total").textContent = pickupCoords && dropoffCoords ? `${lastCalc.totalKm} km` : "-";
+      document.getElementById("pickup-fee").textContent = formatRupiah(pickupFee);
+      document.getElementById("estimated-price").textContent = formatRupiah(totalPrice);
+      return lastCalc;
     }
 
     function formatRupiah(angka) {
@@ -248,7 +431,7 @@
     }
 
     // =====================================================================
-    // 3. STATUS ONLINE / OFFLINE DRIVER (REAL-TIME)
+    // 4. STATUS & LOKASI REAL-TIME DRIVER
     // =====================================================================
     db.ref("driver/online").on("value", (snap) => {
       isDriverOnline = !!snap.val();
@@ -267,6 +450,7 @@
         driverText.className = "font-bold text-lg text-emerald-600";
         btn.textContent = "Set OFFLINE";
         btn.className = "px-5 py-2.5 rounded-xl font-bold text-sm shadow transition bg-red-500 text-white hover:bg-red-600";
+        if (isDriverMode) startDriverGps();
       } else {
         dot.className = "w-2 h-2 rounded-full bg-slate-300 inline-block";
         text.textContent = "Driver OFFLINE";
@@ -276,15 +460,62 @@
         driverText.className = "font-bold text-lg text-slate-500";
         btn.textContent = "Mulai ONLINE";
         btn.className = "px-5 py-2.5 rounded-xl font-bold text-sm shadow transition bg-emerald-600 text-white hover:bg-emerald-700";
+        stopDriverGps();
       }
+      hitungOngkirOtomatis();
+    });
+
+    db.ref("driver/location").on("value", (snap) => {
+      const loc = snap.val();
+      const info = document.getElementById("driver-loc-info");
+      if (loc && typeof loc.lat === "number" && typeof loc.lng === "number") {
+        driverCoords = { lat: loc.lat, lng: loc.lng };
+        if (driverMarker) driverMarker.setLatLng([loc.lat, loc.lng]);
+        else driverMarker = L.marker([loc.lat, loc.lng], { icon: driverIcon }).addTo(map).bindPopup("Lokasi Driver");
+        info.textContent = "Lokasi driver terdeteksi di peta";
+      } else {
+        driverCoords = null;
+        if (driverMarker) { map.removeLayer(driverMarker); driverMarker = null; }
+        info.textContent = "Lokasi driver belum aktif";
+      }
+      hitungOngkirOtomatis();
     });
 
     function toggleDriverOnline() {
       db.ref("driver/online").set(!isDriverOnline);
     }
 
+    function startDriverGps() {
+      const gpsLabel = document.getElementById("driver-gps-status");
+      if (!navigator.geolocation) {
+        gpsLabel.textContent = "Browser tidak mendukung GPS";
+        return;
+      }
+      if (driverWatchId !== null) return;
+      gpsLabel.textContent = "Mengambil koordinat GPS...";
+      driverWatchId = navigator.geolocation.watchPosition(
+        (pos) => {
+          const { latitude, longitude } = pos.coords;
+          db.ref("driver/location").set({ lat: latitude, lng: longitude, updatedAt: Date.now() });
+          gpsLabel.textContent = `GPS Aktif (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`;
+        },
+        () => {
+          gpsLabel.textContent = "Izin GPS ditolak di HP";
+        },
+        { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
+      );
+    }
+
+    function stopDriverGps() {
+      if (driverWatchId !== null) {
+        navigator.geolocation.clearWatch(driverWatchId);
+        driverWatchId = null;
+      }
+      document.getElementById("driver-gps-status").textContent = "GPS tidak aktif (OFFLINE)";
+    }
+
     // =====================================================================
-    // 4. GANTI MODE PELANGGAN <-> DRIVER
+    // 5. GANTI MODE PELANGGAN <-> DRIVER
     // =====================================================================
     function toggleMode() {
       if (!isDriverMode) {
@@ -294,6 +525,7 @@
           return;
         }
         isDriverMode = true;
+        if (isDriverOnline) startDriverGps();
       } else {
         isDriverMode = false;
       }
@@ -303,14 +535,19 @@
       document.getElementById("btn-toggle-mode").innerHTML = isDriverMode
         ? '<i class="fa-solid fa-user mr-1"></i> Mode Pelanggan'
         : '<i class="fa-solid fa-user-shield mr-1"></i> Mode Driver';
+      if (!isDriverMode) setTimeout(() => map.invalidateSize(), 200);
     }
 
     // =====================================================================
-    // 5. BUAT PESANAN (PELANGGAN)
+    // 6. BUAT PESANAN (PELANGGAN)
     // =====================================================================
     document.getElementById("order-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const price = hitungOngkir();
+      if (!pickupCoords || !dropoffCoords) {
+        alert("Silakan ketuk peta untuk menentukan Titik Jemput (hijau) dan Titik Tujuan (merah) terlebih dahulu.");
+        return;
+      }
+      const calc = hitungOngkirOtomatis();
       const newOrderRef = db.ref("orders").push();
       const orderData = {
         id: newOrderRef.key,
@@ -318,8 +555,13 @@
         service: document.getElementById("service-type").value,
         pickup: document.getElementById("pickup-loc").value.trim(),
         dropoff: document.getElementById("dropoff-loc").value.trim(),
-        km: parseInt(document.getElementById("distance-km").value) || 1,
-        price: price,
+        pickupCoords,
+        dropoffCoords,
+        pickupKm: calc.pickupKm,
+        km: calc.deliveryKm,
+        totalKm: calc.totalKm,
+        pickupFee: calc.pickupFee,
+        price: calc.price,
         note: document.getElementById("order-note").value.trim(),
         status: "menunggu",
         createdAt: Date.now()
@@ -330,13 +572,12 @@
         localStorage.setItem("mas_anter_order_id", activeOrderId);
         listenMyOrder(activeOrderId);
         document.getElementById("order-form").reset();
-        hitungOngkir();
         alert("Pesanan terkirim! Pantau status & chat driver di bawah.");
       });
     });
 
     // =====================================================================
-    // 6. PANTAU PESANAN AKTIF PELANGGAN & CHAT
+    // 7. PANTAU PESANAN AKTIF PELANGGAN & CHAT
     // =====================================================================
     const statusLabels = {
       menunggu: { text: "Menunggu Konfirmasi", cls: "bg-amber-100 text-amber-800" },
@@ -358,8 +599,9 @@
         badge.className = "text-xs font-bold px-2.5 py-1 rounded-full " + st.cls;
 
         document.getElementById("my-order-detail").innerHTML = `
-          <p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff} (${order.km} km)</p>
-          <p><strong>Estimasi Ongkir:</strong> ${formatRupiah(order.price)}</p>
+          <p><strong>Rute:</strong> ${order.pickup} → ${order.dropoff}</p>
+          <p><strong>Jarak:</strong> Jemput ${order.pickupKm || 0} km • Antar ${order.km || 0} km (Total ${order.totalKm || order.km || 0} km)</p>
+          <p><strong>Total Ongkir:</strong> ${formatRupiah(order.price)}</p>
           ${order.note ? `<p><strong>Catatan:</strong> ${order.note}</p>` : ""}
         `;
       });
@@ -372,7 +614,7 @@
     if (activeOrderId) listenMyOrder(activeOrderId);
 
     // =====================================================================
-    // 7. DAFTAR PESANAN MASUK (DRIVER)
+    // 8. DAFTAR PESANAN MASUK (DRIVER)
     // =====================================================================
     db.ref("orders").on("value", (snap) => {
       const container = document.getElementById("driver-orders-list");
@@ -394,12 +636,15 @@
           totalIncome += o.price || 0;
         }
         const st = statusLabels[o.status] || statusLabels.menunggu;
+        const mapsPickup = o.pickupCoords ? `https://www.google.com/maps?q=${o.pickupCoords.lat},${o.pickupCoords.lng}` : null;
+        const mapsDropoff = o.dropoffCoords ? `https://www.google.com/maps?q=${o.dropoffCoords.lat},${o.dropoffCoords.lng}` : null;
         return `
           <div class="border rounded-xl p-3 bg-slate-50 space-y-2">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <p class="font-bold text-slate-800">${o.name} <span class="font-normal text-xs text-slate-500">(${o.service})</span></p>
-                <p class="text-xs text-slate-600">${o.pickup} → ${o.dropoff} • ${o.km} km</p>
+                <p class="text-xs text-slate-600">${o.pickup} → ${o.dropoff}</p>
+                <p class="text-xs text-slate-500">Jemput: ${o.pickupKm || 0} km • Antar: ${o.km || 0} km • Total: ${o.totalKm || o.km || 0} km</p>
                 <p class="text-xs font-bold text-emerald-700">${formatRupiah(o.price)}</p>
               </div>
               <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st.text}</span>
@@ -419,6 +664,8 @@
               <button onclick="openDriverChat('${o.id}', '${o.name}')" class="text-xs bg-amber-500 text-white px-2.5 py-1.5 rounded-lg font-medium">
                 <i class="fa-solid fa-comments mr-1"></i> Chat
               </button>
+              ${mapsPickup ? `<a href="${mapsPickup}" target="_blank" class="text-xs bg-slate-700 text-white px-2.5 py-1.5 rounded-lg font-medium"><i class="fa-solid fa-location-dot mr-1"></i> Navigasi Jemput</a>` : ""}
+              ${mapsDropoff ? `<a href="${mapsDropoff}" target="_blank" class="text-xs bg-slate-600 text-white px-2.5 py-1.5 rounded-lg font-medium"><i class="fa-solid fa-flag-checkered mr-1"></i> Tujuan</a>` : ""}
             </div>
           </div>
         `;
@@ -433,7 +680,7 @@
     }
 
     // =====================================================================
-    // 8. FITUR CHAT REAL-TIME
+    // 9. FITUR CHAT REAL-TIME
     // =====================================================================
     function openDriverChat(orderId, custName) {
       selectedDriverChatOrderId = orderId;
@@ -484,8 +731,7 @@
       box.scrollTop = box.scrollHeight;
     }
 
-    // Inisialisasi ongkir awal
-    hitungOngkir();
+    hitungOngkirOtomatis();
   </script>
 </body>
 </html>
