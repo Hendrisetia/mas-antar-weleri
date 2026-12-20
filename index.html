@@ -142,14 +142,14 @@
               <img id="order-proof-img" src="" alt="Bukti Serah Terima" class="w-full max-h-48 object-cover rounded-lg border bg-white" />
             </div>
 
-            <!-- Kotak QRIS + Upload Bukti Bayar Pelanggan -->
+            <!-- Kotak QRIS + Form Upload Bukti Bayar Pelanggan -->
             <div id="qris-payment-box" class="hidden bg-slate-50 border border-slate-200 rounded-xl p-3 text-center space-y-2">
               <p class="text-xs font-bold text-slate-800"><i class="fa-solid fa-qrcode text-grab mr-1"></i> Scan QRIS untuk Pembayaran</p>
-              <img id="qris-image" src="" alt="QRIS Mas Anter Weleri" class="w-48 h-48 mx-auto object-contain rounded-lg border bg-white p-1" />
+              <img id="qris-image" src="" alt="QRIS Mas Anter Weleri" class="hidden w-48 h-48 mx-auto object-contain rounded-lg border bg-white p-1" />
               <p id="qris-nominal" class="text-xs font-extrabold text-grab"></p>
-              <p class="text-[10px] text-slate-500">Setelah bayar, unggah bukti transfer ber-timestamp agar diverifikasi driver.</p>
+              <p class="text-[10px] text-slate-500">Setelah bayar, unggah bukti transfer di bawah ini agar diverifikasi driver.</p>
 
-              <div class="border-t border-slate-200 pt-2.5 mt-2 text-left space-y-2">
+              <div id="qris-upload-section" class="border-t border-slate-200 pt-2.5 mt-2 text-left space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="text-[11px] font-bold text-slate-700">Upload Bukti Bayar QRIS</span>
                   <span id="qris-verify-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
@@ -1024,6 +1024,7 @@
         else drvQrisBox.classList.add("hidden");
       }
       hitungOngkirOtomatis(); renderOrders();
+      if (currentActiveOrderData) listenMyOrder(currentActiveOrderData.id);
     });
 
     function saveTariffSettings(e) {
@@ -1148,6 +1149,7 @@
         listenMyDriverDeposit();
         listenMyCsChat();
         loadCustomerHistory();
+        if (activeOrderId) listenMyOrder(activeOrderId);
         if (currentRole === "aplikator") {
           loadAplikatorUsers(); loadAplikatorTopups(); loadAplikatorWithdraws(); loadAplikatorCsList(); renderAdminDriverSummary();
         }
@@ -1368,8 +1370,10 @@
         else proofBox.classList.add("hidden");
 
         const qrisBox = document.getElementById("qris-payment-box");
-        if (order.payment === "QRIS" && tariff.qrisUrl && order.status !== "ditolak") {
-          document.getElementById("qris-image").src = tariff.qrisUrl;
+        if (order.payment === "QRIS" && order.status !== "ditolak") {
+          const qrisImg = document.getElementById("qris-image");
+          if (tariff.qrisUrl) { qrisImg.src = tariff.qrisUrl; qrisImg.classList.remove("hidden"); }
+          else qrisImg.classList.add("hidden");
           document.getElementById("qris-nominal").textContent = "Nominal: " + formatRupiah(order.price);
           qrisBox.classList.remove("hidden");
           const vBadge = document.getElementById("qris-verify-badge");
